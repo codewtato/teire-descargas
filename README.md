@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://useteire.app/#descargar"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Windows-Descargar-5FD4A0?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0Y0RUZFNiI%2BPHBhdGggZD0iTTIgNC42IDEwLjYgMy40VjExLjRIMnpNMTEuNiAzLjMgMjIgMlYxMS40SDExLjZ6TTIgMTIuNkgxMC42VjIwLjZMMiAxOS40ek0xMS42IDEyLjZIMjJWMjJMMTEuNiAyMC43eiIvPjwvc3ZnPg%3D%3D&labelColor=151D1A"></a>
-  <a href="https://github.com/codewtato/teire-descargas/releases/latest/download/Teire.apk"><img alt="Bajar el APK para Android" src="https://img.shields.io/badge/Android-Bajar_APK-5FD4A0?style=for-the-badge&logo=android&logoColor=F4EFE6&labelColor=151D1A"></a>
+  <a href="https://github.com/codewtato/teire-descargas/releases/download/android/Teire.apk"><img alt="Bajar el APK para Android" src="https://img.shields.io/badge/Android-Bajar_APK-5FD4A0?style=for-the-badge&logo=android&logoColor=F4EFE6&labelColor=151D1A"></a>
   <a href="https://useteire.app/iphone/"><img alt="Instalar en iPhone" src="https://img.shields.io/badge/iPhone-Instalar-5FD4A0?style=for-the-badge&logo=apple&logoColor=F4EFE6&labelColor=151D1A"></a>
   <a href="https://useteire.app/#descargar"><img alt="Descargar para Linux" src="https://img.shields.io/badge/Linux-Descargar-5FD4A0?style=for-the-badge&logo=linux&logoColor=F4EFE6&labelColor=151D1A"></a>
 </p>
@@ -216,7 +216,7 @@ La página reconoce tu sistema y te da el instalador justo. Si preferís elegir 
 | Sistema | Archivo |
 |---|---|
 | **Windows 10 / 11** | `Teire_…_x64-setup.exe` |
-| **Android** | [`Teire.apk`](https://github.com/codewtato/teire-descargas/releases/latest/download/Teire.apk) |
+| **Android** | [`Teire.apk`](https://github.com/codewtato/teire-descargas/releases/download/android/Teire.apk) |
 | **iPhone** | No lleva archivo: se instala desde Safari ([guía](https://useteire.app/iphone/)) |
 | **Cualquier Linux** | `Teire_….AppImage` |
 | **Fedora / openSUSE** | `Teire-….rpm` |

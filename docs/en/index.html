@@ -639,7 +639,7 @@ footer .ult a{display:inline;margin:0}
   <div class="cuatro">
     <div class="os rec"><i class="mi">computer</i><h3>Windows</h3><p>10 and 11 · with the island</p><a class="btn p chico" data-buscar="setup.exe" href="https://github.com/codewtato/teire-descargas/releases/latest">Download</a></div>
     <div class="os"><i class="mi">devices</i><h3>Linux</h3><p>AppImage and .rpm · with the island</p><a class="btn s chico" data-buscar=".appimage" href="https://github.com/codewtato/teire-descargas/releases/latest">Download</a></div>
-    <div class="os"><i class="mi">smartphone</i><h3>Android</h3><p>Direct APK</p><a class="btn s chico" data-buscar=".apk" href="https://github.com/codewtato/teire-descargas/releases/latest/download/Teire.apk">Download</a></div>
+    <div class="os"><i class="mi">smartphone</i><h3>Android</h3><p>Direct APK</p><a class="btn s chico" data-buscar=".apk" href="https://github.com/codewtato/teire-descargas/releases/download/android/Teire.apk">Download</a></div>
     <div class="os"><i class="mi">language</i><h3>iPhone and web</h3><p>Nothing to install</p><a class="btn s chico" href="/app/">Open</a></div>
   </div>
   <p class="nota-win">If Windows shows a warning when you install, click “More info” and then “Run anyway”: the installer doesn’t have a paid signature yet.</p>
@@ -735,17 +735,17 @@ footer .ult a{display:inline;margin:0}
   document.querySelectorAll('[data-descargar]').forEach((b) => {
     const texto = b.querySelector('[data-texto]') || b;
     if (so === 'iphone') { texto.textContent = DESCARGAR.iphone; b.href = DESCARGAR.iphoneUrl; }
-    else if (NOMBRES[so]) { texto.textContent = DESCARGAR.para + NOMBRES[so]; b.href = so === 'android' ? REPO + '/latest/download/Teire.apk' : REPO + '/latest'; }
+    else if (NOMBRES[so]) { texto.textContent = DESCARGAR.para + NOMBRES[so]; b.href = so === 'android' ? REPO + '/download/android/Teire.apk' : REPO + '/latest'; }
   });
   fetch('https://api.github.com/repos/codewtato/teire-descargas/releases/latest')
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((v) => {
       const archivos = v.assets || [];
       const buscar = (fin) => archivos.find((a) => a.name.toLowerCase().endsWith(fin));
-      const clave = { windows: 'setup.exe', linux: '.appimage', android: '.apk' }[so];
+      const clave = { windows: 'setup.exe', linux: '.appimage' }[so];
       const propio = clave && buscar(clave);
       if (propio) document.querySelectorAll('[data-descargar]').forEach((b) => (b.href = propio.browser_download_url));
-      document.querySelectorAll('[data-buscar]').forEach((a) => { const f = buscar(a.dataset.buscar.toLowerCase()); if (f) a.href = f.browser_download_url; });
+      document.querySelectorAll('[data-buscar]:not([data-buscar=".apk"])').forEach((a) => { const f = buscar(a.dataset.buscar.toLowerCase()); if (f) a.href = f.browser_download_url; });
     })
     .catch(() => {});
 

@@ -14,7 +14,7 @@
     : /linux|x11|cros/i.test(ua) ? "linux"
     : "otro";
   const NOMBRES = { windows: "Windows", android: "Android", linux: "Linux" };
-  const DIRECTO = { android: REPO + "/latest/download/Teire.apk", iphone: "/iphone/" };
+  const DIRECTO = { android: REPO + "/download/android/Teire.apk", iphone: "/iphone/" };
   document.documentElement.dataset.so = so;
 
   document.querySelectorAll("[data-descargar]").forEach((boton) => {
@@ -36,11 +36,12 @@
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((v) => {
       const archivos = v.assets || [];
-      const clave = { windows: "setup.exe", linux: ".appimage", android: ".apk" }[so];
+      const clave = { windows: "setup.exe", linux: ".appimage" }[so];
       const buscar = (fin) => archivos.find((a) => a.name.toLowerCase().endsWith(fin));
       const archivo = clave && buscar(clave);
       if (archivo) document.querySelectorAll("[data-descargar]").forEach((b) => (b.href = archivo.browser_download_url));
-      document.querySelectorAll("[data-buscar]").forEach((a) => {
+      // El APK tiene su lugar fijo (siempre el ultimo): no se cambia por el de esta version.
+      document.querySelectorAll('[data-buscar]:not([data-buscar=".apk"])').forEach((a) => {
         const encontrado = buscar(a.dataset.buscar.toLowerCase());
         if (encontrado) a.href = encontrado.browser_download_url;
       });

@@ -245,17 +245,17 @@ const script = (L) => {
   document.querySelectorAll('[data-descargar]').forEach((b) => {
     const texto = b.querySelector('[data-texto]') || b;
     if (so === 'iphone') { texto.textContent = DESCARGAR.iphone; b.href = DESCARGAR.iphoneUrl; }
-    else if (NOMBRES[so]) { texto.textContent = DESCARGAR.para + NOMBRES[so]; b.href = so === 'android' ? REPO + '/latest/download/Teire.apk' : REPO + '/latest'; }
+    else if (NOMBRES[so]) { texto.textContent = DESCARGAR.para + NOMBRES[so]; b.href = so === 'android' ? REPO + '/download/android/Teire.apk' : REPO + '/latest'; }
   });
   fetch('https://api.github.com/repos/codewtato/teire-descargas/releases/latest')
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((v) => {
       const archivos = v.assets || [];
       const buscar = (fin) => archivos.find((a) => a.name.toLowerCase().endsWith(fin));
-      const clave = { windows: 'setup.exe', linux: '.appimage', android: '.apk' }[so];
+      const clave = { windows: 'setup.exe', linux: '.appimage' }[so];
       const propio = clave && buscar(clave);
       if (propio) document.querySelectorAll('[data-descargar]').forEach((b) => (b.href = propio.browser_download_url));
-      document.querySelectorAll('[data-buscar]').forEach((a) => { const f = buscar(a.dataset.buscar.toLowerCase()); if (f) a.href = f.browser_download_url; });
+      document.querySelectorAll('[data-buscar]:not([data-buscar=".apk"])').forEach((a) => { const f = buscar(a.dataset.buscar.toLowerCase()); if (f) a.href = f.browser_download_url; });
     })
     .catch(() => {});
 
