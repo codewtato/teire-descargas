@@ -161,9 +161,9 @@ Un **lienzo compartido por todos**, sin dueño, estilo r/place: cada día tenés
 
 ## Tu Espacio, con tu agente de IA
 
-Conectá **Claude Code, Codex, Cursor, Gemini o cualquier agente que hable MCP** y trabajá con él dentro de tu Espacio. Lee el Espacio como un mapa de ideas: las notas, los documentos `.md`, las imágenes y **las flechas con su texto** («inspiró», «depende de»). Y también ordena: crea notas, listas y secciones, escribe documentos en Markdown, pone imágenes y links, y los une con flechas. Si le das permiso, lee tus notas de Teire para entender en qué andás, y lo que anota va a una categoría **«Agentes»**, así nunca se pierde entre lo tuyo.
+Conectá **Claude Code, Codex, Cursor, Gemini o cualquier agente que hable MCP** y trabajá con él dentro de tu Espacio. Lee el Espacio como un mapa de ideas: las notas, los documentos `.md`, los PDF y los Word, **lo que muestran tus fotos** y **las flechas con su texto** («inspiró», «depende de»). Y también ordena: crea Espacios nuevos, notas, listas y secciones, escribe documentos en Markdown, pone imágenes y links con título, y los une con flechas. Si le das permiso, lee tus notas de Teire para entender en qué andás, y lo que anota va a una categoría **«Agentes»**, así nunca se pierde entre lo tuyo.
 
-Lo ves trabajar **en vivo, como a una persona más**: su cara arriba («Claude · de vos»), su cursor yendo a lo que toca y, a la derecha, cada paso que da. Cada paso tiene **Deshacer**, y **Pará** lo frena cuando quieras. Los demás del Espacio también lo ven.
+Lo ves trabajar **en vivo, como a una persona más**: su cara y su nombre arriba («Claude Code · de vos»), su cursor yendo a lo que agrega, cambia o lee y, a la derecha, cada paso que da. Cuando se desconecta, desaparece. Cada paso tiene **Deshacer**, y **Pará** lo frena cuando quieras. Los demás del Espacio también lo ven.
 
 - **Vos decidís:** viene apagado. En **Perfil → Agentes de IA** elegís a qué Espacios entra (solo mirar o también cambiar) y qué puede hacer con tus notas. Las notas con PIN nunca las ve.
 - **Se queda en tu compu:** el agente le habla a la Teire que tenés abierta, con una clave que cambia cada vez que la abrís.
