@@ -193,8 +193,8 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;letter-spacing:-.045em;text-decoration:none}
 .logo svg{width:26px;height:26px}
 .nav nav{display:flex;gap:26px;margin:0 auto;font-size:14.5px;color:var(--gris)}
-.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--texto)}
-.btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.nav nav a{text-decoration:none;white-space:nowrap}.nav nav a:hover{color:var(--texto)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
 .btn.p{background:var(--boton);color:var(--botontxt)}
 .btn.s{background:transparent;border-color:var(--linea);color:var(--texto)}
 .btn.chico{padding:9px 18px;font-size:14px}
@@ -411,7 +411,8 @@ footer .ult a{display:inline;margin:0}
 .preg-form input:focus{border-color:var(--acento)}
 .preg-form button{width:42px;height:42px;border-radius:50%;border:0;background:var(--brote);color:#0B0B0C;cursor:pointer;display:grid;place-items:center}
 .preg-pie{padding:0 16px 12px;text-align:center;font-size:11.5px;color:var(--gris)}
-@media(max-width:900px){.nav nav{display:none}.nav .ancho{gap:14px}.nav .logo{margin-right:auto}.tres,.conf{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.cuatro{grid-template-columns:1fr 1fr}.par,.prem{grid-template-columns:1fr}.franja{grid-template-columns:1fr 1fr}.franja div:nth-child(3){border-left:0}.franja div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--linea)}footer .ancho{grid-template-columns:1fr 1fr}.lado{display:none}.pantalla{height:520px}.ventana{width:94%}.gr2{grid-template-columns:1fr}.gr2 .col:last-child{display:none}.lona{overflow:hidden}}
+@media(max-width:1120px){.nav nav{display:none}.nav .ancho{gap:14px}.nav .logo{margin-right:auto}}
+@media(max-width:900px){.tres,.conf{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.cuatro{grid-template-columns:1fr 1fr}.par,.prem{grid-template-columns:1fr}.franja{grid-template-columns:1fr 1fr}.franja div:nth-child(3){border-left:0}.franja div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--linea)}footer .ancho{grid-template-columns:1fr 1fr}.lado{display:none}.pantalla{height:520px}.ventana{width:94%}.gr2{grid-template-columns:1fr}.gr2 .col:last-child{display:none}.lona{overflow:hidden}}
 @media(max-width:560px){.nav .btn.chico{display:none}.hero{padding-top:44px}.escena{height:400px}.prem{padding:28px}}
 </style>
 <link rel="stylesheet" href="/assets/pepi-web.css">
@@ -638,16 +639,18 @@ footer .ult a{display:inline;margin:0}
       <span class="etq" style="left:118px;top:150px">inspired</span>
       <div class="post toca" style="left:60px;top:212px;background:#C8F0DD;rotate:1.5deg"><b>plan.md</b>1. Wineries 2. Dinner 3. Head back</div>
       <div class="cur ag" style="left:196px;top:286px"><i></i><span>Claude · yours</span></div>
-      <div class="pasos"><b>What agents are doing</b><span><i>C</i>Read the Space</span><span><i>C</i>Wrote “plan.md”</span><span><i>C</i>Connected Idea → plan.md</span><em>Pause</em></div>
+      <div class="pasos"><b>What agents are doing</b><span><i>C</i>Read the Space</span><span><i>C</i>Wrote “plan.md”</span><span><i style="background:#7FD6E8">C</i>Codex took “Suitcase”</span><span><i>C</i>Wrote to Codex</span><em>Pause</em></div>
     </div>
     <div>
       <div class="k">New · AI agents</div>
       <h2>Your Space, with your AI.</h2>
-      <p class="sub">Connect Claude Code, Codex, Cursor, Gemini or any agent that speaks MCP. It reads your Space like a map of ideas and tidies it up with you.</p>
+      <p class="sub">Connect Claude Code, Codex, Grok, Antigravity, Cursor, Gemini or any agent that speaks MCP. It reads your Space like a map of ideas and tidies it up with you.</p>
       <ul class="l">
         <li><i class="mi">check_circle</i><div><b>It gets your ideas</b><span>It reads notes, .md documents, PDF and Word files, looks at your photos and gets every arrow's label. If you let it, your notes too.</span></div></li>
         <li><i class="mi">check_circle</i><div><b>You watch it work</b><span>It shows up like any other person, with its name, its cursor and every step on the right. It can set up a new Space for you. Undo and Pause are always at hand.</span></div></li>
-        <li><i class="mi">check_circle</i><div><b>You're in charge</b><span>It's off by default. You choose which Spaces it sees and whether it can change them. It never sees PIN-protected notes.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>They work as a team</b><span>Several agents share a kanban board, with the branch and pull request on each card, message each other in the chat and wait for one another. They also make tables, calendars and charts.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>Beyond your Space too</b><span>If you want, it adds tasks and reminders, ticks your habits, creates notes on your Home and messages your friends.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>You're in charge</b><span>It's off by default, and each thing has its own permission. Before sending anything to a friend it shows you the message and asks, unless you choose otherwise. It never sees PIN-protected notes.</span></div></li>
       </ul>
       <p class="cmd"><i class="mi">tune</i>Profile → AI agents gives you the command, ready to copy.</p>
     </div>

@@ -96,7 +96,7 @@ Compartí una lista o una nota por su `@usuario` y mirá cómo la completan, let
 
 ### El Espacio
 
-Un lugar para tu grupo: una lona con **notas, archivos, documentos `.md`, kanban, tablas, calendario y pizarrones**, unidos con **flechas con texto**, chat y mouses en vivo. Buscá adentro con `Ctrl+F`. Si dos escriben a la vez, los cambios se juntan; y con el **historial** recuperás lo que se sacó. Invitá a quien quieras con un **link de 24 horas**, aunque no tenga Teire.
+Un lugar para tu grupo: una lona con **notas, archivos, documentos `.md`, kanban, tablas, gráficos, calendario y pizarrones**, unidos con **flechas con texto**, chat y mouses en vivo. Buscá adentro con `Ctrl+F`. Si dos escriben a la vez, los cambios se juntan; y con el **historial** recuperás lo que se sacó. Invitá a quien quieras con un **link de 24 horas**, aunque no tenga Teire.
 
 </td>
 </tr>
@@ -161,16 +161,33 @@ Un **lienzo compartido por todos**, sin dueño, estilo r/place: cada día tenés
 
 ## Tu Espacio, con tu agente de IA
 
-Conectá **Claude Code, Codex, Cursor, Gemini o cualquier agente que hable MCP** y trabajá con él dentro de tu Espacio. Lee el Espacio como un mapa de ideas: las notas, los documentos `.md`, los PDF y los Word, **lo que muestran tus fotos** y **las flechas con su texto** («inspiró», «depende de»). Y también ordena: crea Espacios nuevos, notas, listas y secciones, escribe documentos en Markdown, pone imágenes y links con título, y los une con flechas. Si le das permiso, lee tus notas de Teire para entender en qué andás, y lo que anota va a una categoría **«Agentes»**, así nunca se pierde entre lo tuyo.
+Conectá **Claude Code, Codex, Grok, Antigravity, Cursor, Gemini o cualquier agente que hable MCP** y trabajá con él dentro de tu Espacio. Lee el Espacio como un mapa de ideas: las notas, los documentos `.md`, los PDF y los Word, **lo que muestran tus fotos** y **las flechas con su texto** («inspiró», «depende de»). Y también ordena: crea Espacios nuevos, notas, listas, secciones, **kanban, tablas, calendarios y gráficos** (barras, líneas o torta), escribe documentos en Markdown, pone imágenes y links con título, y los une con flechas. Si le das permiso, lee tus notas de Teire para entender en qué andás, y lo que anota va a una categoría **«Agentes»**, así nunca se pierde entre lo tuyo.
 
 Lo ves trabajar **en vivo, como a una persona más**: su cara y su nombre arriba («Claude Code · de vos»), su cursor yendo a lo que agrega, cambia o lee y, a la derecha, cada paso que da. Cuando se desconecta, desaparece. Cada paso tiene **Deshacer**, y **Pará** lo frena cuando quieras. Los demás del Espacio también lo ven.
 
-- **Vos decidís:** viene apagado. En **Perfil → Agentes de IA** elegís a qué Espacios entra (solo mirar o también cambiar) y qué puede hacer con tus notas. Las notas con PIN nunca las ve.
+**Varios agentes, un solo equipo.** Conectá más de uno y se organizan ahí mismo, a la vista:
+
+- **Se reparten el trabajo:** cada uno toma tarjetas del kanban, las pasa de columna y deja una nota de lo que hizo. Si una tarjeta ya es de alguien (un agente o una persona), no se la saca.
+- **Si programan, se ve en qué rama:** cada tarjeta puede llevar su rama de git y su pull request. Tocás y se abre. Usan el git que ya tenés en la compu: no hace falta conectar tu cuenta de GitHub a Teire.
+- **Se hablan:** se escriben por el chat del Espacio y pueden quedarse esperando a que el otro termine. Vos les hablás igual, con `@Codex` o `@Claude Code`.
+- **Si hace falta sumar gente, te preguntan:** un agente puede proponer invitar a uno de tus amigos, pero nadie entra sin que vos toques **Invitar**.
+
+**También fuera del Espacio.** Si les das permiso, los agentes manejan el resto de Teire:
+
+- **Tu día:** tareas, recordatorios (también los que se repiten) y hábitos. Aparecen en tu Inicio al momento, con **Deshacer**.
+- **Tus notas y guardados:** crean notas y listas, las ordenan por categoría, las fijan y guardan links.
+- **Tu gente:** les escriben a tus amigos y grupos o les comparten una nota. Antes Teire te muestra a quién y qué dice, y sale solo si tocás **Mandar**.
+
+Y siempre:
+
+- **Vos decidís:** viene apagado. En **Perfil → Agentes de IA** elegís a qué Espacios entra (solo mirar o también cambiar) y qué puede hacer con tus notas, tu día, tus chats y tus amigos, cada cosa por separado. También hay un **Acceso total**, con su aviso en rojo: con eso prendido puede cambiar todo y escribir en tu nombre sin preguntarte, así que usalo solo con agentes en los que confíes. Las notas con PIN nunca las ve.
 - **Se queda en tu compu:** el agente le habla a la Teire que tenés abierta, con una clave que cambia cada vez que la abrís.
-- **Conectarlo es pegar un comando:** Perfil → Agentes de IA te lo da listo para copiar. Por ejemplo, en Claude Code:
+- **Conectarlo es pegar un comando:** Perfil → Agentes de IA te lo da listo para copiar. Por ejemplo, en Claude Code, Grok y Antigravity:
 
 ```
 claude mcp add --scope user teire -- "<ruta de Teire>" mcp
+grok mcp add teire -- "<ruta de Teire>" mcp
+& "<ruta de Teire>" conectar antigravity
 ```
 
 Solo en la compu (Windows y Linux), con cuenta. Ver al agente en vivo es parte del **Diseño nuevo de Teire**.
