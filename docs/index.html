@@ -341,6 +341,21 @@ h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2rem,4vw
 .post b{display:block;margin-bottom:3px}
 .cur{position:absolute;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700}
 .cur i{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid;rotate:-25deg}
+/* agentes de IA */
+.par.ia{grid-template-columns:1.15fr 1fr}
+.lona.ia{min-height:360px}
+.lona.ia svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.etq{position:absolute;padding:2px 9px;border-radius:99px;background:#1E1E21;border:1px solid #2a2a2e;color:#F4EFE6;font-size:11px;font-weight:600}
+.cur.ag{color:#B197FC}.cur.ag i{border-bottom-color:#B197FC}
+.cur.ag span{background:#B197FC;color:#0B0B0C;border-radius:99px;padding:1px 8px}
+.post.toca{outline:2px solid #B197FC;outline-offset:4px}
+.pasos{position:absolute;right:14px;top:14px;width:190px;padding:12px;border-radius:14px;background:#161618;border:1px solid #2a2a2e;font-size:11.5px;display:grid;gap:8px}
+.pasos b{font-size:12px}
+.pasos span{display:flex;align-items:center;gap:7px;color:#9B9BA1}
+.pasos span i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#b197fc,#7c5cff);color:#0B0B0C;font-style:normal;font-weight:800;font-size:10px}
+.pasos em{font-style:normal;text-align:center;padding:5px;border-radius:9px;background:#1E1E21;color:#F4EFE6;font-weight:600}
+.cmd{margin-top:20px;padding:11px 14px;border-radius:12px;background:var(--sup);border:1px solid var(--linea);font-size:.9rem;display:flex;gap:10px;align-items:center;color:var(--gris)}.cmd .mi{color:var(--acento)}
+@media(max-width:900px){.par.ia{grid-template-columns:1fr}.par.ia .lona{order:2}.pasos{width:160px}}
 /* confianza y premium */
 .conf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .prem{margin-top:44px;border-radius:26px;padding:40px;background:var(--boton);color:var(--botontxt);display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
@@ -441,7 +456,7 @@ footer .ult a{display:inline;margin:0}
 <header class="nav">
   <div class="ancho">
     <a class="logo" href="/"><svg viewBox="70 80 340 340" aria-hidden="true"><path d="M226 142 V338 a56 56 0 0 0 56 56 h24" fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><path d="M154 242 H312" fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><path d="M368 104 C372 170 338 214 280 214 C276 148 312 108 368 104Z" fill="#5FD4A0"/></svg>teire</a>
-    <nav aria-label="Principal"><a href="#vistazo">Un vistazo</a><a href="#pepi">Pepi</a><a href="#funciones">Funciones</a><a href="#espacio">Espacio</a><a href="#premium">Premium</a><a href="#descargar">Descargar</a><a href="#preguntas">Preguntas</a></nav>
+    <nav aria-label="Principal"><a href="#vistazo">Un vistazo</a><a href="#pepi">Pepi</a><a href="#funciones">Funciones</a><a href="#espacio">Espacio</a><a href="#agentes">IA</a><a href="#premium">Premium</a><a href="#descargar">Descargar</a><a href="#preguntas">Preguntas</a></nav>
     <button class="tema" id="tema" aria-label="Cambiar entre claro y oscuro"><i class="mi">dark_mode</i></button>
     <div class="idioma" role="group" aria-label="Idioma / Language"><a href="/" hreflang="es" lang="es" data-lang="es" aria-current="true">ES</a><a href="/en/" hreflang="en" lang="en" data-lang="en" >EN</a></div>
     <a class="btn p chico" href="#descargar">Descargar gratis</a>
@@ -601,7 +616,7 @@ footer .ult a{display:inline;margin:0}
       <h2>Un lugar para tu grupo.</h2>
       <p class="sub">Una lona sin bordes para armar un viaje, un trabajo práctico o la mudanza. Ves el mouse de cada uno mientras escribe.</p>
       <ul class="l">
-        <li><i class="mi">check_circle</i><div><b>Todo junto</b><span>Notas, listas, kanban, tablas, calendario y archivos en la misma lona.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>Todo junto</b><span>Notas, listas, kanban, tablas, documentos .md y archivos, unidos con flechas con texto. Ctrl F busca adentro.</span></div></li>
         <li><i class="mi">check_circle</i><div><b>Escriban a la vez</b><span>Los cambios se juntan en vez de pisarse. Ctrl Z deshace lo tuyo.</span></div></li>
         <li><i class="mi">check_circle</i><div><b>Invitá con un link</b><span>Dura 24 horas y entra cualquiera, sin cuenta y sin instalar nada.</span></div></li>
       </ul>
@@ -612,6 +627,30 @@ footer .ult a{display:inline;margin:0}
       <div class="post" style="left:60px;top:190px;background:#C8F0DD;rotate:1.5deg"><b>Alquilar el auto</b>3 en línea ahora</div>
       <div class="cur" style="left:190px;top:150px;color:#FFC86B"><i style="border-bottom-color:#FFC86B"></i>Ana</div>
       <div class="cur" style="left:300px;top:230px;color:#5FD4A0"><i style="border-bottom-color:#5FD4A0"></i>Beto</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="agentes"><div class="ancho">
+  <div class="par ia">
+    <div class="lona ia dev" aria-hidden="true">
+      <svg viewBox="0 0 420 360" preserveAspectRatio="none"><path d="M120 112 C 120 160, 150 170, 170 206" fill="none" stroke="#5FD4A0" stroke-width="2.4"/><path d="M164 198 l7 10 l3-12 z" fill="#5FD4A0"/></svg>
+      <div class="post" style="left:24px;top:30px;background:#FFE08A;rotate:-2deg"><b>Idea</b>Que la app arme el plan del finde.</div>
+      <span class="etq" style="left:118px;top:150px">inspiró</span>
+      <div class="post toca" style="left:60px;top:212px;background:#C8F0DD;rotate:1.5deg"><b>plan.md</b>1. Bodegas 2. Cena 3. Volver</div>
+      <div class="cur ag" style="left:196px;top:286px"><i></i><span>Claude · de vos</span></div>
+      <div class="pasos"><b>Lo que hacen los agentes</b><span><i>C</i>Leyó el Espacio</span><span><i>C</i>Escribió «plan.md»</span><span><i>C</i>Conectó Idea → plan.md</span><em>Pará</em></div>
+    </div>
+    <div>
+      <div class="k">Nuevo · Agentes de IA</div>
+      <h2>Tu Espacio, con tu IA.</h2>
+      <p class="sub">Conectá Claude Code, Codex, Cursor, Gemini o cualquier agente que hable MCP. Lee tu Espacio como un mapa de ideas y lo ordena con vos.</p>
+      <ul class="l">
+        <li><i class="mi">check_circle</i><div><b>Entiende tus ideas</b><span>Lee notas, documentos .md, imágenes y el texto de cada flecha. Si le das permiso, también tus notas.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>Lo ves trabajar</b><span>Aparece como una persona más, con su cursor y cada paso a la derecha. Deshacer y Pará, siempre a mano.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>Vos decidís</b><span>Viene apagado. Elegís qué Espacios ve y si puede cambiarlos. Las notas con PIN nunca las ve.</span></div></li>
+      </ul>
+      <p class="cmd"><i class="mi">tune</i>Perfil → Agentes de IA te da el comando listo para copiar.</p>
     </div>
   </div>
 </div></section>
@@ -674,7 +713,7 @@ footer .ult a{display:inline;margin:0}
 
 <footer><div class="ancho">
   <div><a class="logo" href="/" style="color:var(--texto)">teire</a><p style="margin-top:10px;max-width:26ch">Tu día y el de tu gente, en un solo lugar. Hecha en Argentina.</p></div>
-  <div><h4>Teire</h4><a href="#vistazo">Un vistazo</a><a href="#pepi">Pepi</a><a href="#funciones">Funciones</a><a href="#espacio">Espacio</a><a href="#premium">Premium</a></div>
+  <div><h4>Teire</h4><a href="#vistazo">Un vistazo</a><a href="#pepi">Pepi</a><a href="#funciones">Funciones</a><a href="#espacio">Espacio</a><a href="#agentes">IA</a><a href="#premium">Premium</a></div>
   <div><h4>Comparar</h4><a href="/alternativa-google-keep/">Alternativa a Google Keep</a><a href="/notas-compartidas/">Notas compartidas</a><a href="/iphone/">Teire en el iPhone</a></div>
   <div><h4>Legal</h4><a href="/privacidad/">Privacidad</a><a href="/terminos/">Términos</a><a href="/arrepentimiento/">Botón de arrepentimiento</a></div>
   <div class="ult">© 2026 Teire · useteire.app · <a href="https://github.com/codewtato/teire-descargas/releases">Versiones anteriores</a> · <a href="https://github.com/codewtato/teire-descargas/issues">Reportar un problema</a></div>

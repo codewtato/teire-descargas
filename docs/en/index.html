@@ -340,6 +340,21 @@ h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2rem,4vw
 .post b{display:block;margin-bottom:3px}
 .cur{position:absolute;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700}
 .cur i{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid;rotate:-25deg}
+/* agentes de IA */
+.par.ia{grid-template-columns:1.15fr 1fr}
+.lona.ia{min-height:360px}
+.lona.ia svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.etq{position:absolute;padding:2px 9px;border-radius:99px;background:#1E1E21;border:1px solid #2a2a2e;color:#F4EFE6;font-size:11px;font-weight:600}
+.cur.ag{color:#B197FC}.cur.ag i{border-bottom-color:#B197FC}
+.cur.ag span{background:#B197FC;color:#0B0B0C;border-radius:99px;padding:1px 8px}
+.post.toca{outline:2px solid #B197FC;outline-offset:4px}
+.pasos{position:absolute;right:14px;top:14px;width:190px;padding:12px;border-radius:14px;background:#161618;border:1px solid #2a2a2e;font-size:11.5px;display:grid;gap:8px}
+.pasos b{font-size:12px}
+.pasos span{display:flex;align-items:center;gap:7px;color:#9B9BA1}
+.pasos span i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#b197fc,#7c5cff);color:#0B0B0C;font-style:normal;font-weight:800;font-size:10px}
+.pasos em{font-style:normal;text-align:center;padding:5px;border-radius:9px;background:#1E1E21;color:#F4EFE6;font-weight:600}
+.cmd{margin-top:20px;padding:11px 14px;border-radius:12px;background:var(--sup);border:1px solid var(--linea);font-size:.9rem;display:flex;gap:10px;align-items:center;color:var(--gris)}.cmd .mi{color:var(--acento)}
+@media(max-width:900px){.par.ia{grid-template-columns:1fr}.par.ia .lona{order:2}.pasos{width:160px}}
 /* confianza y premium */
 .conf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .prem{margin-top:44px;border-radius:26px;padding:40px;background:var(--boton);color:var(--botontxt);display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
@@ -440,7 +455,7 @@ footer .ult a{display:inline;margin:0}
 <header class="nav">
   <div class="ancho">
     <a class="logo" href="/en/"><svg viewBox="70 80 340 340" aria-hidden="true"><path d="M226 142 V338 a56 56 0 0 0 56 56 h24" fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><path d="M154 242 H312" fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><path d="M368 104 C372 170 338 214 280 214 C276 148 312 108 368 104Z" fill="#5FD4A0"/></svg>teire</a>
-    <nav aria-label="Main"><a href="#vistazo">Overview</a><a href="#pepi">Pip</a><a href="#funciones">Features</a><a href="#espacio">Space</a><a href="#premium">Premium</a><a href="#descargar">Download</a><a href="#preguntas">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#vistazo">Overview</a><a href="#pepi">Pip</a><a href="#funciones">Features</a><a href="#espacio">Space</a><a href="#agentes">AI</a><a href="#premium">Premium</a><a href="#descargar">Download</a><a href="#preguntas">FAQ</a></nav>
     <button class="tema" id="tema" aria-label="Switch between light and dark"><i class="mi">dark_mode</i></button>
     <div class="idioma" role="group" aria-label="Idioma / Language"><a href="/" hreflang="es" lang="es" data-lang="es" >ES</a><a href="/en/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a></div>
     <a class="btn p chico" href="#descargar">Download free</a>
@@ -600,7 +615,7 @@ footer .ult a{display:inline;margin:0}
       <h2>A place for your group.</h2>
       <p class="sub">A borderless canvas to plan a trip, a school project or a move. You see everyone's cursor while they type.</p>
       <ul class="l">
-        <li><i class="mi">check_circle</i><div><b>All together</b><span>Notes, lists, kanban boards, tables, a calendar and files on the same canvas.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>All together</b><span>Notes, lists, kanban boards, tables, .md documents and files, connected with labeled arrows. Ctrl F searches inside.</span></div></li>
         <li><i class="mi">check_circle</i><div><b>Type at the same time</b><span>Changes merge instead of overwriting each other. Ctrl Z undoes yours.</span></div></li>
         <li><i class="mi">check_circle</i><div><b>Invite with a link</b><span>It lasts 24 hours and anyone can join, without an account and without installing anything.</span></div></li>
       </ul>
@@ -611,6 +626,30 @@ footer .ult a{display:inline;margin:0}
       <div class="post" style="left:60px;top:190px;background:#C8F0DD;rotate:1.5deg"><b>Rent the car</b>3 online now</div>
       <div class="cur" style="left:190px;top:150px;color:#FFC86B"><i style="border-bottom-color:#FFC86B"></i>Ana</div>
       <div class="cur" style="left:300px;top:230px;color:#5FD4A0"><i style="border-bottom-color:#5FD4A0"></i>Beto</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="agentes"><div class="ancho">
+  <div class="par ia">
+    <div class="lona ia dev" aria-hidden="true">
+      <svg viewBox="0 0 420 360" preserveAspectRatio="none"><path d="M120 112 C 120 160, 150 170, 170 206" fill="none" stroke="#5FD4A0" stroke-width="2.4"/><path d="M164 198 l7 10 l3-12 z" fill="#5FD4A0"/></svg>
+      <div class="post" style="left:24px;top:30px;background:#FFE08A;rotate:-2deg"><b>Idea</b>Have the app plan the weekend.</div>
+      <span class="etq" style="left:118px;top:150px">inspired</span>
+      <div class="post toca" style="left:60px;top:212px;background:#C8F0DD;rotate:1.5deg"><b>plan.md</b>1. Wineries 2. Dinner 3. Head back</div>
+      <div class="cur ag" style="left:196px;top:286px"><i></i><span>Claude · yours</span></div>
+      <div class="pasos"><b>What agents are doing</b><span><i>C</i>Read the Space</span><span><i>C</i>Wrote “plan.md”</span><span><i>C</i>Connected Idea → plan.md</span><em>Pause</em></div>
+    </div>
+    <div>
+      <div class="k">New · AI agents</div>
+      <h2>Your Space, with your AI.</h2>
+      <p class="sub">Connect Claude Code, Codex, Cursor, Gemini or any agent that speaks MCP. It reads your Space like a map of ideas and tidies it up with you.</p>
+      <ul class="l">
+        <li><i class="mi">check_circle</i><div><b>It gets your ideas</b><span>It reads notes, .md documents, images and every arrow's label. If you let it, your notes too.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>You watch it work</b><span>It shows up like any other person, with its cursor and every step on the right. Undo and Pause are always at hand.</span></div></li>
+        <li><i class="mi">check_circle</i><div><b>You're in charge</b><span>It's off by default. You choose which Spaces it sees and whether it can change them. It never sees PIN-protected notes.</span></div></li>
+      </ul>
+      <p class="cmd"><i class="mi">tune</i>Profile → AI agents gives you the command, ready to copy.</p>
     </div>
   </div>
 </div></section>
@@ -673,7 +712,7 @@ footer .ult a{display:inline;margin:0}
 
 <footer><div class="ancho">
   <div><a class="logo" href="/en/" style="color:var(--texto)">teire</a><p style="margin-top:10px;max-width:26ch">Your day and your people's, all in one place. Made in Argentina.</p></div>
-  <div><h4>Teire</h4><a href="#vistazo">Overview</a><a href="#pepi">Pip</a><a href="#funciones">Features</a><a href="#espacio">Space</a><a href="#premium">Premium</a></div>
+  <div><h4>Teire</h4><a href="#vistazo">Overview</a><a href="#pepi">Pip</a><a href="#funciones">Features</a><a href="#espacio">Space</a><a href="#agentes">AI</a><a href="#premium">Premium</a></div>
   <div><h4>Compare</h4><a href="/en/google-keep-alternative/">Google Keep alternative</a><a href="/en/shared-notes/">Shared notes</a><a href="/en/iphone/">Teire on iPhone</a></div>
   <div><h4>Legal</h4><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="/en/withdrawal/">Right of withdrawal</a></div>
   <div class="ult">© 2026 Teire · useteire.app · <a href="https://github.com/codewtato/teire-downloads/releases">Previous versions</a> · <a href="https://github.com/codewtato/teire-downloads/issues">Report a problem</a></div>

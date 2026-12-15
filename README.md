@@ -96,7 +96,7 @@ Compartí una lista o una nota por su `@usuario` y mirá cómo la completan, let
 
 ### El Espacio
 
-Un lugar para tu grupo: una lona con **notas, archivos, kanban, tablas, calendario y pizarrones**, chat y mouses en vivo. Si dos escriben a la vez, los cambios se juntan; y con el **historial** recuperás lo que se sacó. Invitá a quien quieras con un **link de 24 horas**, aunque no tenga Teire.
+Un lugar para tu grupo: una lona con **notas, archivos, documentos `.md`, kanban, tablas, calendario y pizarrones**, unidos con **flechas con texto**, chat y mouses en vivo. Buscá adentro con `Ctrl+F`. Si dos escriben a la vez, los cambios se juntan; y con el **historial** recuperás lo que se sacó. Invitá a quien quieras con un **link de 24 horas**, aunque no tenga Teire.
 
 </td>
 </tr>
@@ -158,6 +158,22 @@ Un **lienzo compartido por todos**, sin dueño, estilo r/place: cada día tenés
 </td>
 </tr>
 </table>
+
+## Tu Espacio, con tu agente de IA
+
+Conectá **Claude Code, Codex, Cursor, Gemini o cualquier agente que hable MCP** y trabajá con él dentro de tu Espacio. Lee el Espacio como un mapa de ideas: las notas, los documentos `.md`, las imágenes y **las flechas con su texto** («inspiró», «depende de»). Y también ordena: crea notas, listas y secciones, escribe documentos en Markdown, pone imágenes y links, y los une con flechas. Si le das permiso, lee tus notas de Teire para entender en qué andás, y lo que anota va a una categoría **«Agentes»**, así nunca se pierde entre lo tuyo.
+
+Lo ves trabajar **en vivo, como a una persona más**: su cara arriba («Claude · de vos»), su cursor yendo a lo que toca y, a la derecha, cada paso que da. Cada paso tiene **Deshacer**, y **Pará** lo frena cuando quieras. Los demás del Espacio también lo ven.
+
+- **Vos decidís:** viene apagado. En **Perfil → Agentes de IA** elegís a qué Espacios entra (solo mirar o también cambiar) y qué puede hacer con tus notas. Las notas con PIN nunca las ve.
+- **Se queda en tu compu:** el agente le habla a la Teire que tenés abierta, con una clave que cambia cada vez que la abrís.
+- **Conectarlo es pegar un comando:** Perfil → Agentes de IA te lo da listo para copiar. Por ejemplo, en Claude Code:
+
+```
+claude mcp add --scope user teire -- "<ruta de Teire>" mcp
+```
+
+Solo en la compu (Windows y Linux), con cuenta. Ver al agente en vivo es parte del **Diseño nuevo de Teire**.
 
 ## Conocé a Pepi
 
