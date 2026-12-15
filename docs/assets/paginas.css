@@ -25,7 +25,7 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .btn.p{background:var(--boton);color:var(--botontxt)}
 .btn.s{background:transparent;border-color:var(--linea);color:var(--texto)}
 .btn.chico{padding:9px 18px;font-size:14px}
-.tema{width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:transparent;color:var(--gris);display:grid;place-items:center;cursor:pointer}
+.tema{flex:none;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--linea);background:transparent;color:var(--gris);display:grid;place-items:center;cursor:pointer}
 .idioma{display:inline-flex;border:1px solid var(--linea);border-radius:99px;padding:2px;background:var(--sup)}
 .idioma a{display:block;color:var(--gris);font:700 12.5px 'Inter';padding:6px 11px;border-radius:99px;text-decoration:none}
 .idioma a[aria-current="true"]{background:var(--boton);color:var(--botontxt)}
