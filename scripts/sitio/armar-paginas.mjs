@@ -109,7 +109,7 @@ const armar = (p, i) => {
     <nav class="legal-indice" aria-label="${t.enEstaPagina}"><p>${t.enEstaPagina}</p><ol>${indice}</ol></nav>
     <article class="legal-texto">
       <h1>${h1}</h1>
-      <p class="fecha">${t.ultima}: ${FECHA[i]}</p>${p.legal && t.aviso ? `\n      <p class="aviso-idioma"><span>${t.aviso} <a href="${ruta(p, 0)}" hreflang="es" lang="es">Read the Spanish version</a>.</span></p>` : ""}
+      <p class="fecha">${t.ultima}: ${(p.fecha ?? FECHA)[i]}</p>${p.legal && t.aviso ? `\n      <p class="aviso-idioma"><span>${t.aviso} <a href="${ruta(p, 0)}" hreflang="es" lang="es">Read the Spanish version</a>.</span></p>` : ""}
       <div class="resumen"><h2>${t.lo}</h2><ul>${resumen}</ul></div>
 ${cuerpo}
     </article>

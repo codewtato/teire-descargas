@@ -16,7 +16,7 @@ const FUNCION_GUARDAR = "https://zggniboficpdfqvbpexu.supabase.co/functions/v1/n
 export const PAGINAS = [
     // ------------------------------------------------------------------ Privacidad
     {
-        id: "privacidad", legal: true,
+        id: "privacidad", legal: true, fecha: ["15 de diciembre de 2026", "December 15, 2026"],
         slug: ["privacidad", "privacy"],
         nav: ["Privacidad", "Privacy"],
         titulo: ["Política de privacidad · Teire", "Privacy policy · Teire"],
@@ -53,6 +53,7 @@ export const PAGINAS = [
 <li><strong>Tus Espacios:</strong> lo que ponés en la lona (notas, listas, pizarrones, archivos de hasta 25 MB, chat y calendario del Espacio), con quién lo compartís y un historial de 14 días para poder recuperar lo que se sacó.</li>
 <li><strong>Tu actividad en Teire:</strong> si estás en línea y tu estado (En línea, Ausente, No molestar o Invisible), la última vez que entraste y tus insignias, como la racha de conexión. Para saber si las funciones se usan, anotamos por día si tuviste la isla prendida o entraste a un Espacio y cuántas veces, pero no qué hacés ahí.</li>
 <li><strong>Premium:</strong> si tenés Premium, hasta cuándo, los regalos que mandaste o recibiste y el identificador del pago que nos da Mercado Pago o PayPal. <strong>Nunca vemos ni guardamos los datos de tu tarjeta.</strong></li>
+<li><strong>Lo que nos escribís desde Ayuda:</strong> tus mensajes, la versión de Teire, tu sistema y el idioma. Si contás un error y elegís sumar el informe, también los últimos errores que registró la app.</li>
 <li><strong>Tus preferencias:</strong> tema, colores, idioma, ajustes de la isla y parecidos.</li>
 </ul>`,
                 `<p>So your things are on all your devices and you can share them, we store on our servers:</p>
@@ -64,6 +65,7 @@ export const PAGINAS = [
 <li><strong>Your Spaces:</strong> what you put on the canvas (notes, lists, whiteboards, files up to 25 MB, chat and the Space's calendar), who you share it with, and a 14-day history so you can recover what was removed.</li>
 <li><strong>Your activity in Teire:</strong> whether you're online and your status (Online, Away, Do not disturb or Invisible), the last time you signed in and your badges, like the connection streak. To know whether features are used, we note per day whether you had the island on or entered a Space and how many times, but not what you do there.</li>
 <li><strong>Premium:</strong> if you have Premium, until when, the gifts you sent or received, and the payment identifier given to us by Mercado Pago or PayPal. <strong>We never see or store your card details.</strong></li>
+<li><strong>What you write to us from Help:</strong> your messages, the Teire version, your system and the language. If you report a bug and choose to include the report, also the latest errors the app logged.</li>
 <li><strong>Your preferences:</strong> theme, colors, language, island settings and similar.</li>
 </ul>`]],
             ["invitados", ["Si entrás a un Espacio con un link", "If you join a Space with a link"], [
@@ -76,6 +78,7 @@ export const PAGINAS = [
 <li><strong>La isla, el portapapeles y las capturas:</strong> Teire mira en tu compu si copiaste un link o sacaste una captura para ofrecerte guardarla. No se manda nada hasta que tocás Guardar.</li>
 <li><strong>La música de la isla:</strong> la isla lee en tu compu qué está sonando (el tema, el artista y la portada) y no lo manda a nuestros servidores. Para mostrar la letra, la app le pide a LRCLIB (lrclib.net) la letra del tema con su título, su artista y su duración y, si ahí no está, a lyrics.ovh.</li>
 <li><strong>Foco y notas pegadas al escritorio:</strong> lo que escribís en qué te enfocás y la posición de las notas pegadas quedan en tu equipo.</li>
+<li><strong>Los errores de la app:</strong> Teire anota los últimos en tu equipo (dónde falló y en qué versión) y tapa lo que parezca texto tuyo. No se mandan solos: salen únicamente si los sumás a una consulta en Ayuda, y ahí los podés leer antes.</li>
 <li><strong>Archivos que arrastrás a una nota:</strong> salvo las imágenes, no se suben. Queda solo el nombre del archivo.</li>
 </ul>`,
                 `<ul>
@@ -84,6 +87,7 @@ export const PAGINAS = [
 <li><strong>The island, the clipboard and screenshots:</strong> Teire checks on your computer whether you copied a link or took a screenshot, to offer to save it. Nothing is sent until you tap Save.</li>
 <li><strong>The island's music:</strong> the island reads on your computer what's playing (the track, the artist and the cover) and doesn't send it to our servers. To show the lyrics, the app asks LRCLIB (lrclib.net) for the track's lyrics using its title, artist and duration and, if it isn't there, lyrics.ovh.</li>
 <li><strong>Focus and notes pinned to the desktop:</strong> what you write as your focus and the position of pinned notes stay on your device.</li>
+<li><strong>App errors:</strong> Teire logs the latest ones on your device (where it failed and in which version) and hides anything that looks like your own text. They are never sent on their own: they only go out if you include them in a message from Help, where you can read them first.</li>
 <li><strong>Files you drag into a note:</strong> except for images, they aren't uploaded. Only the file name is kept.</li>
 </ul>`]],
             ["para-que", ["Para qué usamos tus datos", "What we use your data for"], [
