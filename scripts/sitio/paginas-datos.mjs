@@ -1,5 +1,5 @@
-// Los textos de las páginas de abajo del sitio (privacidad, términos, arrepentimiento, iPhone, notas compartidas
-// y Keep), en español y en inglés, lado a lado: cada texto es [español, inglés].
+// Los textos de las páginas de abajo del sitio (privacidad, términos, arrepentimiento, iPhone, la extensión,
+// notas compartidas y Keep), en español y en inglés, lado a lado: cada texto es [español, inglés].
 // Lo que se cambia en un idioma se cambia en el otro. Se arman con:  node scripts/sitio/armar-paginas.mjs
 //
 // Los links internos se escriben como {{pagina:privacidad}} y el armador los lleva a la dirección de cada idioma.
@@ -414,6 +414,75 @@ export const PAGINAS = [
 <li><strong>I'm not getting notifications.</strong> Check iPhone Settings → Notifications → Teire, and that Focus mode isn't blocking them.</li>
 <li><strong>The shortcut says the code isn't valid.</strong> Generate a new one in Teire and paste it into the shortcut.</li>
 <li><strong>It still doesn't work.</strong> Write to us from Help, inside the app, or at ${CORREO}.</li>
+</ul>`]],
+        ],
+    },
+
+    // ------------------------------------------------------------------ Extensión del navegador
+    {
+        id: "extension",
+        slug: ["extension", "extension"],
+        nav: ["Extensión", "Extension"],
+        fecha: ["19 de diciembre de 2026", "December 19, 2026"],
+        titulo: ["Extensión de Teire para el navegador · Teire", "Teire browser extension · Teire"],
+        descripcion: [
+            "La extensión de Teire para Chrome, Edge y Firefox: guardá cualquier página, texto, imagen o link con el clic derecho y mirá tu día sin cambiar de pestaña.",
+            "The Teire extension for Chrome, Edge and Firefox: save any page, text, image or link with a right-click and check your day without switching tabs.",
+        ],
+        h1: ["Teire en tu navegador", "Teire in your browser"],
+        resumen: [
+            ["Guardás cualquier página, texto, imagen o link con el clic derecho.", "Save any page, text, image or link with a right-click."],
+            ["Con <strong>Alt Shift T</strong> ves lo de hoy y guardás la página con una nota.", "Press <strong>Alt Shift T</strong> to see your day and save the page with a note."],
+            ["Para Chrome, Edge, Brave y Firefox, en la compu.", "For Chrome, Edge, Brave and Firefox, on your computer."],
+            ["Solo lee una página cuando vos la usás.", "It only reads a page when you use it."],
+        ],
+        secciones: [
+            ["instalar", ["Cómo instalarla", "How to install it"], [
+                `<p><strong>Todavía no está en las tiendas.</strong> Cuando esté en la Chrome Web Store, en Edge y en Firefox, vas a tener acá el botón para instalarla en un clic.</p>
+<p>Mientras tanto, todo lo de abajo ya lo hace la app: guardá con la isla en la compu, o desde <a href="/app/">Teire en el navegador</a>.</p>`,
+                `<p><strong>It isn't in the stores yet.</strong> Once it's on the Chrome Web Store, Edge and Firefox, this is where you'll find the button to install it in one click.</p>
+<p>In the meantime, the app already does everything below: save with the island on your computer, or from <a href="/app/">Teire in your browser</a>.</p>`]],
+            ["guardar", ["Guardá desde cualquier página", "Save from any page"], [
+                `<ol class="pasos">
+<li><span>Elegí un texto, o pará el mouse sobre una imagen o un link. Si no elegís nada, se guarda la página.</span></li>
+<li><span>Hacé <strong>clic derecho</strong> y tocá <strong>«Guardar en Teire»</strong>.</span></li>
+<li><span>El ícono de Teire muestra un <strong>✓</strong>. Lo guardado está en <strong>Guardados</strong>, en todos tus equipos.</span></li>
+</ol>`,
+                `<ol class="pasos">
+<li><span>Select some text, or hover over an image or a link. If you don't select anything, the page is saved.</span></li>
+<li><span><strong>Right-click</strong> and choose <strong>“Save to Teire”</strong>.</span></li>
+<li><span>The Teire icon shows a <strong>✓</strong>. What you saved is in <strong>Saved</strong>, on all your devices.</span></li>
+</ol>`]],
+            ["hoy", ["Tu día, a mano", "Your day, at hand"], [
+                `<p>Tocá el ícono de Teire o apretá <strong>Alt Shift T</strong>. Se abre una ventanita con lo que tenés <strong>para hoy</strong>, y desde ahí guardás la página con una nota o abrís Teire.</p>
+<p>La primera vez entrás con tu cuenta de Teire. La extensión recuerda la sesión, nunca tu contraseña.</p>`,
+                `<p>Click the Teire icon or press <strong>Alt Shift T</strong>. A small window opens with what you have <strong>for today</strong>, and from there you can save the page with a note or open Teire.</p>
+<p>The first time, sign in with your Teire account. The extension remembers your session, never your password.</p>`]],
+            ["privacidad", ["Qué ve y qué no", "What it sees and what it doesn't"], [
+                `<ul>
+<li><strong>Solo lee una página cuando vos la usás</strong> (el clic derecho o la ventanita), y solo su dirección, su título y lo que elegiste. No mira lo que navegás ni guarda tu historial.</li>
+<li>Lo que guardás va a tu cuenta de Teire, como todo lo demás: lo cuenta la <a href="{{pagina:privacidad}}">política de privacidad</a>.</li>
+<li>No mete nada en las páginas que visitás. Solo en useteire.app deja una marca para que Teire sepa que la tenés y no te la recomiende.</li>
+<li>Pide lo mínimo: la pestaña en la que la usás, el menú del clic derecho y un lugar donde recordar tu sesión.</li>
+</ul>`,
+                `<ul>
+<li><strong>It only reads a page when you use it</strong> (the right-click or the small window), and only its address, its title and what you selected. It doesn't watch your browsing or keep your history.</li>
+<li>What you save goes to your Teire account, like everything else: the <a href="{{pagina:privacidad}}">privacy policy</a> explains it.</li>
+<li>It doesn't add anything to the pages you visit. Only on useteire.app does it leave a mark, so Teire knows you have it and stops recommending it.</li>
+<li>It asks for the minimum: the tab you use it in, the right-click menu and a place to remember your session.</li>
+</ul>`]],
+            ["preguntas", ["Preguntas", "Questions"], [
+                `<ul>
+<li><strong>¿Funciona en Safari o en el celu?</strong> No, es para los navegadores de la compu. En el celu, guardá con «Compartir» desde la app.</li>
+<li><strong>¿Y si ya tengo Teire en la compu?</strong> Se complementan: la isla guarda desde cualquier app, y la extensión desde el navegador con un clic derecho.</li>
+<li><strong>¿Sirve Teire IA ahí?</strong> Todavía no. Teire IA funciona solo en español.</li>
+<li><strong>¿Tiene costo?</strong> No, es gratis.</li>
+</ul>`,
+                `<ul>
+<li><strong>Does it work on Safari or on my phone?</strong> No, it's for desktop browsers. On your phone, save with “Share” from the app.</li>
+<li><strong>What if I already have Teire on my computer?</strong> They work together: the island saves from any app, and the extension saves from the browser with a right-click.</li>
+<li><strong>Can I use Teire AI there?</strong> Not yet. Teire AI only works in Spanish.</li>
+<li><strong>Does it cost anything?</strong> No, it's free.</li>
 </ul>`]],
         ],
     },
