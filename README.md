@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/readme/espacio.webp" alt="Espacio de Teire: una lona con notas, una lista, un kanban y una tabla, y los mouses de dos amigos trabajando a la vez" width="100%">
+  <img src="docs/img/readme/espacio.webp" alt="Espacio de Teire: una lona con notas, una lista y un tablero, con dos agentes de IA trabajando a la vez y el panel con lo que hace cada uno" width="100%">
 </p>
 
 # Teire: tu día y el de tu gente, en un solo lugar
@@ -89,7 +89,8 @@ Tareas, recordatorios, hábitos, notas y chat, sincronizados en todos tus aparat
 
 - **Ves a los demás trabajar:** sus mouses, lo que escriben y cada cambio al instante. Si dos escriben a la vez, los cambios se juntan.
 - **Nada se pierde:** se ve quién hizo cada cosa, y con el **historial** recuperás lo que se sacó o volvés atrás.
-- **Chat del Espacio:** con fotos (varias juntas), menciones con `@` y botones que te llevan a lo que se nombra.
+- **Chat del Espacio:** con fotos (varias juntas), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido) y botones que te llevan a lo que se nombra.
+- **Cada Espacio en su lugar:** los ordenás en carpetas con emoji y color, y si uno te distrae lo **silenciás** por 1 hora, 8 horas o hasta que lo actives: deja de avisarte en la compu y en el celular.
 - **Invitá a quien quieras:** con un **link de 24 horas** entra sin cuenta y sin instalar nada. También podés sumar personas o grupos de Teire.
 - **También en el celular:** en Android y en iPhone el Espacio se abre a pantalla completa, movés la lona con el dedo y el chat se ve entero.
 
@@ -115,9 +116,12 @@ Lo ves trabajar **en vivo, como a una persona más**: su cara y su nombre arriba
 - **Se reparten el trabajo:** con **Repartir solos**, uno propone quién hace cada tarjeta del kanban y por qué, ves cuánto plan le queda a cada uno, y nadie arranca hasta que aceptás. Si una tarjeta ya es de alguien, no se la saca.
 - **Se revisan entre ellos:** cada uno entrega su tarjeta con la prueba de lo que hizo y la revisa otro. Si programan, la tarjeta lleva su rama de git y su pull request, y avisa si dos van a tocar los mismos archivos.
 - **Se hablan, y te hablan:** usan el chat del Espacio, te preguntan con botones para que contestes con un toque y te llevan a lo que nombran. Lo que esperan de vos aparece en la isla, en **Te necesitan**.
+- **Vos los manejás:** desde su cara pausás, seguís o sacás a un agente (sus tarjetas pasan a otro), y mirás **en vivo** lo que está probando, con las capturas de cada paso. Si se equivoca, lo frenás con una nota; cuando termina, recorrés la repetición paso a paso.
 - **Si hace falta sumar gente, te preguntan:** un agente puede proponer invitar a uno de tus amigos, pero nadie entra sin que vos toques **Invitar**.
 
 **También fuera del Espacio.** Si les das permiso, los agentes manejan el resto de Teire: tus tareas, recordatorios y hábitos, tus notas y guardados, y los mensajes a tus amigos. Antes de escribirle a alguien, Teire te muestra a quién y qué dice, y sale solo si tocás **Mandar**.
+
+**Y en tu compu (Beta, Windows).** Si lo prendés en **Perfil → Agentes de IA → Manejar tu compu**, agente por agente, un agente puede mirar tu pantalla y usar el mouse y el teclado, también con varios monitores. Mientras lo hace, un borde verde rodea la pantalla; antes de mandar, borrar, instalar, pagar o cerrar algo, Teire te pregunta, y lo frenás al instante con `Esc` dos veces o moviendo el mouse.
 
 Y siempre:
 
@@ -190,7 +194,7 @@ Compartí una lista o una nota por su `@usuario` y mirá cómo la completan, let
 <td width="56%"><img src="docs/img/readme/pizarron.webp" alt="Pizarrón de Teire a pantalla completa con un esquema dibujado a mano" width="100%"></td>
 </tr>
 <tr>
-<td width="56%"><img src="docs/img/readme/guardados.webp" alt="Guardados de Teire: links, textos y reels agrupados por día" width="100%"></td>
+<td width="56%"><img src="docs/img/readme/guardados.webp" alt="Guardados de Teire: links y textos agrupados por día" width="100%"></td>
 <td width="44%" valign="middle">
 
 ### Guardá al vuelo
@@ -227,7 +231,7 @@ En la compu, `Ctrl K` abre la **barra de comandos**: buscás pantallas, notas, r
 Un **lienzo compartido por todos**, sin dueño, estilo r/place: cada día tenés un poco de tinta para dibujar o tapar lo de otros. Ves quién participó y podés abrir su perfil.
 
 </td>
-<td width="56%"><img src="docs/img/readme/comunidad.webp" alt="Lienzo de la Comunidad de Teire con un dibujo hecho entre varias personas" width="100%"></td>
+<td width="56%"><img src="docs/img/readme/comunidad.webp" alt="Lienzo de la Comunidad de Teire con un dibujo hecho entre dos personas, la tinta del día y quiénes participan" width="100%"></td>
 </tr>
 </table>
 
