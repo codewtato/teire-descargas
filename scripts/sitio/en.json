@@ -198,7 +198,6 @@
   "👑 Roles, Jefe y plan": "👑 Roles, Lead & quota",
   "🧩 Repartir solos y revisión": "🧩 Auto-split & peer review",
   "❓ Preguntas y «Te necesitan»": "❓ Questions & “Needs you”",
-  "🛡 Permisos y Guía del Espacio": "🛡 Permissions & Space guide",
   "Roles y ahorro de tokens": "Roles & token savings",
   "Elegís un Jefe, dás roles y ves cuánto plan le queda a cada uno.": "Pick a Lead, assign roles, and see how much plan quota each agent has left.",
   "Tocás la cara de cualquier agente en el chat para cambiarle el nombre o darle su rol: Jefe, Diseño, Programa, Revisa, Prueba o uno tuyo.": "Tap any agent's avatar in chat to rename it or set its role: Lead, Design, Coding, Review, Testing or a custom one.",
@@ -412,5 +411,10 @@
   "Cerrar": "Close",
   "Hacé una pregunta…": "Ask a question…",
   "Enviar": "Send",
-  "Las respuestas salen de useteire.app: lo que escribís queda en esta página.": "Answers come from useteire.app: what you type stays on this page."
+  "Las respuestas salen de useteire.app: lo que escribís queda en esta página.": "Answers come from useteire.app: what you type stays on this page.",
+  "Desde su cara pausás, seguís o sacás a un agente, y mirás en vivo lo que está probando: cada paso con su captura, y la repetición cuando termina.": "From an agent's face you can pause it, resume it or remove it, and watch live what it's testing: every step with its screenshot, and the replay when it's done.",
+  "Manejar tu compu (Beta, Windows):": "Control your computer (Beta, Windows):",
+  "si lo prendés, un agente mira tu pantalla y usa el mouse y el teclado, con un borde verde mientras lo hace. Antes de algo delicado te pregunta, y lo frenás con Esc dos veces o moviendo el mouse.": "once you turn it on, an agent can see your screen and use the mouse and keyboard, with a green border while it works. Before anything sensitive it asks you, and you can stop it by pressing Esc twice or moving the mouse.",
+  "Respondés a un mensaje puntual, dictás por voz (Beta) y, si te nombran con @, suena un tono distinto. Ajustás letra, lado y fondo (sólido, vidrio o transparente con pin «Siempre adelante»). Si un agente nombra algo, un botón te lleva directo hasta ahí. ¿Un Espacio te distrae? Lo silenciás por 1 hora, 8 horas o hasta que lo actives, y ordenás tus Espacios en carpetas con emoji y color.": "Reply to a specific message, dictate by voice (Beta), and hear a distinct chime when someone @mentions you. Adjust font size, side and backdrop (solid, glass or transparent with an “Always on top” pin). When an agent mentions an item, one tap takes you straight to it. Is a Space getting distracting? Mute it for 1 hour, 8 hours or until you turn it back on, and sort your Spaces into folders with an emoji and a color.",
+  "🛡 Permisos, control y Guía": "🛡 Permissions, control & guide"
 }
