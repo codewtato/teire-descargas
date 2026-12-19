@@ -50,16 +50,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://useteire.app/en/iphone/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://useteire.app/iphone/"/>
   </url>
-  <url><loc>https://useteire.app/extension/</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://useteire.app/extension/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://useteire.app/en/extension/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://useteire.app/extension/"/>
-  </url>
-  <url><loc>https://useteire.app/en/extension/</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://useteire.app/extension/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://useteire.app/en/extension/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://useteire.app/extension/"/>
-  </url>
   <url><loc>https://useteire.app/notas-compartidas/</loc><lastmod>2026-11-13</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://useteire.app/notas-compartidas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://useteire.app/en/shared-notes/"/>

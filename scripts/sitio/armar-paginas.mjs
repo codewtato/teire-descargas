@@ -11,6 +11,10 @@ import { PAGINAS, FECHA, FECHA_ISO } from "./paginas-datos.mjs";
 
 const docs = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "docs");
 const SITIO = "https://useteire.app";
+// INTERRUPTOR DE LA EXTENSIÓN (tato, 19/12): mientras no esté en las tiendas, su página se arma pero no se enlaza (ni el pie
+// ni el mapa del sitio) y no se indexa. Va junto con EXTENSION_PUBLICADA de la app (src/ui/extensionNavegador.ts).
+const EXTENSION_PUBLICADA = false;
+const escondida = (p) => p.id === "extension" && !EXTENSION_PUBLICADA;
 const LANGS = ["es", "en"];
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const sinEtiquetas = (t) => t.replace(/<[^>]+>/g, "");
@@ -73,7 +77,7 @@ const armar = (p, i) => {
 <link rel="alternate" hreflang="${LANGS[i]}" href="${url}">
 <link rel="alternate" hreflang="${LANGS[1 - i]}" href="${par}">
 <link rel="alternate" hreflang="x-default" href="${SITIO + ruta(p, 0)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${escondida(p) ? "noindex, nofollow" : "index, follow"}">
 <meta name="theme-color" content="#0B0B0C">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="${t.locale}">
@@ -118,7 +122,7 @@ ${cuerpo}
 <footer><div class="ancho">
   <div><a class="logo" href="${home(i)}">${LOGO}teire</a><p style="margin-top:10px;max-width:26ch">${t.lema}</p></div>
   <div><h4>${t.pie1}</h4><a href="${home(i)}#funciones">${i === 0 ? "Funciones" : "Features"}</a><a href="${home(i)}#espacio">${i === 0 ? "Espacio" : "Space"}</a><a href="${home(i)}#premium">Premium</a><a href="/app/">${t.abrirNavegador}</a></div>
-  <div><h4>${t.pie2}</h4>${link("alternativa-google-keep")}${link("notas-compartidas")}${link("iphone")}${link("extension")}</div>
+  <div><h4>${t.pie2}</h4>${link("alternativa-google-keep")}${link("notas-compartidas")}${link("iphone")}${EXTENSION_PUBLICADA ? link("extension") : ""}</div>
   <div><h4>${t.pie3}</h4>${link("privacidad")}${link("terminos")}${link("arrepentimiento")}</div>
   <div class="ult">© 2026 Teire · useteire.app · <a href="https://github.com/codewtato/${repo[i]}/releases">${t.anteriores}</a> · <a href="https://github.com/codewtato/${repo[i]}/issues">${t.reportar}</a></div>
 </div></footer>
@@ -158,7 +162,7 @@ const entrada = (es, en, prio) => [es, en].map((u, k) => `  <url><loc>${SITIO}${
 writeFileSync(join(docs, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entrada("/", "/en/", "1.0")}
-${PAGINAS.map((p) => entrada(ruta(p, 0), ruta(p, 1), prioridad[p.id] ?? "0.5")).join("\n")}
+${PAGINAS.filter((p) => !escondida(p)).map((p) => entrada(ruta(p, 0), ruta(p, 1), prioridad[p.id] ?? "0.5")).join("\n")}
 </urlset>
 `);
-console.log(`Listo: ${PAGINAS.length * 2} páginas y docs/sitemap.xml.`);
+console.log(`Listo: ${PAGINAS.length * 2} páginas y docs/sitemap.xml.${EXTENSION_PUBLICADA ? "" : " La de la extensión, sin enlazar (EXTENSION_PUBLICADA = false)."}`);
