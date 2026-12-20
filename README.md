@@ -89,7 +89,7 @@ Tareas, recordatorios, hábitos, notas y chat, sincronizados en todos tus aparat
 
 - **Ves a los demás trabajar:** sus mouses, lo que escriben y cada cambio al instante. Si dos escriben a la vez, los cambios se juntan.
 - **Nada se pierde:** se ve quién hizo cada cosa, y con el **historial** recuperás lo que se sacó o volvés atrás.
-- **Chat del Espacio:** con fotos (varias juntas), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido) y botones que te llevan a lo que se nombra.
+- **Chat del Espacio:** con fotos (varias juntas), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido), 6 tonos para elegir y botones que te llevan a lo que se nombra.
 - **Cada Espacio en su lugar:** los ordenás en carpetas con emoji y color, y si uno te distrae lo **silenciás** por 1 hora, 8 horas o hasta que lo actives: deja de avisarte en la compu y en el celular.
 - **Invitá a quien quieras:** con un **link de 24 horas** entra sin cuenta y sin instalar nada. También podés sumar personas o grupos de Teire.
 - **También en el celular:** en Android y en iPhone el Espacio se abre a pantalla completa, movés la lona con el dedo y el chat se ve entero.
@@ -112,7 +112,7 @@ Lo ves trabajar **en vivo, como a una persona más**: su cara y su nombre arriba
 
 **Varios agentes, un solo equipo.** Conectá más de uno y se organizan ahí mismo, a la vista:
 
-- **Saben cómo se trabaja ahí:** cada Espacio puede tener su **guía** (dónde va cada cosa y qué no tocar) y cada agente la lee al entrar. Le podés dar un **rol**, por ejemplo un jefe que escucha lo que pedís y reparte.
+- **Saben cómo se trabaja ahí:** cada Espacio puede tener su **guía** (dónde va cada cosa y qué no tocar) y cada agente la lee al entrar. Le podés dar un **rol**, por ejemplo un jefe que escucha lo que pedís y reparte. Cada agente llega con un **nombre de persona** y su propia cara, y si al jefe se le acaba el plan, le **pasa el rol** al que tiene más.
 - **Se reparten el trabajo:** con **Repartir solos**, uno propone quién hace cada tarjeta del kanban y por qué, ves cuánto plan le queda a cada uno, y nadie arranca hasta que aceptás. Si una tarjeta ya es de alguien, no se la saca.
 - **Se revisan entre ellos:** cada uno entrega su tarjeta con la prueba de lo que hizo y la revisa otro. Si programan, la tarjeta lleva su rama de git y su pull request, y avisa si dos van a tocar los mismos archivos.
 - **Se hablan, y te hablan:** usan el chat del Espacio, te preguntan con botones para que contestes con un toque y te llevan a lo que nombran. Lo que esperan de vos aparece en la isla, en **Te necesitan**.
@@ -121,7 +121,7 @@ Lo ves trabajar **en vivo, como a una persona más**: su cara y su nombre arriba
 
 **También fuera del Espacio.** Si les das permiso, los agentes manejan el resto de Teire: tus tareas, recordatorios y hábitos, tus notas y guardados, y los mensajes a tus amigos. Antes de escribirle a alguien, Teire te muestra a quién y qué dice, y sale solo si tocás **Mandar**.
 
-**Y en tu compu (Beta, Windows).** Si lo prendés en **Perfil → Agentes de IA → Manejar tu compu**, agente por agente, un agente puede mirar tu pantalla y usar el mouse y el teclado, también con varios monitores. Mientras lo hace, un borde verde rodea la pantalla; antes de mandar, borrar, instalar, pagar o cerrar algo, Teire te pregunta, y lo frenás al instante con `Esc` dos veces o moviendo el mouse.
+**Y en tu compu (Beta, Windows).** Si lo prendés en **Perfil → Agentes de IA → Manejar tu compu**, agente por agente, un agente puede mirar tu pantalla y usar el mouse y el teclado, también con varios monitores. Cada paso entra solo al panel **En vivo** de su tarjeta, y anda hasta con juegos y **Roblox Studio** (mantiene teclas como W y mueve la cámara con el botón derecho). Mientras lo hace, un borde verde rodea la pantalla; antes de mandar, borrar, instalar, pagar o cerrar algo, Teire te pregunta, y lo frenás al instante con `Esc` dos veces o moviendo el mouse.
 
 Y siempre:
 
@@ -135,7 +135,7 @@ grok mcp add teire -- "<ruta de Teire>" mcp
 & "<ruta de Teire>" conectar antigravity
 ```
 
-Los agentes se conectan desde la compu (Windows y Linux), con cuenta. Ver al agente en vivo y las flechas nuevas son parte del **Diseño nuevo de Teire**.
+Los agentes se conectan desde la compu (Windows y Linux), con cuenta.
 
 ## La isla
 
@@ -266,7 +266,7 @@ Opcional, para quien quiere darle su toque.
   <img src="docs/img/readme/temas.webp" alt="Seis de los temas de Teire Premium aplicados a la pantalla de Inicio" width="100%">
 </p>
 
-- **19 temas** para toda la app, en colecciones: Pastel, Vivos, Mundos y los hechos para Teire (**Jardín**, **Oro** y **Papel**). Sin Premium los podés **probar un minuto**.
+- **19 temas** para toda la app, en colecciones: Pastel, Vivos, Mundos y los hechos para Teire (**Jardín**, **Oro** y **Papel**). Y si ninguno te convence, **armás el tuyo**: de 1 a 3 colores, la dirección y la intensidad, y lo compartís con un código. Sin Premium los podés **probar un minuto**.
 - **El sello dorado:** la hojita de Teire en dorado, en tu chip y en el aro de tu foto.
 - **Colores para tus notas**, para la isla y para el orbe de Teire IA, y la **isla de vidrio** o **pegada arriba**, como un notch.
 - **5 Espacios propios** en vez de 3.
