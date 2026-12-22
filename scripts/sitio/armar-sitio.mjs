@@ -4,9 +4,12 @@
 // Qué se edita y dónde:
 //   - plantilla.html : el diseño y los textos en español.
 //   - en.json        : cada texto en español de la plantilla → su versión en inglés.
-//   - este archivo   : las preguntas frecuentes (en los dos idiomas), el <head>, los datos para buscadores y el script.
+//   - logos.svg      : los logos de los agentes.
+//   - docs/assets/web: los guiones de la portada (Pepi 3D, la gota que se transforma, los sonidos y las escenas).
+//   - este archivo   : las preguntas frecuentes (en los dos idiomas), el <head> y los datos para buscadores.
 // Lo que se cambia en un idioma se cambia en el otro: si falta una traducción, el script avisa al terminar.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,15 +28,7 @@ const TEXTOS = {
         imagenAlt: "Teire: tu Espacio en vivo con tu gente y tus agentes, y la isla arriba de tu pantalla",
         locale: "es_AR",
         imagen: `${SITIO}/img/compartir.png`,
-        descargar: "Descargar para ",
-        iphone: "Instalar en iPhone",
-        iphoneUrl: "/iphone/",
-        soNota: "",
         issues: "https://github.com/codewtato/teire-descargas/issues",
-        saludo: "Hola, preguntá lo que quieras de Teire: cómo funciona el Espacio, cómo conectar agentes de IA, la isla o cómo instalarla. Las respuestas salen de este sitio.",
-        nada: 'No encontré eso en el sitio. Escribinos desde Ayuda dentro de la app, o en <a href="https://github.com/codewtato/teire-descargas/issues" target="_blank" rel="noopener">GitHub</a>, y te respondemos.',
-        campo: "Hacé una pregunta…", boton: "Preguntá", tituloPanel: "Preguntale a Teire", cerrar: "Cerrar", enviar: "Enviar",
-        pie: "Las respuestas salen de useteire.app: lo que escribís queda en esta página.",
         appDesc: "Espacio colaborativo en vivo con notas, listas, tableros kanban con fotos, bocetos HTML, documentos Markdown, gráficos, archivos, flechas con texto y agentes de IA (MCP) coordinados por roles, más una isla arriba de tu pantalla en Windows y Linux con tu día, música con letra, foco, hábitos, escenas y amigos. Gratis para Windows, Linux, Android e iPhone.",
         faqAbierta: true,
     },
@@ -44,14 +39,7 @@ const TEXTOS = {
         imagenAlt: "Teire: your live Space with your people and your agents, plus the island at the top of your screen",
         locale: "en_US",
         imagen: `${SITIO}/img/compartir-en.png`,
-        descargar: "Download for ",
-        iphone: "Open on iPhone",
-        iphoneUrl: "/app/",
         issues: "https://github.com/codewtato/teire-downloads/issues",
-        saludo: "Hi, ask anything about Teire: how Spaces work, how to connect AI agents, the island, or how to install it. Answers come straight from this site.",
-        nada: 'I couldn\'t find that on the site. Write to us from Help inside the app, or on <a href="https://github.com/codewtato/teire-downloads/issues" target="_blank" rel="noopener">GitHub</a>, and we\'ll reply.',
-        campo: "Ask a question…", boton: "Ask", tituloPanel: "Ask Teire", cerrar: "Close", enviar: "Send",
-        pie: "Answers come from useteire.app: what you type stays on this page.",
         appDesc: "Live collaborative Space with notes, lists, kanban boards with photos, HTML sketches, Markdown docs, charts, files, labeled arrows and AI agents (MCP) coordinated by roles, plus an island at the top of your screen on Windows and Linux with your day, music with lyrics, focus, habits, scenes and friends. Free for Windows, Linux, Android and iPhone.",
     },
 };
@@ -70,7 +58,7 @@ const FAQ = [
       a: { es: "Desde Perfil → Agentes de IA activás el puente local MCP y copiás el comando listo para Claude Code, Codex, Antigravity, Gemini, Grok o Cursor. Entran con el logo de su empresa, leen la Guía del Espacio, reciben roles (como Jefe, Diseño o Revisión), proponen cómo repartirse las tarjetas según el plan que les queda, hacen preguntas con botones en «Te necesitan» y hasta podés aprobar permisos de Claude Code desde Teire.", en: "From Profile → AI agents you turn on the local MCP bridge and copy the ready-made command for Claude Code, Codex, Antigravity, Gemini, Grok or Cursor. They join with their company logo, read the Space Guide, take roles (like Chief, Design or Review), propose how to split kanban cards based on remaining plan quota, ask button questions in “Needs you”, and even let you approve Claude Code permissions right from Teire." } },
     { k: ["gratis", "cuesta", "precio", "pagar", "premium", "free", "cost", "price", "pay"],
       q: { es: "¿Teire es gratis? ¿Qué suma Premium?", en: "Is Teire free? What does Premium add?" },
-      a: { es: "Sí, todo lo esencial viene gratis: 3 Espacios propios, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. Teire Premium es opcional y suma 5 Espacios propios en vez de 3, temas pastel para la app (o armás el tuyo con tus colores), colores con vidrio para la isla y 60 pedidos por día a Teire IA en vez de 20.", en: "Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Teire Premium is optional and adds 5 Spaces of your own instead of 3, pastel app themes (or build your own from your colors), color and glass styles for the island, and 60 daily Teire AI requests instead of 20." } },
+      a: { es: "Sí, todo lo esencial viene gratis: 3 Espacios propios, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. Teire Premium es opcional y suma 5 Espacios propios en vez de 3, temas para toda la app (o armás el tuyo con tus colores), colores con vidrio para la isla y 60 pedidos por día a Teire IA en vez de 20.", en: "Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Teire Premium is optional and adds 5 Spaces of your own instead of 3, themes for the whole app (or build your own from your colors), color and glass styles for the island, and 60 daily Teire AI requests instead of 20." } },
     { k: ["isla", "linux", "fedora", "gnome", "celular", "android", "pantalla completa", "island", "phone", "fullscreen"],
       q: { es: "¿La isla anda en Linux y cómo se ve el Espacio en el celular?", en: "Does the island work on Linux, and how do Spaces look on phones?" },
       a: { es: "La isla funciona en Windows y en Linux (probada en Fedora con GNOME), con cuenta. En Android e iPhone tenés toda la app y el Espacio abre a pantalla completa para moverte con un dedo, hacer zoom con dos y contestar a tus agentes al paso.", en: "The island works on Windows and Linux (tested on Fedora with GNOME), with an account. On Android and iPhone you get the full app and Spaces open full-screen so you can pan with one finger, pinch to zoom, and reply to your agents on the go." } },
@@ -96,16 +84,10 @@ const FAQ = [
       q: { es: "¿Teire está en inglés? ¿Y Teire IA?", en: "Is Teire available in English? What about Teire AI?" },
       a: { es: "Toda la app, los Espacios y la isla están en español y en inglés (Pepi se llama Pip en inglés). Teire IA, la asistente por voz y órdenes «Oye Teire», por ahora funciona solo en español.", en: "The whole app, Spaces and the island are in Spanish and English (Pepi is called Pip in English). Teire AI, the “Oye Teire” voice and command assistant, works in Spanish only for now." } },
 ];
-const SUGERIDAS = [0, 2, 3, 4];
 
 // ---------------------------------------------------------------- utilidades
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const jsonEnHtml = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const faltan = new Set();
-
-// Deja solo el bloque del idioma pedido: <!--solo:es--> ... <!--/solo-->
-const soloIdioma = (html, L) =>
-    html.replace(/<!--solo:(es|en)-->\n?([\s\S]*?)<!--\/solo-->\n?/g, (_, l, cuerpo) => (l === L ? cuerpo : ""));
 
 // Pasa al inglés cada texto de la plantilla (y sus atributos) con el diccionario.
 const traducir = (html) => {
@@ -114,7 +96,7 @@ const traducir = (html) => {
     let enBloqueEn = false;
     // Nombres propios, fragmentos de código, letras de canciones y marcadores: no se traducen.
     const igual = new Set([
-        "teire", "Teire", "Windows", "Linux", "Android", "Premium",
+        "teire", "Teire", "Windows", "Linux", "Android", "Premium", "plantilla.html", ".pdf", "Leo", "Juli", "Claude", "Spotify", "Soda Stereo", "© 2026 Teire · useteire.app ·", "Tus", "cosas", "son", "tuyas,", "importante",
         "Claude Code", "Claude Code 3", "Antigravity", "Codex", "Grok",
         "Ana", "Sofi", "@tato", "Idioma / Language",
         "De Música Ligera", "· Soda Stereo", "Soda Stereo · Spotify",
@@ -178,7 +160,7 @@ const head = (L) => {
         `<link rel="alternate" hreflang="en" href="${SITIO}/en/">`,
         `<link rel="alternate" hreflang="x-default" href="${SITIO}/">`,
         `<meta name="robots" content="index, follow, max-image-preview:large">`,
-        `<meta name="theme-color" content="#0B0B0C">`,
+        `<meta name="theme-color" content="#080C0A">`,
         `<meta name="author" content="Teire">`,
         `<meta property="og:type" content="website">`,
         `<meta property="og:locale" content="${T.locale}">`,
@@ -199,211 +181,64 @@ const head = (L) => {
         `<link rel="icon" href="/img/icono-32.png" type="image/png" sizes="32x32">`,
         `<link rel="apple-touch-icon" href="/img/icono-180.png">`,
         `<link rel="preload" href="/assets/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`,
-        `<link rel="preload" href="/assets/fuentes/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>`,
-        `<link rel="preload" href="/assets/fuentes/material-symbols-rounded.woff2" as="font" type="font/woff2" crossorigin>`,
-        `<script>try{if(localStorage.getItem('tema-sitio')==='oscuro')document.documentElement.dataset.tema='oscuro'}catch(e){}</script>`,
+        `<link rel="preload" href="/assets/fuentes/playfair-display-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>`,
         ir,
         `<script type="application/ld+json">\n${JSON.stringify(datos, null, 2).replace(/</g, "\\u003c")}\n</script>`,
     ].filter(Boolean).join("\n");
 };
 
-// ---------------------------------------------------------------- script de la página
-const script = (L) => {
-    const T = TEXTOS[L];
-    const qa = FAQ.map((f) => ({ k: f.k, q: f.q[L], a: f.a[L] }));
-    const msg = { saludo: T.saludo, nada: T.nada, campo: T.campo, boton: T.boton, titulo: T.tituloPanel, cerrar: T.cerrar, enviar: T.enviar, pie: T.pie };
-    return `<script>
-(() => {
-  const QA = ${jsonEnHtml(qa)};
-  const SUGERIDAS = ${JSON.stringify(SUGERIDAS)};
-  const MSG = ${jsonEnHtml(msg)};
-  const DESCARGAR = ${JSON.stringify({ para: T.descargar, iphone: T.iphone, iphoneUrl: T.iphoneUrl })};
-  const REPO = 'https://github.com/codewtato/teire-descargas/releases';
-
-  // Tema claro / oscuro (se recuerda)
-  const raiz = document.documentElement;
-  const botonTema = document.getElementById('tema');
-  const pintarTema = () => { if (botonTema && botonTema.firstElementChild) botonTema.firstElementChild.textContent = raiz.dataset.tema === 'oscuro' ? 'light_mode' : 'dark_mode'; };
-  if (botonTema) {
-    botonTema.addEventListener('click', () => {
-      raiz.dataset.tema = raiz.dataset.tema === 'oscuro' ? '' : 'oscuro';
-      try { localStorage.setItem('tema-sitio', raiz.dataset.tema === 'oscuro' ? 'oscuro' : 'claro'); } catch (e) {}
-      pintarTema();
-    });
-    pintarTema();
-  }
-
-  // Idioma: quien elige con ES · EN no vuelve a ser redirigida
-  document.querySelectorAll('.idioma a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('idioma-sitio', a.dataset.lang); } catch (e) {} }));
-
-  // Pestañas con teclado (Enter o Espacio sobre cada pastilla)
-  document.querySelectorAll('.pills label[for]').forEach((lbl) => {
-    lbl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const inp = document.getElementById(lbl.getAttribute('for'));
-        if (inp) { inp.checked = true; inp.dispatchEvent(new Event('change')); }
-      }
-    });
-  });
-
-  // Flechas conectadas exactamente desde el centro de cada puntito conector hasta el borde del destino
-  function trazarCurva(cont, desdeEl, hastaEl, ladoDestino, pathEl, headEl, lblEl) {
-    if (!cont || !desdeEl || !hastaEl || !pathEl) return;
-    const rc = cont.getBoundingClientRect();
-    const r1 = desdeEl.getBoundingClientRect();
-    const r2 = hastaEl.getBoundingClientRect();
-    if (!rc.width || !r1.width || !r2.width) {
-      pathEl.style.display = 'none';
-      if (headEl) headEl.style.display = 'none';
-      if (lblEl) lblEl.style.display = 'none';
-      return;
-    }
-    pathEl.style.display = '';
-    if (headEl) headEl.style.display = '';
-    if (lblEl) lblEl.style.display = '';
-
-    const x1 = r1.left - rc.left + r1.width / 2;
-    const y1 = r1.top - rc.top + r1.height / 2;
-    let x2, y2, cx1, cy1, cx2, cy2, head;
-
-    if (ladoDestino === 'left') {
-      x2 = r2.left - rc.left;
-      y2 = r2.top - rc.top + r2.height / 2;
-      const dx = Math.max(36, Math.abs(x2 - x1) * 0.5);
-      cx1 = x1 + dx; cy1 = y1;
-      cx2 = x2 - dx; cy2 = y2;
-      head = 'M ' + (x2 - 8).toFixed(1) + ' ' + (y2 - 5.5).toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + (x2 - 8).toFixed(1) + ' ' + (y2 + 5.5).toFixed(1);
-    } else {
-      x2 = r2.left - rc.left + r2.width * 0.52;
-      y2 = r2.top - rc.top;
-      cx1 = x1 + 44; cy1 = y1;
-      cx2 = x2;      cy2 = y2 - 54;
-      head = 'M ' + (x2 - 5.5).toFixed(1) + ' ' + (y2 - 8).toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + (x2 + 5.5).toFixed(1) + ' ' + (y2 - 8).toFixed(1);
-    }
-
-    const d = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C ' + cx1.toFixed(1) + ' ' + cy1.toFixed(1) + ', ' + cx2.toFixed(1) + ' ' + cy2.toFixed(1) + ', ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
-    pathEl.setAttribute('d', d);
-    if (headEl) headEl.setAttribute('d', head);
-
-    if (lblEl) {
-      const mx = 0.125 * x1 + 0.375 * cx1 + 0.375 * cx2 + 0.125 * x2;
-      const my = 0.125 * y1 + 0.375 * cy1 + 0.375 * cy2 + 0.125 * y2;
-      lblEl.style.left = mx.toFixed(1) + 'px';
-      lblEl.style.top = my.toFixed(1) + 'px';
-    }
-    return d;
-  }
-
-  function actualizarFlechas() {
-    const hero = document.getElementById('heroLona');
-    const svgHero = document.getElementById('svgHero');
-    if (hero && svgHero) {
-      const r = hero.getBoundingClientRect();
-      if (r.width && r.height) {
-        svgHero.setAttribute('viewBox', '0 0 ' + r.width.toFixed(1) + ' ' + r.height.toFixed(1));
-        trazarCurva(hero, document.getElementById('dotTarjetaHero'), document.getElementById('grafCargaHero'), 'top', document.getElementById('pathHero1'), document.getElementById('headHero1'), document.getElementById('lblHero1'));
-        trazarCurva(hero, document.getElementById('dotNotaHero'), document.getElementById('docDeployHero'), 'top', document.getElementById('pathHero2'), document.getElementById('headHero2'), document.getElementById('lblHero2'));
-      }
-    }
-    const s3 = document.getElementById('stageS3');
-    const svgS3 = document.getElementById('svgS3');
-    if (s3 && svgS3) {
-      const r3 = s3.getBoundingClientRect();
-      if (r3.width && r3.height) {
-        svgS3.setAttribute('viewBox', '0 0 ' + r3.width.toFixed(1) + ' ' + r3.height.toFixed(1));
-        const d3 = trazarCurva(s3, document.getElementById('dotS3'), document.getElementById('s3Dest'), 'left', document.getElementById('pathS3Base'), document.getElementById('headS3'), document.getElementById('lblS3'));
-        const pulso = document.getElementById('pathS3Pulso');
-        if (d3 && pulso) pulso.setAttribute('d', d3);
-      }
-    }
-  }
-
-  actualizarFlechas();
-  window.addEventListener('load', actualizarFlechas);
-  window.addEventListener('resize', actualizarFlechas);
-  if (window.ResizeObserver) {
-    const ro = new ResizeObserver(actualizarFlechas);
-    const h = document.getElementById('heroLona');
-    const s = document.getElementById('stageS3');
-    if (h) ro.observe(h);
-    if (s) ro.observe(s);
-  }
-
-  // Descargas: el botón grande reconoce tu sistema y baja directo el instalador de la última versión
-  const ua = navigator.userAgent;
-  const esIphone = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  const so = esIphone ? 'iphone' : /android/i.test(ua) ? 'android' : /windows/i.test(ua) ? 'windows' : /linux|x11|cros/i.test(ua) ? 'linux' : 'otro';
-  const NOMBRES = { windows: 'Windows', android: 'Android', linux: 'Linux' };
-  document.querySelectorAll('[data-descargar]').forEach((b) => {
-    const texto = b.querySelector('[data-texto]') || b;
-    if (so === 'iphone') { texto.textContent = DESCARGAR.iphone; b.href = DESCARGAR.iphoneUrl; }
-    else if (NOMBRES[so]) { texto.textContent = DESCARGAR.para + NOMBRES[so]; b.href = so === 'android' ? REPO + '/download/android/Teire.apk' : REPO + '/latest'; }
-  });
-  fetch('https://api.github.com/repos/codewtato/teire-descargas/releases/latest')
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((v) => {
-      const archivos = v.assets || [];
-      const buscar = (fin) => archivos.find((a) => a.name.toLowerCase().endsWith(fin));
-      const clave = { windows: 'setup.exe', linux: '.appimage' }[so];
-      const propio = clave && buscar(clave);
-      if (propio) document.querySelectorAll('[data-descargar]').forEach((b) => (b.href = propio.browser_download_url));
-      document.querySelectorAll('[data-buscar]:not([data-buscar=".apk"])').forEach((a) => { const f = buscar(a.dataset.buscar.toLowerCase()); if (f) a.href = f.browser_download_url; });
-    })
-    .catch(() => {});
-
-  // Preguntá: responde con lo que dice el sitio (sin servidor, sin IA)
-  const sacarAcentos = (t) => t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
-  const mensajes = document.getElementById('preg-msgs');
-  const poner = (html, yo) => { const d = document.createElement('div'); d.className = 'preg-m' + (yo ? ' yo' : ''); d.innerHTML = html; mensajes.appendChild(d); mensajes.scrollTop = mensajes.scrollHeight; return d; };
-  const escapar = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const responder = (texto) => {
-    const limpio = sacarAcentos(texto);
-    let mejor = null, puntaje = 0;
-    for (const x of QA) { const p = x.k.reduce((a, k) => a + (limpio.includes(sacarAcentos(k)) ? 1 : 0), 0); if (p > puntaje) { puntaje = p; mejor = x; } }
-    poner(mejor ? escapar(mejor.a) : MSG.nada);
-  };
-  const caja = document.createElement('div'); caja.className = 'preg-sug';
-  SUGERIDAS.forEach((i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = QA[i].q; b.addEventListener('click', () => { poner(escapar(QA[i].q), true); poner(escapar(QA[i].a)); }); caja.appendChild(b); });
-  const panel = document.getElementById('preg-panel');
-  const btnPreg = document.getElementById('preg-abrir');
-  const campo = document.getElementById('preg-campo');
-  document.getElementById('preg-btn-txt').textContent = MSG.boton;
-  document.getElementById('preg-tit').textContent = MSG.titulo;
-  panel.setAttribute('aria-label', MSG.titulo);
-  document.getElementById('preg-cerrar').setAttribute('aria-label', MSG.cerrar);
-  campo.placeholder = MSG.campo;
-  document.querySelector('#preg-form button').setAttribute('aria-label', MSG.enviar);
-  document.getElementById('preg-pie').textContent = MSG.pie;
-  poner(MSG.saludo); mensajes.appendChild(caja);
-  const abrir = () => { panel.classList.add('abierto'); btnPreg.style.display = 'none'; campo.focus(); };
-  btnPreg.addEventListener('click', abrir);
-  document.getElementById('preg-cerrar').addEventListener('click', () => { panel.classList.remove('abierto'); btnPreg.style.display = ''; });
-  document.getElementById('preg-form').addEventListener('submit', (e) => { e.preventDefault(); const t = campo.value.trim(); if (!t) return; poner(escapar(t), true); campo.value = ''; responder(t); });
-  if (location.hash === '#preguntar') abrir();
-})();
-</script>`;
+// ---------------------------------------------------------------- piezas de la portada
+const assets = join(docs, "assets");
+const leer = (ruta) => readFileSync(join(assets, ruta), "utf8").replace(/\r\n/g, "\n");
+// Los archivos llevan una marca de su contenido: si cambian, el navegador no usa el viejo guardado.
+const conMarca = (ruta) => `/assets/${ruta}?v=${createHash("sha256").update(readFileSync(join(assets, ruta))).digest("hex").slice(0, 8)}`;
+const letra = (familia, estilo, peso, archivo, muestra = "swap") =>
+    `@font-face{font-family:'${familia}';font-style:${estilo};font-weight:${peso};font-display:${muestra};src:url(/assets/fuentes/${archivo}.woff2) format('woff2')}`;
+const FUENTES = [
+    letra("Playfair Display", "normal", "600", "playfair-display-latin-600-normal"),
+    letra("Playfair Display", "italic", "600 700", "playfair-display-latin-600-italic"),
+    letra("Playfair Display", "normal", "700", "playfair-display-latin-700-normal"),
+    letra("Inter", "normal", "100 900", "inter-latin-wght-normal"),
+    letra("Caveat", "normal", "600", "caveat-latin-600-normal"),
+].join("\n");
+const LOGO = `<svg viewBox="70 80 340 340" aria-hidden="true"><path d="M226 142 V338 a56 56 0 0 0 56 56 h24" fill="none" stroke="#F4EFE6" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><path d="M154 242 H312" fill="none" stroke="#F4EFE6" stroke-width="56" stroke-linecap="round"/><path d="M368 104 C372 170 338 214 280 214 C276 148 312 108 368 104Z" fill="#5FD4A0"/></svg>`;
+const cara = (k) => `<i class="ia ia-${k}" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-${k === "gemini" ? "google" : k}"/></svg></i>`;
+const CARAS_CSS = ".ia{display:inline-grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:32%;font-style:normal;vertical-align:-.45em}.ia svg{width:72%;height:72%;display:block}.ia-claude{background:#D97757}.ia-google{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.ia-gemini{background:#0E1530;box-shadow:inset 0 0 0 1px rgba(140,170,255,.35)}.ia-openai,.ia-grok,.ia-cursor{background:#0D0D0F;box-shadow:inset 0 0 0 1px #3A3A42}";
+const GUIONES = ["pepi-web.js", "web/pepi3d.js", "web/gota.js", "web/sonidos.js", "web/portada.js"];
+// Cada página en español tiene su par en inglés.
+const PARES = {
+    "/iphone/": "/en/iphone/", "/extension/": "/en/extension/", "/alternativa-google-keep/": "/en/google-keep-alternative/", "/notas-compartidas/": "/en/shared-notes/",
+    "/privacidad/": "/en/privacy/", "/terminos/": "/en/terms/", "/arrepentimiento/": "/en/withdrawal/",
+    "https://github.com/codewtato/teire-descargas/issues": "https://github.com/codewtato/teire-downloads/issues",
+};
+// En las letras gigantes la «r» se pega con la que sigue si es recta: se le da un poco de aire.
+const conAire = (html) => {
+    const r = (t) => t.replace(/(<em>.*?<\/em>|<[^>]*>)|r(?=[bhiklmnpru])/g, (m, x) => x || '<i class="kr">r</i>');
+    return html.replace(/<h[12]\b[^>]*>.*?<\/h[12]>|<div class="pal-p".*?<\/div>/g, r).replace(/(<article class="uso.*?)(<h3>.*?<\/h3>)/gs, (_, a, b) => a + r(b));
 };
 
 // ---------------------------------------------------------------- armado
 const armar = (L) => {
-    // En inglés: se saca el bloque en español, se traduce lo demás (sin tocar el bloque que ya está en inglés) y se quitan las marcas.
-    let html = plantilla;
+    let html = plantilla.replace(/\{\{ia:(\w+)\}\}/g, (_, k) => cara(k));
     if (L === "en") {
-        html = html.replace(/<!--solo:es-->\n?[\s\S]*?<!--\/solo-->\n?/g, "");
-        html = traducir(html).replace(/<!--\/?solo(:en)?-->\n?/g, "");
-    } else {
-        html = soloIdioma(html, L);
+        html = traducir(html);
+        // Esta frase se prende palabra por palabra: va entera.
+        html = html.replace(/(<h2 id="frase">).*?(<\/h2>)/s, (_, a, b) => a + ["Your", "stuff", "is", "<em>yours,</em>", "and", "what", "matters", "is", "<em>free.</em>"].map((x) => `<span>${x}</span>`).join(" ") + b);
+        for (const [es, en] of Object.entries(PARES)) html = html.replaceAll(`href="${es}"`, `href="${en}"`);
     }
-    const faqHtml = FAQ.map((f, i) => `    <details${i === 0 ? " open" : ""}><summary>${esc(f.q[L])}</summary><p>${esc(f.a[L])}</p></details>`).join("\n");
-    return html
+    const faqHtml = FAQ.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q[L])}</summary><p>${esc(f.a[L])}</p></details>`).join("\n");
+    return conAire(html)
+        .replaceAll("{{T}}", LOGO)
         .replace("{{HEAD}}", () => head(L))
         .replace("{{LANG}}", L)
-        .replaceAll("{{HOME}}", L === "es" ? "/" : "/en/")
-        .replace("{{ES_ACTUAL}}", L === "es" ? 'aria-current="true"' : "")
-        .replace("{{EN_ACTUAL}}", L === "en" ? 'aria-current="true"' : "")
+        .replace("{{FUENTES}}", FUENTES)
+        .replace("{{SIMBOLOS}}", letra("Material Symbols Rounded", "normal", "100 700", "iconos-isla", "block"))
+        .replace("{{IA_CSS}}", CARAS_CSS)
+        .replace("{{PEPI_CSS}}", () => leer("pepi-web.css"))
+        .replace("{{DEFS}}", () => readFileSync(join(aca, "logos.svg"), "utf8").trim())
+        .replace("{{OTRO_IDIOMA}}", L === "es" ? '<a class="ch" href="/en/" hreflang="en" lang="en" data-lang="en">English</a>' : '<a class="ch" href="/" hreflang="es" lang="es" data-lang="es">Español</a>')
         .replace("{{FAQ}}", () => faqHtml)
-        .replace("{{SCRIPT}}", () => script(L));
+        .replace("{{GUIONES}}", GUIONES.map((g) => `<script defer src="${conMarca(g)}"></script>`).join("\n"));
 };
 
 writeFileSync(join(docs, "index.html"), armar("es"));
