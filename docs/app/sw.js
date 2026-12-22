@@ -4,15 +4,61 @@
 // vite.config.ts lo arma al compilar: completa la version y la lista de archivos. Cada compilacion que cambia
 // algo da una version nueva, asi que iOS instala este archivo de nuevo y se borra el cache anterior.
 
-const CACHE = "teire-facae0f34536";
-const ARCHIVOS = ["./","icono.svg","icono-premium.svg","icono-192.png","assets/index-BcW23DhQ.js","assets/core-CwBWH9_g.js","assets/dist-js-2LOUAA3o.js","assets/dist-js-75AG6NZn.js","assets/dist-js-BiyK_Nc7.js","assets/dist-js-BnFzlW_9.js","assets/dist-js-Ce8K_7OA.js","assets/dist-js-DE9Ux1YK.js","assets/dist-js-Dnf_Jpub.js","assets/dist-js-k0vRJh7w.js","assets/docx-preview-CTB5-OVk.js","assets/escritorio-aphj1W5T.js","assets/event-D6iU7675.js","assets/image-B343TjYf.js","assets/marked.esm-7hdFlSlU.js","assets/pdf-f1s3v7bW.js","assets/pdf.worker.min-JqhN33N4.js","assets/purify.es-B_dfWLHp.js","assets/rolldown-runtime-COiEfhsA.js","assets/webview-WdYKJLAp.js","assets/webviewWindow-0TNUOX-q.js","assets/window-CRYmAK27.js","assets/caveat-latin-400-normal-BzhAQZkN.woff","assets/caveat-latin-400-normal-D6LQsQ_v.woff2","assets/caveat-latin-600-normal-DUjB8dgm.woff","assets/caveat-latin-600-normal-zlTlWIYU.woff2","assets/index-BMJuMdpJ.css","assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2","assets/inter-cyrillic-wght-normal-DqGufNeO.woff2","assets/inter-greek-ext-wght-normal-DlzME5K_.woff2","assets/inter-greek-wght-normal-CkhJZR-_.woff2","assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","assets/material-symbols-rounded-D47VX-tD.woff2","assets/pdf.worker.min-B5Yc7dP4.mjs","assets/playfair-display-latin-400-normal-CFtfchNt.woff2","assets/playfair-display-latin-400-normal-DHYHbkg3.woff","assets/playfair-display-latin-600-italic-BFV_U8S6.woff","assets/playfair-display-latin-600-italic-Bvp5b4iR.woff2","assets/playfair-display-latin-600-normal-CZLGqjJe.woff2","assets/playfair-display-latin-600-normal-CxxueQ0Z.woff","assets/playfair-display-latin-700-normal-Bc_1Q1cG.woff","assets/playfair-display-latin-700-normal-CuDiGg7c.woff2","assets/playfair-display-latin-ext-400-normal-BxlSGspa.woff2","assets/playfair-display-latin-ext-400-normal-qdZwdvNS.woff","assets/playfair-display-latin-ext-600-italic-Bg2sus4m.woff2","assets/playfair-display-latin-ext-600-italic-Bkjhfatk.woff","assets/playfair-display-latin-ext-600-normal-BumBfC1v.woff","assets/playfair-display-latin-ext-600-normal-CEjQclLc.woff2","assets/playfair-display-latin-ext-700-normal-C58ejOkc.woff2","assets/playfair-display-latin-ext-700-normal-D5HUU8GT.woff"];
+const CACHE = "teire-b0619c5acda0";
+// Lo que hace falta siempre. Se guarda entero al instalar: con esto Teire abre sin internet.
+const ARCHIVOS = ["./","icono.svg","icono-premium.svg","icono-192.png","assets/index-zA-35B1o.js","assets/avisos-B1Oe5zr9.js","assets/avisos-BZMtIHUD.js","assets/carasIa-DpgZsdLh.js","assets/chatAfuera-0KBoGFpq.js","assets/chatAfuera-BjGnXLf-.js","assets/colorAvatar-BP4IfTmH.js","assets/comandosFilas-y-ZkZFmw.js","assets/compartir-DjnBTuMx.js","assets/core-BL3NQqEA.js","assets/core-CSf8FaVs.js","assets/cuentas-yQxYss09.js","assets/disenoNuevo-BPBOsEUC.js","assets/dist-js-9M7YmYP6.js","assets/dist-js-BkDWjALS.js","assets/dist-js-BnXKZNJg.js","assets/dist-js-DIVijt6M.js","assets/dist-js-DJhlAsTO.js","assets/dist-js-Dl7TdYjh.js","assets/dist-js-ScSDbPQr.js","assets/dist-js-XSOojDqH.js","assets/emojis-D6SN5BHW.js","assets/entradaInvitado-DybEy8AK.js","assets/escritorio-BiwGQVqA.js","assets/escritorio-wzrekx65.js","assets/event-0c7xq_i5.js","assets/event-ZZ0Sj0S2.js","assets/globito-BapzHmLi.js","assets/globito-BwRRqZiO.js","assets/grupos-10fts-iN.js","assets/guardadoRapido-Df3gUVuH.js","assets/guardadoRapido-_GWUasUU.js","assets/guardadosHoy-DWivCWti.js","assets/habitos-B60q1NYu.js","assets/image-Di-9YsYT.js","assets/interruptores-C_Vgz0G-.js","assets/isla-DzrpNmSG.js","assets/islaComun-CGUR1bSl.js","assets/islaTipos-CLGWWE0S.js","assets/lienzo-CHAZgRqH.js","assets/liquido-BVdSrN22.js","assets/liquido-DxY57C7g.js","assets/marked.esm-7hdFlSlU.js","assets/notaRapida-55LUjZmY.js","assets/notaRapida-Cw85ZTUT.js","assets/ordenes-gIc2n2GT.js","assets/pantallaError-CfTT-YTF.js","assets/pepi-rfu0msHn.js","assets/pepi3d-eiA0kS-O.js","assets/pepi3dMotor-bqpPCyrJ.js","assets/pepiGaleria-DQNj_0eE.js","assets/pepiVacios-AHbvg6S3.js","assets/planes-DnN3u-y-.js","assets/postit-BG6bn5el.js","assets/premium-ChHIUQDb.js","assets/principal-DFa5OsGU.js","assets/purify.es-B_dfWLHp.js","assets/regalos-U4-0UuAw.js","assets/repintadoLinux-WpDo2q4Q.js","assets/rolldown-runtime-pP25SEvz.js","assets/sonidos-CiG1TJPr.js","assets/supabase-CN9AmdDI.js","assets/trabajoIa-JNhbBows.js","assets/trabajoIaDatos-rwe_W-og.js","assets/util-DA92Cf5Q.js","assets/vistaComunidad-CrPiTm0L.js","assets/vistaEspacio-CKTbgHXJ.js","assets/vistaExperimental-DObZ-AHV.js","assets/vistaMesa-ZNt1mAk-.js","assets/vistaPlanes-CqlPRUwj.js","assets/voz-BATIpeur.js","assets/vozPepi-CXO1aEKU.js","assets/webview--gIFhapW.js","assets/webview-CfewZUgt.js","assets/webviewWindow-Byd7VLqw.js","assets/window-B5APUI3e.js","assets/window-CcL-DihW.js","assets/caveat-latin-400-normal-D6LQsQ_v.woff2","assets/caveat-latin-600-normal-zlTlWIYU.woff2","assets/index-DReCTxpx.css","assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/material-symbols-rounded-B3rq98ya.woff2","assets/playfair-display-latin-400-normal-CFtfchNt.woff2","assets/playfair-display-latin-600-italic-Bvp5b4iR.woff2","assets/playfair-display-latin-600-normal-CZLGqjJe.woff2","assets/playfair-display-latin-700-normal-CuDiGg7c.woff2","assets/playfair-display-latin-ext-400-normal-BxlSGspa.woff2","assets/playfair-display-latin-ext-600-italic-Bg2sus4m.woff2","assets/playfair-display-latin-ext-600-normal-CEjQclLc.woff2","assets/playfair-display-latin-ext-700-normal-C58ejOkc.woff2"];
+// Lo que usan solo algunos (leer un PDF o un Word, el otro idioma, los fondos de cada tema): se guarda la primera vez que se usa.
+// Asi la primera carga pesa mucho menos, sobre todo en un celular con poca memoria o con datos.
+const AL_USAR = new Set(["assets/docx-preview-7sZeh4Xs.js","assets/en-Bin5D-c2.js","assets/es-CAA5K_Yp.js","assets/pdf-f1s3v7bW.js","assets/pdf.worker.min-JqhN33N4.js","assets/vistaAdmin-BVzcPEwT.js","assets/acuarela-claro-Cd_Zbo5A.webp","assets/acuarela-oscuro-BsyF0qlU.webp","assets/amor-claro-BTk7Y8Bk.webp","assets/amor-oscuro-HaBsd0LI.webp","assets/atardecer-claro-idHMFhEX.webp","assets/atardecer-oscuro-1wSLUXId.webp","assets/aurora-claro-YLwFD0ib.webp","assets/aurora-oscuro-CF92_8qr.webp","assets/bosque-claro-D_wUxCIO.webp","assets/bosque-oscuro-BuGfuejy.webp","assets/brasa-claro-CgxDy6Rr.webp","assets/brasa-oscuro-DO1ALqSy.webp","assets/caveat-latin-400-normal-BzhAQZkN.woff","assets/caveat-latin-600-normal-DUjB8dgm.woff","assets/cosmos-claro-Cr0FpUZu.webp","assets/cosmos-oscuro-COFenvcl.webp","assets/durazno-claro-CluShDBR.webp","assets/durazno-oscuro-DxopZbGh.webp","assets/eclipse-claro-DQxVOrkZ.webp","assets/eclipse-oscuro-CQp1JWM6.webp","assets/grano-Ck3cfHya.webp","assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2","assets/inter-cyrillic-wght-normal-DqGufNeO.woff2","assets/inter-greek-ext-wght-normal-DlzME5K_.woff2","assets/inter-greek-wght-normal-CkhJZR-_.woff2","assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","assets/lavanda-claro-Danlwc7j.webp","assets/lavanda-oscuro-DSuqFShD.webp","assets/medianoche-claro-BLZQsUj8.webp","assets/medianoche-oscuro-BaNwZiYe.webp","assets/menta-claro-Daql426B.webp","assets/menta-oscuro-BioaTTd0.webp","assets/neon-claro-DkMOKfVR.webp","assets/neon-oscuro-BvphHwBd.webp","assets/oceano-claro--aSoIKnV.webp","assets/oceano-oscuro-C2yTbo_Q.webp","assets/pdf.worker.min-B5Yc7dP4.mjs","assets/playfair-display-latin-400-normal-DHYHbkg3.woff","assets/playfair-display-latin-600-italic-BFV_U8S6.woff","assets/playfair-display-latin-600-normal-CxxueQ0Z.woff","assets/playfair-display-latin-700-normal-Bc_1Q1cG.woff","assets/playfair-display-latin-ext-400-normal-qdZwdvNS.woff","assets/playfair-display-latin-ext-600-italic-Bkjhfatk.woff","assets/playfair-display-latin-ext-600-normal-BumBfC1v.woff","assets/playfair-display-latin-ext-700-normal-D5HUU8GT.woff"]);
+
+const relativo = (url) => new URL(url).pathname.slice(new URL("./", location.href).pathname.length);
+// "assets/es-z3QsawSC.js" -> "assets/es.js": el mismo archivo en otra version.
+const sinHash = (archivo) => archivo.replace(/-[\w-]{8}(\.\w+)$/, "$1");
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
-        caches
-            .open(CACHE)
-            .then((cache) => cache.addAll(ARCHIVOS))
-            .then(() => self.skipWaiting()),
+        (async () => {
+            const cache = await caches.open(CACHE);
+            const antes = [];
+            for (const nombre of await caches.keys()) {
+                if (!nombre.startsWith("teire-") || nombre === CACHE) continue;
+                const vieja = await caches.open(nombre);
+                for (const pedido of await vieja.keys()) antes.push({ vieja, pedido, archivo: relativo(pedido.url) });
+            }
+            // Lo que ya usabas en la version anterior (tu idioma, tu tema) se trae tambien: si no, sin internet faltaria.
+            const usados = new Set(antes.map((a) => sinHash(a.archivo)));
+            const querido = [...ARCHIVOS, ...[...AL_USAR].filter((a) => usados.has(sinHash(a)))];
+            // Lo que no cambio de una version a otra se copia de lo guardado, sin volver a bajarlo.
+            const faltan = [];
+            for (const archivo of querido) {
+                const igual = archivo.startsWith("assets/") && antes.find((a) => a.archivo === archivo);
+                const guardado = igual && (await igual.vieja.match(igual.pedido));
+                if (guardado) await cache.put(archivo, guardado);
+                else faltan.push(archivo);
+            }
+            await cache.addAll(faltan);
+            await self.skipWaiting();
+        })(),
+    );
+});
+
+const guardar = async (pedido) => {
+    const respuesta = await fetch(pedido);
+    if (respuesta.status === 200 && respuesta.type === "basic") {
+        const copia = respuesta.clone();
+        await caches.open(CACHE).then((cache) => cache.put(pedido, copia)).catch(() => {}); // sin lugar: se usa igual
+    }
+    return respuesta;
+};
+
+// La primera vez, la pagina carga antes que este archivo: ella avisa que uso (tu idioma, tu tema) para guardarlo.
+self.addEventListener("message", (event) => {
+    if (event.data?.teire !== "guardar" || !Array.isArray(event.data.archivos)) return;
+    event.waitUntil(
+        (async () => {
+            const cache = await caches.open(CACHE);
+            for (const archivo of event.data.archivos) if (AL_USAR.has(archivo) && !(await cache.match(archivo))) await cache.add(archivo).catch(() => {});
+        })(),
     );
 });
 
@@ -34,7 +80,7 @@ self.addEventListener("fetch", (event) => {
         return;
     }
     // Lo demas lleva un hash en el nombre: lo guardado siempre sirve.
-    event.respondWith(caches.match(pedido).then((guardado) => guardado ?? fetch(pedido)));
+    event.respondWith(caches.match(pedido).then((guardado) => guardado ?? (AL_USAR.has(relativo(pedido.url)) ? guardar(pedido) : fetch(pedido))));
 });
 
 const armar = (d) => {

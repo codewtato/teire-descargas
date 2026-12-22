@@ -1,0 +1,1 @@
+import{c as e}from"./core-BL3NQqEA.js";import{t}from"./image-Di-9YsYT.js";async function n(){return await e(`plugin:clipboard-manager|read_text`)}async function r(){return await e(`plugin:clipboard-manager|read_image`).then(e=>new t(e))}export{r as readImage,n as readText};

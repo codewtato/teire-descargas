@@ -1,0 +1,1 @@
+var e=`tunoty:diseno-nuevo`,t=()=>!0,n=window.matchMedia(`(max-width: 720px)`),r=()=>t()&&n.matches,i=window.matchMedia(`(min-width: 1000px)`),a=()=>t()&&i.matches,o=e=>(n.addEventListener(`change`,e),()=>n.removeEventListener(`change`,e)),s=()=>document.documentElement.classList.toggle(`diseno-nuevo`,t());export{r as a,t as i,o as n,a as o,s as r,e as t};
