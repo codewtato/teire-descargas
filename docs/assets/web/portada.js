@@ -34,7 +34,14 @@
    const p=q()?parseFloat(e.dataset.quieto||1):cl(-r.top/Math.max(1,r.height-vh));e.style.setProperty('--p',p.toFixed(4));
    cond.forEach(x=>x.classList.toggle('on',p>=+x.dataset.desde&&p<+x.dataset.hasta));H.escena(e.id,p,e,r,vh)}
   H.fondo&&H.fondo()}
- function medir(){marcas.forEach(letras);H.medir()}
+ /* «Agentes de IA» en el celular: primero se acorta la carta que no entra, después el texto, y Pepi usa el lugar que queda */
+ const agS=$('#agentes'),agP=$('.pantalla',agS),agT=$('.soles',agS),agF=$('#fan'),agC=$$('.plan',agF),agX=$$('.sol',agT);
+ function cartas(){agS.classList.remove('breve');agC.forEach(c=>c.classList.remove('corta'));agP.style.removeProperty('--pz');agF.style.zoom='';window.lugarPepi=0;if(q()||innerWidth>820)return;
+  agS.classList.add('mide');const A=agP.offsetHeight,min=Math.max(180,A*.3),pide=i=>agT.getBoundingClientRect().top-agT.parentElement.getBoundingClientRect().top+agX[i].offsetHeight+agC[i].offsetHeight+34,todas=()=>Math.max(...agC.map((c,i)=>pide(i)));
+  agC.forEach((c,i)=>c.classList.toggle('corta',A-pide(i)<min));if(A-todas()<min)agS.classList.add('breve');
+  const n=todas(),z=Math.min(A*.37+30,Math.max(150,A-n));if(n+z>A+1){const c=Math.max(...agC.map(c=>c.offsetHeight));agF.style.zoom=Math.max(.6,(c-(n+z-A))/c)}
+  agS.classList.remove('mide');agP.style.setProperty('--pz',z+'px');window.lugarPepi=z}
+ function medir(){marcas.forEach(letras);cartas();H.medir()}
  /* El ritmo: fluido mientras la usás; si no tocás nada por 5 s (o si la compu o el celular van justos) dibuja la mitad de cuadros, y a los 90 s descansa.
     Al mover el mouse, tocar o bajar, vuelve en el acto. Se ve igual y gasta mucho menos. */
  let ult=0,toque=performance.now(),costo=0,justa=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;const usa=()=>{toque=performance.now()};
@@ -101,7 +108,7 @@
   cosas(p){const n=nCosa;return{forma:FORMAS[n],x:cel?W*.5:W*.715,y:cel?A*.265:A*.415,s:cel?Math.min(A*.092,W*.19):Math.min(A*.2,W*.118),gi:[.35,-.38,.25,-.42,.38,-.3,.42,-.5][n],ca:.13,la:[0,0,0,-.06,0,0,0,-.08][n],c:TIN[TC[n]],br:n%2?0:.9}},
   numeros(){return{forma:'gota',x:cel?W*.86:W*.80,y:A*(cel?.3:.36)+Math.sin(performance.now()/2600)*18,s:cel?W*.34:A*.33,c:TIN.hondo,br:.25}},
   // hace malabares con los seis agentes, parado arriba de la tarjeta
-  agentes(p){const s=cel?Math.min(A*.072,W*.155):Math.min(A*.118,W*.085);return{forma:'malabar',h:'contento',x:cel?W*.5:W*.265,y:(cel?Math.max(A*.335,74+s*3.35):fan.getBoundingClientRect().top-s*.68)-Math.abs(Math.sin(tiempo*5.65))*s*.05,s,ab:1,la:.05*Math.sin(tiempo*2.83),mira:[.35*Math.sin(tiempo*1.9),.95],c:TIN.flor}},
+  agentes(p){const Z=window.lugarPepi||A*.37+30,s=cel?Math.min(A*.072,W*.155,(Z-88)/4.45):Math.min(A*.118,W*.085);return{forma:'malabar',h:'contento',x:cel?W*.5:W*.265,y:(cel?Math.min(Math.max(A*.335,74+s*3.35),Z-14-s*1.1):fan.getBoundingClientRect().top-s*.68)-Math.abs(Math.sin(tiempo*5.65))*s*.05,s,ab:1,la:.05*Math.sin(tiempo*2.83),mira:[.35*Math.sin(tiempo*1.9),.95],c:TIN.flor}},
   // Pepi asoma con el título y después es cada cosa: compu, libro, valija y casa
   usos(p,r){const n=usoN(p),dy=Math.max(0,r.top)+Math.min(0,r.bottom-A);if(n<0)return{forma:'pepi',x:cel?W*.68:W*.80,y:dy+(cel?A*.80:A*.60),s:cel?Math.min(W*.24,A*.115):Math.min(A*.24,W*.135),h:'curioso',c:TIN.menta,vel:20};
    return{forma:['compu','libro','valija','casa'][n],cara:[[0,.12,.72],[.04,.10,.72],[0,-.16,.86],[0,-.34,.78]][n],h:['neutro','curioso','contento','contento'][n],x:ME.x,y:ME.y+dy,s:(cel?75:148)*ME.f*[1,1.05,1.08,1][n],gi:[-.30,-.40,.30,-.36][n],ca:.15,c:[TIN.foco,TIN.frutilla,TIN.sol,TIN.mar][n],vel:22}},

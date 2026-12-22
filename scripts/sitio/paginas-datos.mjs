@@ -30,7 +30,7 @@ export const PAGINAS = [
             ["Con cuenta, guardamos lo necesario para sincronizar y compartir.", "With an account, we store what's needed to sync and share."],
             ["No hay publicidad, analíticas ni venta de datos.", "There are no ads, no analytics and no selling of data."],
             ["Las notas con PIN se cifran en tu equipo: no las podemos leer.", "PIN-protected notes are encrypted on your device: we can't read them."],
-            ["Lo que le pedís a Teire IA lo procesa Google Gemini.", "What you ask Teire AI is processed by Google Gemini."],
+            ["Lo que le pedís a Pepi IA lo procesa Google Gemini.", "What you ask Pip AI is processed by Google Gemini."],
         ],
         secciones: [
             ["quien", ["Quién cuida tus datos", "Who looks after your data"], [
@@ -40,9 +40,9 @@ export const PAGINAS = [
 <p>This policy applies to the Teire app (Windows, Linux, Android and iPhone) and to this website.</p>`]],
             ["sin-cuenta", ["Si usás Teire sin cuenta", "If you use Teire without an account"], [
                 `<p>Podés usar Teire sin crear una cuenta. En ese caso <strong>tus notas quedan solo en tu equipo</strong> y no se mandan a ningún servidor nuestro. Si desinstalás la app o borrás sus datos, esas notas se pierden.</p>
-<p>Algunas funciones necesitan una cuenta y no se usan sin ella: compartir, el Espacio, el chat, la Comunidad y Teire IA.</p>`,
+<p>Algunas funciones necesitan una cuenta y no se usan sin ella: compartir, el Espacio, el chat, la Comunidad y Pepi IA.</p>`,
                 `<p>You can use Teire without creating an account. In that case <strong>your notes stay on your device only</strong> and aren't sent to any server of ours. If you uninstall the app or delete its data, those notes are lost.</p>
-<p>Some features need an account and can't be used without one: sharing, the Space, chat, the Community and Teire AI.</p>`]],
+<p>Some features need an account and can't be used without one: sharing, the Space, chat, the Community and Pip AI.</p>`]],
             ["con-cuenta", ["Qué guardamos si tenés cuenta", "What we store if you have an account"], [
                 `<p>Para que tus cosas estén en todos tus dispositivos y las puedas compartir, guardamos en nuestros servidores:</p>
 <ul>
@@ -74,7 +74,7 @@ export const PAGINAS = [
             ["tu-equipo", ["Lo que se queda en tu equipo", "What stays on your device"], [
                 `<ul>
 <li><strong>Notas con PIN:</strong> se cifran en tu equipo antes de subirse. Nosotros guardamos solo el texto cifrado y no lo podemos leer. Si te olvidás el PIN, no hay forma de recuperarlas.</li>
-<li><strong>«Oye Teire»:</strong> la app reconoce esas palabras en tu compu, sin mandar audio a ningún lado. Solo cuando la escucha (o cuando apretás Ctrl K) graba lo que pedís y lo manda a Teire IA.</li>
+<li><strong>«Oye Teire»:</strong> la app reconoce esas palabras en tu compu, sin mandar audio a ningún lado. Solo cuando la escucha (o cuando apretás Ctrl K) graba lo que pedís y lo manda a Pepi IA.</li>
 <li><strong>La isla, el portapapeles y las capturas:</strong> Teire mira en tu compu si copiaste un link o sacaste una captura para ofrecerte guardarla. No se manda nada hasta que tocás Guardar.</li>
 <li><strong>La música de la isla:</strong> la isla lee en tu compu qué está sonando (el tema, el artista y la portada) y no lo manda a nuestros servidores. Para mostrar la letra, la app le pide a LRCLIB (lrclib.net) la letra del tema con su título, su artista y su duración y, si ahí no está, a lyrics.ovh.</li>
 <li><strong>Foco y notas pegadas al escritorio:</strong> lo que escribís en qué te enfocás y la posición de las notas pegadas quedan en tu equipo.</li>
@@ -83,7 +83,7 @@ export const PAGINAS = [
 </ul>`,
                 `<ul>
 <li><strong>PIN-protected notes:</strong> they're encrypted on your device before being uploaded. We only store the encrypted text and can't read it. If you forget the PIN, there's no way to recover them.</li>
-<li><strong>“Oye Teire”:</strong> the app recognizes those words on your computer, without sending audio anywhere. Only when it hears them (or when you press Ctrl K) does it record what you ask and send it to Teire AI.</li>
+<li><strong>“Oye Teire”:</strong> the app recognizes those words on your computer, without sending audio anywhere. Only when it hears them (or when you press Ctrl K) does it record what you ask and send it to Pip AI.</li>
 <li><strong>The island, the clipboard and screenshots:</strong> Teire checks on your computer whether you copied a link or took a screenshot, to offer to save it. Nothing is sent until you tap Save.</li>
 <li><strong>The island's music:</strong> the island reads on your computer what's playing (the track, the artist and the cover) and doesn't send it to our servers. To show the lyrics, the app asks LRCLIB (lrclib.net) for the track's lyrics using its title, artist and duration and, if it isn't there, lyrics.ovh.</li>
 <li><strong>Focus and notes pinned to the desktop:</strong> what you write as your focus and the position of pinned notes stay on your device.</li>
@@ -94,14 +94,14 @@ export const PAGINAS = [
                 `<ul>
 <li>Para que la app funcione: guardar y sincronizar tus cosas, compartirlas con quien elijas y mandarte los avisos que pediste.</li>
 <li>Para cobrar Premium y entregar los regalos.</li>
-<li>Para cuidar Teire: evitar abusos y spam, y poner límites diarios de uso, por ejemplo a los pedidos a Teire IA.</li>
+<li>Para cuidar Teire: evitar abusos y spam, y poner límites diarios de uso, por ejemplo a los pedidos a Pepi IA.</li>
 <li>Para contestarte cuando nos escribís desde Ayuda.</li>
 </ul>
 <p><strong>No mostramos publicidad, no vendemos tus datos y no usamos herramientas de analítica ni de seguimiento</strong>, ni en la app ni en este sitio.</p>`,
                 `<ul>
 <li>To make the app work: store and sync your things, share them with whoever you choose and send you the notifications you asked for.</li>
 <li>To charge for Premium and deliver gifts.</li>
-<li>To look after Teire: prevent abuse and spam, and set daily usage limits, for example on Teire AI requests.</li>
+<li>To look after Teire: prevent abuse and spam, and set daily usage limits, for example on Pip AI requests.</li>
 <li>To reply when you write to us from Help.</li>
 </ul>
 <p><strong>We don't show ads, we don't sell your data and we don't use analytics or tracking tools</strong>, neither in the app nor on this website.</p>`]],
@@ -111,7 +111,7 @@ export const PAGINAS = [
 <thead><tr><th>Servicio</th><th>Para qué</th><th>Qué recibe</th></tr></thead>
 <tbody>
 <tr><td>Supabase</td><td>La base de datos, las cuentas y los archivos.</td><td>Todo lo que se guarda con tu cuenta. Sus servidores pueden estar fuera de Argentina.</td></tr>
-<tr><td>Google Gemini</td><td>Teire IA, la voz con la que te contesta y los títulos automáticos de los links que compartís.</td><td>Lo que le pedís (el audio o el texto) y, para los títulos, la vista previa pública del link. Pasa por nuestro servidor: Google no recibe tu correo.</td></tr>
+<tr><td>Google Gemini</td><td>Pepi IA, la voz con la que te contesta y los títulos automáticos de los links que compartís.</td><td>Lo que le pedís (el audio o el texto) y, para los títulos, la vista previa pública del link. Pasa por nuestro servidor: Google no recibe tu correo.</td></tr>
 <tr><td>Firebase (Google)</td><td>Los avisos en Android.</td><td>Un identificador de tu celular y el aviso.</td></tr>
 <tr><td>Apple</td><td>Los avisos en iPhone.</td><td>Un identificador de tu celular y el aviso cifrado, que Apple no puede leer.</td></tr>
 <tr><td>Mercado Pago y PayPal</td><td>Cobrar Premium y los regalos.</td><td>Los datos del pago, que cargás directamente en sus páginas.</td></tr>
@@ -120,14 +120,14 @@ export const PAGINAS = [
 <tr><td>LRCLIB y lyrics.ovh</td><td>La letra de la música que suena en la isla.</td><td>El título, el artista y la duración del tema.</td></tr>
 <tr><td>GitHub</td><td>Las descargas, las actualizaciones y este sitio.</td><td>Tu dirección IP al bajar o actualizar la app.</td></tr>
 </tbody></table></div>
-<p><strong>Sobre Teire IA:</strong> hoy usamos el plan gratuito de Gemini. En ese plan, Google puede revisar y usar lo que se le manda para mejorar sus productos. No le pidas a Teire IA nada que no quieras que lea otra persona. Teire IA solo funciona en español.</p>
+<p><strong>Sobre Pepi IA (antes «Teire IA»):</strong> hoy usamos el plan gratuito de Gemini. En ese plan, Google puede revisar y usar lo que se le manda para mejorar sus productos. No le pidas a Pepi IA nada que no quieras que lea otra persona. Pepi IA solo funciona en español.</p>
 <p>Además, compartimos datos si una ley o una autoridad competente nos lo exige.</p>`,
                 `<p>To work, Teire uses some services from other companies. Each one receives only what it needs:</p>
 <div class="tabla-marco"><table>
 <thead><tr><th>Service</th><th>What for</th><th>What it receives</th></tr></thead>
 <tbody>
 <tr><td>Supabase</td><td>The database, accounts and files.</td><td>Everything stored with your account. Its servers may be outside Argentina.</td></tr>
-<tr><td>Google Gemini</td><td>Teire AI, the voice it answers with and the automatic titles of links you share.</td><td>What you ask it (the audio or the text) and, for titles, the public preview of the link. It goes through our server: Google doesn't receive your email.</td></tr>
+<tr><td>Google Gemini</td><td>Pip AI, the voice it answers with and the automatic titles of links you share.</td><td>What you ask it (the audio or the text) and, for titles, the public preview of the link. It goes through our server: Google doesn't receive your email.</td></tr>
 <tr><td>Firebase (Google)</td><td>Notifications on Android.</td><td>An identifier of your phone and the notification.</td></tr>
 <tr><td>Apple</td><td>Notifications on iPhone.</td><td>An identifier of your phone and the encrypted notification, which Apple can't read.</td></tr>
 <tr><td>Mercado Pago and PayPal</td><td>Charging for Premium and gifts.</td><td>The payment details, which you enter directly on their pages.</td></tr>
@@ -136,7 +136,7 @@ export const PAGINAS = [
 <tr><td>LRCLIB and lyrics.ovh</td><td>The lyrics of the music playing on the island.</td><td>The track's title, artist and duration.</td></tr>
 <tr><td>GitHub</td><td>Downloads, updates and this website.</td><td>Your IP address when you download or update the app.</td></tr>
 </tbody></table></div>
-<p><strong>About Teire AI:</strong> we currently use Gemini's free plan. On that plan, Google may review and use what is sent to it to improve its products. Don't ask Teire AI anything you wouldn't want someone else to read. Teire AI only works in Spanish.</p>
+<p><strong>About Pip AI (formerly “Teire AI”):</strong> we currently use Gemini's free plan. On that plan, Google may review and use what is sent to it to improve its products. Don't ask Pip AI anything you wouldn't want someone else to read. Pip AI only works in Spanish.</p>
 <p>We also share data if a law or a competent authority requires it.</p>`]],
             ["otros", ["Lo que ven otras personas", "What other people see"], [
                 `<ul>
@@ -183,14 +183,14 @@ export const PAGINAS = [
         nav: ["Términos", "Terms"],
         titulo: ["Términos y condiciones · Teire", "Terms and conditions · Teire"],
         descripcion: [
-            "Las reglas para usar Teire: tu cuenta, tu contenido, lo que no se puede hacer, Teire IA y cómo funciona Teire Premium.",
-            "The rules for using Teire: your account, your content, what's not allowed, Teire AI and how Teire Premium works.",
+            "Las reglas para usar Teire: tu cuenta, tu contenido, lo que no se puede hacer, Pepi IA y cómo funciona Teire Premium.",
+            "The rules for using Teire: your account, your content, what's not allowed, Pip AI and how Teire Premium works.",
         ],
         h1: ["Términos y condiciones", "Terms and conditions"],
         resumen: [
             ["Lo que escribís es tuyo.", "What you write is yours."],
             ["Nada ilegal, nada de acoso ni spam.", "Nothing illegal, no harassment and no spam."],
-            ["Teire IA se puede equivocar: revisá lo que crea.", "Teire AI can make mistakes: check what it creates."],
+            ["Pepi IA se puede equivocar: revisá lo que crea.", "Pip AI can make mistakes: check what it creates."],
             ["Premium se renueva cada mes y lo cancelás cuando quieras.", "Premium renews every month and you can cancel whenever you want."],
             ["Tenés 10 días para arrepentirte de un pago.", "You have 10 days to withdraw from a payment."],
         ],
@@ -231,9 +231,9 @@ export const PAGINAS = [
 <li>Use Teire for anything the law prohibits.</li>
 </ul>
 <p>If someone doesn't follow these rules, we may delete that content and suspend or close their account. If you see something like that, let us know from Help.</p>`]],
-            ["ia", ["Teire IA", "Teire AI"], [
-                `<p>Teire IA usa inteligencia artificial y <strong>se puede equivocar</strong>: revisá lo que crea, sobre todo fechas y recordatorios. Antes de compartir algo o mandar un mensaje por vos, siempre te pide confirmar. Tiene un límite de pedidos por día, más alto con Premium. Por ahora funciona solo en español.</p>`,
-                `<p>Teire AI uses artificial intelligence and <strong>can make mistakes</strong>: check what it creates, especially dates and reminders. Before sharing something or sending a message for you, it always asks you to confirm. It has a daily limit on requests, higher with Premium. For now it only works in Spanish.</p>`]],
+            ["ia", ["Pepi IA", "Pip AI"], [
+                `<p>Pepi IA (antes «Teire IA») usa inteligencia artificial y <strong>se puede equivocar</strong>: revisá lo que crea, sobre todo fechas y recordatorios. Antes de compartir algo o mandar un mensaje por vos, siempre te pide confirmar. Tiene un límite de pedidos por día, más alto con Premium. Por ahora funciona solo en español.</p>`,
+                `<p>Pip AI (formerly “Teire AI”) uses artificial intelligence and <strong>can make mistakes</strong>: check what it creates, especially dates and reminders. Before sharing something or sending a message for you, it always asks you to confirm. It has a daily limit on requests, higher with Premium. For now it only works in Spanish.</p>`]],
             ["premium", ["Teire Premium", "Teire Premium"], [
                 `<ul>
 <li><strong>Precio:</strong> el que ves en la app antes de pagar, en pesos con Mercado Pago o en dólares con PayPal.</li>
@@ -389,14 +389,14 @@ export const PAGINAS = [
                 `<ul>
 <li><strong>Todo lo importante está:</strong> notas, listas, pizarrones, recordatorios, Guardados, amigos, chat, Espacio y Premium.</li>
 <li><strong>Se actualiza sola:</strong> cuando hay una versión nueva, la app la toma al abrirla con internet.</li>
-<li><strong>No hay isla ni voz de Teire IA:</strong> la isla es de Windows y Linux, y la voz, de escritorio.</li>
+<li><strong>No hay isla ni voz de Pepi IA:</strong> la isla es de Windows y Linux, y la voz, de escritorio.</li>
 <li><strong>No aparece sola en Compartir:</strong> iOS no lo permite en las apps instaladas desde Safari. Por eso existe el atajo.</li>
 <li><strong>No hay aviso al copiar:</strong> en Android Teire te ofrece guardar lo que copiaste. En iPhone tocás Pegar.</li>
 </ul>`,
                 `<ul>
 <li><strong>Everything important is there:</strong> notes, lists, whiteboards, reminders, Saved, friends, chat, Space and Premium.</li>
 <li><strong>It updates itself:</strong> when there's a new version, the app picks it up when you open it with internet.</li>
-<li><strong>There's no island or Teire AI voice:</strong> the island is a Windows and Linux feature and the voice is desktop-only.</li>
+<li><strong>There's no island or Pip AI voice:</strong> the island is a Windows and Linux feature and the voice is desktop-only.</li>
 <li><strong>It doesn't show up in Share on its own:</strong> iOS doesn't allow it for apps installed from Safari. That's why the shortcut exists.</li>
 <li><strong>There's no notice when you copy:</strong> on Android, Teire offers to save what you copied. On iPhone you tap Paste.</li>
 </ul>`]],
@@ -475,13 +475,13 @@ export const PAGINAS = [
                 `<ul>
 <li><strong>¿Funciona en Safari o en el celu?</strong> No, es para los navegadores de la compu. En el celu, guardá con «Compartir» desde la app.</li>
 <li><strong>¿Y si ya tengo Teire en la compu?</strong> Se complementan: la isla guarda desde cualquier app, y la extensión desde el navegador con un clic derecho.</li>
-<li><strong>¿Sirve Teire IA ahí?</strong> Todavía no. Teire IA funciona solo en español.</li>
+<li><strong>¿Sirve Pepi IA ahí?</strong> Todavía no. Pepi IA funciona solo en español.</li>
 <li><strong>¿Tiene costo?</strong> No, es gratis.</li>
 </ul>`,
                 `<ul>
 <li><strong>Does it work on Safari or on my phone?</strong> No, it's for desktop browsers. On your phone, save with “Share” from the app.</li>
 <li><strong>What if I already have Teire on my computer?</strong> They work together: the island saves from any app, and the extension saves from the browser with a right-click.</li>
-<li><strong>Can I use Teire AI there?</strong> Not yet. Teire AI only works in Spanish.</li>
+<li><strong>Can I use Pip AI there?</strong> Not yet. Pip AI only works in Spanish.</li>
 <li><strong>Does it cost anything?</strong> No, it's free.</li>
 </ul>`]],
         ],
@@ -584,13 +584,13 @@ export const PAGINAS = [
                 `<ul>
 <li><strong>Todavía no hay importador.</strong> Tus notas de Keep se pasan a mano, copiando y pegando. Si tenés cientos, arrancá con las que usás.</li>
 <li><strong>En iPhone no pasa por la App Store.</strong> Se instala desde Safari en tres toques.</li>
-<li><strong>La isla es para Windows y Linux</strong> y la voz de Teire IA, para la app de escritorio.</li>
+<li><strong>La isla es para Windows y Linux</strong> y la voz de Pepi IA, para la app de escritorio.</li>
 <li><strong>Teire es un proyecto independiente</strong> hecho en Argentina, no una empresa grande.</li>
 </ul>`,
                 `<ul>
 <li><strong>There's no importer yet.</strong> Your Keep notes are moved by hand, copying and pasting. If you have hundreds, start with the ones you use.</li>
 <li><strong>On iPhone it doesn't go through the App Store.</strong> It installs from Safari in three taps.</li>
-<li><strong>The island is for Windows and Linux</strong> and Teire AI's voice is for the desktop app.</li>
+<li><strong>The island is for Windows and Linux</strong> and Pip AI's voice is for the desktop app.</li>
 <li><strong>Teire is an independent project</strong> made in Argentina, not a big company.</li>
 </ul>`]],
             ["keep", ["Cuándo te conviene seguir con Keep", "When it makes sense to stay with Keep"], [

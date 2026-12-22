@@ -200,7 +200,7 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
 @media (min-width:821px) and (max-height:780px){.us-h h2{font-size:min(8vw,13.6svh)}.uso h3{font-size:min(5.5vw,9.6svh)}}
 @media (max-width:820px){
  .hero{padding-bottom:24px}h1{font-size:clamp(44px,14vw,76px)}.hero .fila-h{display:block;margin-top:16px}.hero .sub{font-size:15.5px;line-height:1.45;margin-bottom:18px}
- #agentes .pantalla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:calc(37svh + 30px) 20px 18px;align-items:start}.fan{order:2;height:100%;align-self:stretch}.ag h2{font-size:31px;margin:6px 0 0}.ag .sub{display:none}.soles{margin-top:8px}.sol{border:0;padding:0}.sol:not(.on){display:none}.sol p{font-size:14.5px;line-height:1.42}.plan{padding:12px 16px}.plan .fila{padding:6px 0}.plan .fila:nth-of-type(n+4){display:none}
+ #agentes .pantalla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:var(--pz,calc(37svh + 30px)) 20px 18px;align-items:start}.fan{order:2;height:100%;align-self:stretch}.ag h2{font-size:31px;margin:6px 0 0}.ag .sub{display:none}.soles{margin-top:8px}.sol{border:0;padding:0}.sol:not(.on){display:none}.sol p{font-size:14.5px;line-height:1.42}.plan{padding:12px 16px}.plan .fila{padding:6px 0}.plan .fila:nth-of-type(n+4){display:none}
  .desc{padding-top:28svh}.cuat,.faq{grid-template-columns:minmax(0,1fr)}#tuyo h2{font-size:clamp(44px,14vw,80px)}.desc h2{font-size:25vw}#fin h2{font-size:16.5vw}.pie{border-radius:34px 34px 0 0}
 }
 @media (max-width:820px) and (max-height:720px){h1{font-size:42px}.hero .sub{font-size:14px;margin-bottom:12px}.ag h2{font-size:25px}}
@@ -247,6 +247,7 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
  .pal-p{font-size:20.4vw;top:86px}.son{width:36px}.rat{width:22px;height:22px}}
 @media (max-width:820px) and (max-height:720px){.vw:not(.co) .cj:nth-of-type(2):not(:last-child){display:none}.fo2 strong{font-size:34px}.isla-t .chips{margin-top:12px}}
 @media (min-width:821px) and (max-height:780px){.vw:not(.co) .cj:nth-of-type(2):not(:last-child){display:none}.vw{padding-top:11px;gap:8px}}
+@media (max-width:349px){.m-b .bajar{padding:10px 11px;font-size:13px;white-space:nowrap}.m-b button{padding:10px 9px;font-size:13.5px}}
 @media (max-width:379px){.izq .logo{font-size:0;gap:0;padding-right:2px}}
 .quieto .vitrina{position:relative;top:0;height:var(--ah);min-height:0}.quieto .notch,.quieto .notch *{transition:none!important;animation:none!important}.quieto .rat,.quieto .piso,.quieto .izq .son,.quieto .avi{display:none}.quieto .barra .izq .logo{padding-right:18px}.quieto #isla .pantalla{padding:14svh var(--margen);gap:26px}
 /* vista simple: cada parte con su color propio, como hojas apiladas; así ningún texto queda sobre el color de la parte de al lado */
@@ -257,6 +258,8 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
 .quieto #cosas .pasos h3{font-size:clamp(25px,2.35vw,44px);line-height:1}
 @media (min-width:821px){.quieto #cosas .pasos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .quieto #agentes .fan{align-self:start}
+/* celulares bajitos: la carta entra siempre entera (cartas() mide y decide) */
+#agentes.mide .sol{display:block!important}#agentes.mide .sol p{max-height:none!important;margin-top:7px!important;transition:none!important}#agentes .corta:nth-child(1) .fila:nth-of-type(n+3),#agentes .corta:nth-child(2) .fila p,#agentes .corta:nth-child(2) .pil.c,#agentes .corta:nth-child(3) .bots~.fila,#agentes .corta:nth-child(4) .fila{display:none}#agentes.breve .sol p{display:none}
 .quieto .us-h.on,.quieto .uso.on .us-t{transform:none}
 .quieto .mesa{grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(14px,1.18vw,22px)}.quieto .ca>div{height:100%;animation:none}.quieto .sala{height:auto;aspect-ratio:240/140}
 @media (max-width:820px){.quieto main>section,.quieto #dia>section,.quieto main>#inicio .lona-v,.quieto main>#fin,.quieto main>#fin .pantalla{border-radius:34px 34px 0 0;margin-top:-34px}.quieto main>#fin .pantalla{margin-top:0}.quieto main>#inicio,.quieto main>#premium{margin-top:0;border-radius:0}.quieto .pie{margin-top:-34px}.quieto #cosas .pasos h3{font-size:clamp(28px,8.4vw,40px)}.quieto .mesa{grid-template-columns:minmax(0,1fr);font-size:14.5px}}
@@ -441,7 +444,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
   <div class="piso" aria-hidden="true"></div>
   <div id="pepi-q"></div>
   <div class="carta"><p class="rot">Compañero y organizador diario</p><h2>Conocé a Pepi, <em>y todo el resto de tu día.</em></h2></div>
-  <div class="carta2"><p>Pepi vive en tu isla y en tu Inicio. Festeja cuando terminás algo, se concentra cuando empezás un Foco, se asombra si te escribe un amigo y se duerme cuando no estás. No habla, no regaña y lo apagás cuando quieras.</p><small>La «t» con la hojita sigue siendo el ícono de Teire. Teire IA (la asistente por voz y texto) por ahora funciona solo en español.</small></div>
+  <div class="carta2"><p>Pepi vive en tu isla y en tu Inicio. Festeja cuando terminás algo, se concentra cuando empezás un Foco, se asombra si te escribe un amigo y se duerme cuando no estás. No regaña y lo apagás cuando quieras.</p><small>La «t» con la hojita sigue siendo el ícono de Teire. Pepi IA (la asistente por voz y texto) por ahora funciona solo en español.</small></div>
  </div>
 </section>
 <div id="dia"><section class="dia" data-luz="noche" aria-label="Tu día">
@@ -458,7 +461,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
   <div><h3>Sin publicidad ni rastreo</h3><p>Cero analíticas, cero seguimiento y cero venta de datos. Ni en la app ni en este sitio.</p></div>
   <div><h3>Cifrado en tu equipo</h3><p>Las notas con PIN se cifran antes de salir de tu dispositivo. Sin tu PIN, ni nosotros las podemos abrir.</p></div>
   <div><h3>Con o sin cuenta</h3><p>Sin cuenta queda todo local en tu equipo. Con cuenta sincronizás y compartís cuando vos quieras.</p></div>
-  <div class="prem"><p class="rot">Premium · opcional</p><h3>Todo lo esencial viene gratis.</h3><p>Gratis ya tenés 3 Espacios propios, la isla, agentes de IA, hábitos y listas compartidas. Premium suma espacio extra, personalización y ayuda a que Teire siga creciendo.</p><ul><li>5 Espacios propios en vez de 3</li><li>Temas para la app (o armás el tuyo con tus colores) y colores con vidrio para la isla</li><li>60 pedidos por día a Teire IA, en vez de 20</li></ul></div>
+  <div class="prem"><p class="rot">Premium · opcional</p><h3>Todo lo esencial viene gratis.</h3><p>Gratis ya tenés 3 Espacios propios, la isla, agentes de IA, hábitos y listas compartidas. Premium suma espacio extra, personalización y ayuda a que Teire siga creciendo.</p><ul><li>5 Espacios propios en vez de 3</li><li>Temas para la app (o armás el tuyo con tus colores) y colores con vidrio para la isla</li><li>60 pedidos por día a Pepi IA, en vez de 20</li></ul></div>
  </div></section>
 
 <section class="desc claro" id="descargar" data-luz="amarillo">

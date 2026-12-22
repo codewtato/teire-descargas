@@ -107,7 +107,7 @@
           "name": "Is Teire free? What does Premium add?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Teire Premium is optional and adds 5 Spaces of your own instead of 3, themes for the whole app (or build your own from your colors), color and glass styles for the island, and 60 daily Teire AI requests instead of 20."
+            "text": "Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Teire Premium is optional and adds 5 Spaces of your own instead of 3, themes for the whole app (or build your own from your colors), color and glass styles for the island, and 60 daily Pip AI requests instead of 20."
           }
         },
         {
@@ -168,10 +168,10 @@
         },
         {
           "@type": "Question",
-          "name": "Is Teire available in English? What about Teire AI?",
+          "name": "Is Teire available in English? What about Pip AI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The whole app, Spaces and the island are in Spanish and English (Pepi is called Pip in English). Teire AI, the “Oye Teire” voice and command assistant, works in Spanish only for now."
+            "text": "The whole app, Spaces and the island are in Spanish and English (Pepi is called Pip in English). Pip AI, the “Oye Teire” voice and command assistant, works in Spanish only for now."
           }
         }
       ]
@@ -440,7 +440,7 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
 @media (min-width:821px) and (max-height:780px){.us-h h2{font-size:min(8vw,13.6svh)}.uso h3{font-size:min(5.5vw,9.6svh)}}
 @media (max-width:820px){
  .hero{padding-bottom:24px}h1{font-size:clamp(44px,14vw,76px)}.hero .fila-h{display:block;margin-top:16px}.hero .sub{font-size:15.5px;line-height:1.45;margin-bottom:18px}
- #agentes .pantalla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:calc(37svh + 30px) 20px 18px;align-items:start}.fan{order:2;height:100%;align-self:stretch}.ag h2{font-size:31px;margin:6px 0 0}.ag .sub{display:none}.soles{margin-top:8px}.sol{border:0;padding:0}.sol:not(.on){display:none}.sol p{font-size:14.5px;line-height:1.42}.plan{padding:12px 16px}.plan .fila{padding:6px 0}.plan .fila:nth-of-type(n+4){display:none}
+ #agentes .pantalla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:var(--pz,calc(37svh + 30px)) 20px 18px;align-items:start}.fan{order:2;height:100%;align-self:stretch}.ag h2{font-size:31px;margin:6px 0 0}.ag .sub{display:none}.soles{margin-top:8px}.sol{border:0;padding:0}.sol:not(.on){display:none}.sol p{font-size:14.5px;line-height:1.42}.plan{padding:12px 16px}.plan .fila{padding:6px 0}.plan .fila:nth-of-type(n+4){display:none}
  .desc{padding-top:28svh}.cuat,.faq{grid-template-columns:minmax(0,1fr)}#tuyo h2{font-size:clamp(44px,14vw,80px)}.desc h2{font-size:25vw}#fin h2{font-size:16.5vw}.pie{border-radius:34px 34px 0 0}
 }
 @media (max-width:820px) and (max-height:720px){h1{font-size:42px}.hero .sub{font-size:14px;margin-bottom:12px}.ag h2{font-size:25px}}
@@ -487,6 +487,7 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
  .pal-p{font-size:20.4vw;top:86px}.son{width:36px}.rat{width:22px;height:22px}}
 @media (max-width:820px) and (max-height:720px){.vw:not(.co) .cj:nth-of-type(2):not(:last-child){display:none}.fo2 strong{font-size:34px}.isla-t .chips{margin-top:12px}}
 @media (min-width:821px) and (max-height:780px){.vw:not(.co) .cj:nth-of-type(2):not(:last-child){display:none}.vw{padding-top:11px;gap:8px}}
+@media (max-width:349px){.m-b .bajar{padding:10px 11px;font-size:13px;white-space:nowrap}.m-b button{padding:10px 9px;font-size:13.5px}}
 @media (max-width:379px){.izq .logo{font-size:0;gap:0;padding-right:2px}}
 .quieto .vitrina{position:relative;top:0;height:var(--ah);min-height:0}.quieto .notch,.quieto .notch *{transition:none!important;animation:none!important}.quieto .rat,.quieto .piso,.quieto .izq .son,.quieto .avi{display:none}.quieto .barra .izq .logo{padding-right:18px}.quieto #isla .pantalla{padding:14svh var(--margen);gap:26px}
 /* vista simple: cada parte con su color propio, como hojas apiladas; así ningún texto queda sobre el color de la parte de al lado */
@@ -497,6 +498,8 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
 .quieto #cosas .pasos h3{font-size:clamp(25px,2.35vw,44px);line-height:1}
 @media (min-width:821px){.quieto #cosas .pasos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .quieto #agentes .fan{align-self:start}
+/* celulares bajitos: la carta entra siempre entera (cartas() mide y decide) */
+#agentes.mide .sol{display:block!important}#agentes.mide .sol p{max-height:none!important;margin-top:7px!important;transition:none!important}#agentes .corta:nth-child(1) .fila:nth-of-type(n+3),#agentes .corta:nth-child(2) .fila p,#agentes .corta:nth-child(2) .pil.c,#agentes .corta:nth-child(3) .bots~.fila,#agentes .corta:nth-child(4) .fila{display:none}#agentes.breve .sol p{display:none}
 .quieto .us-h.on,.quieto .uso.on .us-t{transform:none}
 .quieto .mesa{grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(14px,1.18vw,22px)}.quieto .ca>div{height:100%;animation:none}.quieto .sala{height:auto;aspect-ratio:240/140}
 @media (max-width:820px){.quieto main>section,.quieto #dia>section,.quieto main>#inicio .lona-v,.quieto main>#fin,.quieto main>#fin .pantalla{border-radius:34px 34px 0 0;margin-top:-34px}.quieto main>#fin .pantalla{margin-top:0}.quieto main>#inicio,.quieto main>#premium{margin-top:0;border-radius:0}.quieto .pie{margin-top:-34px}.quieto #cosas .pasos h3{font-size:clamp(28px,8.4vw,40px)}.quieto .mesa{grid-template-columns:minmax(0,1fr);font-size:14.5px}}
@@ -699,7 +702,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
   <div class="piso" aria-hidden="true"></div>
   <div id="pepi-q"></div>
   <div class="carta"><p class="rot">Your everyday sidekick</p><h2>Meet Pip, <em>plus the rest of your day.</em></h2></div>
-  <div class="carta2"><p>Pip lives on your island and your Home. It celebrates when you finish something, locks in when you start a Focus, perks up when a friend writes and naps while you’re away. It never talks or nags, and you can turn it off anytime.</p><small>The “t” with the little leaf is still Teire’s icon. Teire AI (the voice and text assistant) works in Spanish only for now.</small></div>
+  <div class="carta2"><p>Pip lives on your island and your Home. It celebrates when you finish something, locks in when you start a Focus, perks up when a friend writes and naps while you’re away. It never nags, and you can turn it off anytime.</p><small>The “t” with the little leaf is still Teire’s icon. Pip AI (the voice and text assistant) works in Spanish only for now.</small></div>
  </div>
 </section>
 <div id="dia"><section class="dia" data-luz="noche" aria-label="Your day">
@@ -716,7 +719,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
   <div><h3>No ads or tracking</h3><p>Zero analytics, zero tracking and zero data sales. Not in the app and not on this site.</p></div>
   <div><h3>Encrypted on your device</h3><p>PIN notes are encrypted before leaving your device. Without your PIN, not even we can open them.</p></div>
   <div><h3>With or without an account</h3><p>Without an account everything stays local on your device. With an account you sync and share whenever you choose.</p></div>
-  <div class="prem"><p class="rot">Premium · optional</p><h3>Everything essential comes free.</h3><p>For free you already get 3 Spaces of your own, the island, AI agents, habits and shared lists. Premium adds extra room, customization, and helps Teire keep growing.</p><ul><li>5 Spaces of your own instead of 3</li><li>App themes (or build your own from your colors) plus color and glass styles for the island</li><li>60 daily Teire AI requests instead of 20</li></ul></div>
+  <div class="prem"><p class="rot">Premium · optional</p><h3>Everything essential comes free.</h3><p>For free you already get 3 Spaces of your own, the island, AI agents, habits and shared lists. Premium adds extra room, customization, and helps Teire keep growing.</p><ul><li>5 Spaces of your own instead of 3</li><li>App themes (or build your own from your colors) plus color and glass styles for the island</li><li>60 daily Pip AI requests instead of 20</li></ul></div>
  </div></section>
 
 <section class="desc claro" id="descargar" data-luz="amarillo">
@@ -736,7 +739,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
 <details open><summary>What is a Space, and how many can I create for free?</summary><p>A Space is a borderless canvas to organize projects, study work or trips with notes, kanban boards, HTML sketches, docs, charts, files and labeled arrows, live with people and AI agents. With a free account you can create up to 3 Spaces of your own (5 with Premium) and join as many shared Spaces as people invite you to.</p></details>
 <details><summary>How do I invite someone who doesn't use Teire?</summary><p>Inside your Space tap Share and create a 24-hour link (view-only or can edit). Anyone who opens it joins straight from their browser without creating an account or installing anything, and you can close the link whenever you want.</p></details>
 <details><summary>How do AI agents work inside a Space?</summary><p>From Profile → AI agents you turn on the local MCP bridge and copy the ready-made command for Claude Code, Codex, Antigravity, Gemini, Grok or Cursor. They join with their company logo, read the Space Guide, take roles (like Chief, Design or Review), propose how to split kanban cards based on remaining plan quota, ask button questions in “Needs you”, and even let you approve Claude Code permissions right from Teire.</p></details>
-<details><summary>Is Teire free? What does Premium add?</summary><p>Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Teire Premium is optional and adds 5 Spaces of your own instead of 3, themes for the whole app (or build your own from your colors), color and glass styles for the island, and 60 daily Teire AI requests instead of 20.</p></details>
+<details><summary>Is Teire free? What does Premium add?</summary><p>Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Teire Premium is optional and adds 5 Spaces of your own instead of 3, themes for the whole app (or build your own from your colors), color and glass styles for the island, and 60 daily Pip AI requests instead of 20.</p></details>
 <details><summary>Does the island work on Linux, and how do Spaces look on phones?</summary><p>The island works on Windows and Linux (tested on Fedora with GNOME), with an account. On Android and iPhone you get the full app and Spaces open full-screen so you can pan with one finger, pinch to zoom, and reply to your agents on the go.</p></details>
 <details><summary>Can I choose which tabs the island shows and build Scenes?</summary><p>Yes. With the island's settings button you turn tabs on and off (“Needs you”, Agents, Today, Music with lyrics, Focus, Friends, Notes, Saved or Apps). In Apps you build Scenes to launch several apps in one tap, and the notes field works as a command bar.</p></details>
 <details><summary>Do I need an account or internet to use Teire?</summary><p>No. Without an account your notes and tasks stay on your device only and work offline. With an account (email, Google, Discord or GitHub) you sync across devices, use the island, and share Spaces and lists.</p></details>
@@ -744,7 +747,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
 <details><summary>What do you do with my data, and what if something gets deleted in a Space?</summary><p>We don't show ads, use analytics or sell data, and PIN notes are encrypted on your device before upload. Inside a Space, Ctrl + Z only undoes your own actions, right-click shows who made each item, and 14-day history lets you restore deleted items or roll the Space back.</p></details>
 <details><summary>Can I use it on iPhone, or without installing anything?</summary><p>Yes. Open useteire.app/app in Safari and add it to your home screen: it gets its own icon like any app and Spaces work full-screen. It also works in any desktop browser.</p></details>
 <details><summary>Why does Windows show a warning when installing?</summary><p>Because the installer doesn't have a paid code signature yet and Windows warns on newer apps. It doesn't mean it has a virus: click “More info” and then “Run anyway”.</p></details>
-<details><summary>Is Teire available in English? What about Teire AI?</summary><p>The whole app, Spaces and the island are in Spanish and English (Pepi is called Pip in English). Teire AI, the “Oye Teire” voice and command assistant, works in Spanish only for now.</p></details>
+<details><summary>Is Teire available in English? What about Pip AI?</summary><p>The whole app, Spaces and the island are in Spanish and English (Pepi is called Pip in English). Pip AI, the “Oye Teire” voice and command assistant, works in Spanish only for now.</p></details>
  </div>
 </section>
 
@@ -765,6 +768,6 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
 <script defer src="/assets/web/pepi3d.js?v=05f68686"></script>
 <script defer src="/assets/web/gota.js?v=17217f47"></script>
 <script defer src="/assets/web/sonidos.js?v=199d80a4"></script>
-<script defer src="/assets/web/portada.js?v=22713e8f"></script>
+<script defer src="/assets/web/portada.js?v=757053d7"></script>
 </body>
 </html>

@@ -360,7 +360,7 @@
   "Tocalo": "Poke it",
   "Pepi vive en tu isla y en tu Inicio.": "Pip lives on your island and on your Home.",
   "Festeja cuando terminás algo, se concentra cuando empezás un Foco, se asombra si te escribe un amigo y se duerme cuando no estás. Tocá a Pepi acá al lado para probarlo: no habla, no regaña y lo apagás cuando quieras.": "Pip celebrates when you finish something, locks in when you start a Focus timer, perks up when a friend messages you, and naps while you're away. Poke Pip right here to try it: no talking, no nagging, and you can turn it off anytime.",
-  "La «t» con la hojita sigue siendo el ícono de Teire. Teire IA (la asistente por voz y texto) por ahora funciona solo en español.": "The “t” with the little leaf is still Teire’s icon. Teire AI (the voice and text assistant) works in Spanish only for now.",
+  "La «t» con la hojita sigue siendo el ícono de Teire. Pepi IA (la asistente por voz y texto) por ahora funciona solo en español.": "The “t” with the little leaf is still Teire’s icon. Pip AI (the voice and text assistant) works in Spanish only for now.",
   "Cinco estados de Pepi: tranquilo, contento, atento, en foco y dormido": "Five states of Pip: calm, happy, alert, focused and asleep",
   "Tranquilo": "Calm",
   "Contento": "Happy",
@@ -388,7 +388,7 @@
   "Gratis ya tenés 3 Espacios propios, la isla, agentes de IA, hábitos y listas compartidas. Premium suma espacio extra, personalización y ayuda a que Teire siga creciendo.": "For free you already get 3 Spaces of your own, the island, AI agents, habits and shared lists. Premium adds extra room, customization, and helps Teire keep growing.",
   "5 Espacios propios en vez de 3": "5 Spaces of your own instead of 3",
   "Temas para la app (o armás el tuyo con tus colores) y colores con vidrio para la isla": "App themes (or build your own from your colors) plus color and glass styles for the island",
-  "60 pedidos por día a Teire IA, en vez de 20": "60 daily Teire AI requests instead of 20",
+  "60 pedidos por día a Pepi IA, en vez de 20": "60 daily Pip AI requests instead of 20",
   "Bajala gratis.": "Download it free.",
   "Se actualiza sola. Elegí tu sistema y armá tu primer Espacio en un minuto.": "It updates itself. Pick your system and build your first Space in a minute.",
   "10 y 11 · con la isla y puente MCP": "10 & 11 · with the island and MCP bridge",
@@ -490,7 +490,7 @@
   "gratis.": "free.",
   "Conocé a Pepi,": "Meet Pip,",
   "y todo el resto de tu día.": "plus the rest of your day.",
-  "Pepi vive en tu isla y en tu Inicio. Festeja cuando terminás algo, se concentra cuando empezás un Foco, se asombra si te escribe un amigo y se duerme cuando no estás. No habla, no regaña y lo apagás cuando quieras.": "Pip lives on your island and your Home. It celebrates when you finish something, locks in when you start a Focus, perks up when a friend writes and naps while you’re away. It never talks or nags, and you can turn it off anytime.",
+  "Pepi vive en tu isla y en tu Inicio. Festeja cuando terminás algo, se concentra cuando empezás un Foco, se asombra si te escribe un amigo y se duerme cuando no estás. No regaña y lo apagás cuando quieras.": "Pip lives on your island and your Home. It celebrates when you finish something, locks in when you start a Focus, perks up when a friend writes and naps while you’re away. It never nags, and you can turn it off anytime.",
   "Qué entra en la 2.0": "What goes into 2.0",
   "Tarjeta del tablero": "Board card",
   "↓ habilita": "↓ unlocks",
@@ -533,5 +533,8 @@
   "Botón de arrepentimiento": "Right of withdrawal",
   "Versiones anteriores": "Previous versions",
   "Reportar un problema": "Report a problem",
-  "+1.000": "1K+"
+  "+1.000": "1K+",
+  "La «t» con la hojita sigue siendo el ícono de Teire. Teire IA (la asistente por voz y texto) por ahora funciona solo en español.": "The “t” with the little leaf is still Teire’s icon. Teire AI (the voice and text assistant) works in Spanish only for now.",
+  "60 pedidos por día a Teire IA, en vez de 20": "60 daily Teire AI requests instead of 20",
+  "Pepi vive en tu isla y en tu Inicio. Festeja cuando terminás algo, se concentra cuando empezás un Foco, se asombra si te escribe un amigo y se duerme cuando no estás. No habla, no regaña y lo apagás cuando quieras.": "Pip lives on your island and your Home. It celebrates when you finish something, locks in when you start a Focus, perks up when a friend writes and naps while you’re away. It never talks or nags, and you can turn it off anytime."
 }

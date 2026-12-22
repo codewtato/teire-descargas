@@ -199,7 +199,7 @@ Vive quieta arriba, al centro de tu pantalla (**Windows y Linux, con cuenta**). 
 <summary><b>Escribile con tus palabras</b></summary>
 <br>
 
-- En el campo de notas podés poner algo como «che, anotame que mañana tengo un examen» o «recordame el jueves a las 9 llamar al contador», y **Teire IA** lo entiende y lo hace. Lo que no es una orden se guarda como nota, y si Teire IA no puede (sin internet, por ejemplo), tu texto queda como nota: no se pierde. También te contesta en la isla y, si prendiste la voz, te escucha. Teire IA entiende **solo español**.
+- En el campo de notas podés poner algo como «che, anotame que mañana tengo un examen» o «recordame el jueves a las 9 llamar al contador», y **Pepi IA** lo entiende y lo hace. Lo que no es una orden se guarda como nota, y si Pepi IA no puede (sin internet, por ejemplo), tu texto queda como nota: no se pierde. También te contesta en la isla y, si prendiste la voz, te escucha. Pepi IA entiende **solo español**.
 - Ese mismo campo es una **barra de comandos**: busca pantallas, notas, recordatorios y amigos, y crea una nota, un hábito o un foco con un toque.
 
 </details>
@@ -211,7 +211,7 @@ Vive quieta arriba, al centro de tu pantalla (**Windows y Linux, con cuenta**). 
   <img src="docs/img/readme/pepi.webp" alt="Pepi pasa por cinco humores: tranquilo, contento, atento, en foco y dormido. Con cada uno cambian su color, su cara y el fondo" width="100%">
 </picture></p>
 
-**Pepi** vive en tu isla y en tu Inicio. No habla, así que se entiende igual en cualquier idioma: cambia de color y de cara según lo que pasa en tu día.
+**Pepi** vive en tu isla y en tu Inicio. Se entiende igual en cualquier idioma: cambia de color y de cara según lo que pasa en tu día.
 
 - Se asombra cuando te escribe alguien, baila cuando suena música y te avisa cuando un agente te necesita.
 - Festeja el cumple de tus amigos (el tuyo lo ponés en Perfil) y se cansa si pasás horas sin parar.
@@ -279,7 +279,7 @@ Reels, videos, links, textos y capturas, agrupados por día. Pegá con `Ctrl+V` 
 <summary><b>Pedíselo con la voz</b></summary>
 <br>
 
-En la compu, `Ctrl K` abre la **barra de comandos**: buscás pantallas, notas, recordatorios y amigos, o creás una nota, un hábito o un foco sin tocar el mouse. Y si escribís una frase, Teire IA la entiende: *«creá una lista de compras con pan y leche»*, *«recordame mañana a las 9 y mandáselo a Fede»*, *«mandale a Fede que llego tarde»*. También podés decir **«Oye Teire»**: la voz viene apagada y se prende en Perfil → Teire IA. Compartir una nota siempre te pide confirmar. Teire IA funciona **solo en español** por ahora.
+En la compu, `Ctrl K` abre la **barra de comandos**: buscás pantallas, notas, recordatorios y amigos, o creás una nota, un hábito o un foco sin tocar el mouse. Y si escribís una frase, Pepi IA la entiende: *«creá una lista de compras con pan y leche»*, *«recordame mañana a las 9 y mandáselo a Fede»*, *«mandale a Fede que llego tarde»*. También podés decir **«Oye Teire»**: la voz viene apagada y se prende en Perfil → Pepi IA. Compartir una nota siempre te pide confirmar. Pepi IA funciona **solo en español** por ahora.
 
 </details>
 
@@ -302,9 +302,9 @@ Opcional, para quien quiere darle su toque. Todo lo importante es gratis.
 
 - **17 temas** para toda la app, en claro y en oscuro: **Teire**, **Metal**, **Metal con luz**, **Brasa**, **Acuarela** y doce degradés que se funden y se corren despacio (Medianoche, Aurora, Cosmos, Neón, Océano, Bosque, Menta, Lavanda, Amor, Atardecer, Durazno y Eclipse). Y si ninguno te convence, **armás el tuyo**: de 1 a 3 colores, la dirección y la intensidad, y lo compartís con un código. Sin Premium los podés **probar un minuto**.
 - **El sello dorado:** la hojita de Teire en dorado, en tu chip y en el aro de tu foto.
-- **Colores para tus notas**, para la isla y para el orbe de Teire IA, y la **isla de vidrio** o **pegada arriba**, como un notch.
+- **Colores para tus notas**, para la isla y para el orbe de Pepi IA, y la **isla de vidrio** o **pegada arriba**, como un notch.
 - **5 Espacios propios** en vez de 3.
-- **El triple de pedidos** a Teire IA.
+- **El triple de pedidos** a Pepi IA.
 
 Se paga con **Mercado Pago** o **PayPal**, y **se lo podés regalar a un amigo** por 1, 3, 6 o 12 meses.
 
@@ -325,7 +325,7 @@ Se paga con **Mercado Pago** o **PayPal**, y **se lo podés regalar a un amigo**
 | **Cualquier Linux** | `Teire_….AppImage` |
 | **Fedora / openSUSE** | `Teire-….rpm` |
 
-¿No querés instalar nada? [Usala en el navegador](https://useteire.app/app/) y entrá con tu cuenta, también con Google, Discord o GitHub. Ahí no están la isla ni la voz de Teire IA, y las notificaciones llegan con la pestaña abierta.
+¿No querés instalar nada? [Usala en el navegador](https://useteire.app/app/) y entrá con tu cuenta, también con Google, Discord o GitHub. Ahí no están la isla ni la voz de Pepi IA, y las notificaciones llegan con la pestaña abierta.
 
 ### Cómo instalar
 
@@ -359,7 +359,7 @@ Es gratis y no pasa por la App Store. Necesitás iOS 16.4 o más nuevo.
 
 Para guardar un link, copialo y tocá **Pegar** en Guardados. Si querés guardar desde Compartir sin abrir Teire, armá el atajo.
 
-En iPhone no están la isla ni la voz de Teire IA. Todos los pasos, con el atajo y qué hacer si algo falla, están en la [guía de iPhone](https://useteire.app/iphone/).
+En iPhone no están la isla ni la voz de Pepi IA. Todos los pasos, con el atajo y qué hacer si algo falla, están en la [guía de iPhone](https://useteire.app/iphone/).
 </details>
 
 <details>
@@ -400,13 +400,13 @@ No. Sin cuenta tus notas quedan solo en tu equipo. Con cuenta se sincronizan ent
 <details>
 <summary><b>¿Es gratis?</b></summary>
 
-Sí, y todo lo importante es gratis. Teire Premium es opcional: suma temas, el sello dorado, colores para tus notas y para la isla (también de vidrio), y más pedidos a Teire IA.
+Sí, y todo lo importante es gratis. Teire Premium es opcional: suma temas, el sello dorado, colores para tus notas y para la isla (también de vidrio), y más pedidos a Pepi IA.
 </details>
 
 <details>
 <summary><b>¿Teire está en inglés?</b></summary>
 
-Sí: la app viene en español y en inglés, y toma el idioma de tu equipo (lo cambiás en Perfil → Apariencia). Teire IA (por voz y por texto) por ahora funciona solo en español.
+Sí: la app viene en español y en inglés, y toma el idioma de tu equipo (lo cambiás en Perfil → Apariencia). Pepi IA (por voz y por texto) por ahora funciona solo en español.
 </details>
 
 <details>
