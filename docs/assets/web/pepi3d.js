@@ -193,7 +193,7 @@ const GESTO={
   pecho:{d:1.4,k:[[0,'es',-.08],[.18,'es',.12],[.18,'ca',-.12],[.95,'es',0],[.95,'ca',0]]},
   mirar:{d:1.6,k:[[0,'mx','L',.13],[.10,'gi','L',.42],[.95,'mx',0],[1.0,'gi',0]]},
   guino:{d:.8,k:[[0,'gu',1],[.05,'la','L',.13],[.42,'gu',0],[.5,'la',0]]},
-  panza:{d:1.3,k:[[0,'pa','L',.42],[.16,'pa','L',-.36],[.34,'pa','L',.24],[.52,'pa','L',-.12],[.7,'pa',0],[0,'es',-.10],[.3,'es',.03],[.6,'es',0]]},
+  panza:{d:1.3,k:[[0,'pa','L',.22],[.16,'pa','L',-.19],[.34,'pa','L',.13],[.52,'pa','L',-.07],[.7,'pa',0],[0,'la','L',.07],[.18,'la','L',-.07],[.36,'la','L',.04],[.56,'la',0],[0,'es',-.04],[.3,'es',0]]},
   hola:{d:2.0,feliz:1,mano:'saludar',k:[[0,'la',.10],[.1,'es',.03],[1.55,'la',0],[1.55,'es',0]]},
   festejo:{d:2.1,feliz:1,mano:'festejar',k:[[0,'es',-.16],[.15,'es',.10],[.15,'al',.62],[.36,'al',0],[.52,'es',-.12],[.68,'es',.08],[.68,'al',.62],[.89,'al',0],[1.05,'es',-.1],[1.25,'es',0]],conf:1},
   aplauso:{d:1.9,feliz:1,mano:'aplaudir',k:[[0,'ca',.05],[1.5,'ca',0]]},
@@ -239,9 +239,9 @@ function crear(el,op={}){
   const H=Object.assign({},B),col=B.c.map(rgb),hacia=B.c.map(rgb);     // lo que se ve ahora, yendo hacia el humor
   const R={};for(const k in RES)R[k]={v:0,s:0,m:0};                     // lo que suman los gestos y la mirada
   const man=[0,1].map(i=>POSE.nada[i].slice());let pose='nada',hastaMano=0,vuelta=0,vueltas=0;
-  let cola=[],lado=1,t=0,reloj=0,ant=0,foco=[0,0],fijo=null,raton=null,interes=0,prox=2.2,parp=1.5+Math.random()*2,cerr=0,ab=[1,1],fl=[0,0,0],ola=-9,olaV=0,prevX=0,visto=false,cua=0,signoEn=.8,cambio=true,vivo=true,ultGesto='',feliz=0,otra=1.5,olaS=1;const tinte=new Float32Array(18),RISA=HUMOR.contento;
+  let cola=[],lado=1,t=0,reloj=0,ant=0,foco=[0,0],fijo=null,raton=null,interes=0,prox=2.2,parp=1.5+Math.random()*2,cerr=0,ab=[1,1],fl=[0,0,0],ola=-9,olaV=0,prevX=0,visto=false,cua=0,signoEn=.8,cambio=true,vivo=true,ultGesto='',tope=9,feliz=0,otra=1.5,olaS=1;const tinte=new Float32Array(18),RISA=HUMOR.contento;
   const res=(r,k,m,dt)=>{const[hz,fr]=RES[k],w=6.2832*hz;r.s+=(w*w*(m-r.v)-2*fr*w*r.s)*dt;r.v+=r.s*dt};
-  function gesto(n){const g=GESTO[n];if(!g||calmo())return;lado=-lado;ultGesto=n;cola=cola.filter(x=>!g.k.some(y=>y[1]===x[1]));
+  function gesto(n,solo){const g=GESTO[n];if(!g||calmo())return;tope=solo?.09:9;lado=-lado;ultGesto=n;cola=cola.filter(x=>!g.k.some(y=>y[1]===x[1]));
     g.k.forEach(x=>cola.push([t+x[0],x[1],x[2]==='L'?lado*x[3]:x[2]]));
     if(g.mano){pose=g.mano;hastaMano=t+g.d-.35}if(g.conf)confeti();if(g.feliz&&humor==='neutro')feliz=t+g.d;prox=t+g.d+2.6+Math.random()*3}
   function fijar(h){if(!HUMOR[h]||h===humor)return;humor=h;B=Object.assign({},NORMAL,HUMOR[h]);B.c.map(rgb).forEach((c,i)=>hacia[i]=c);cambio=true;signoEn=t+.35;
@@ -285,7 +285,7 @@ function crear(el,op={}){
     if(ola>-5){ola+=dt*1.7;if(ola>2.4){ola=-9;otra=t+1.2+Math.random()*2.6}}else if(t>otra&&visto){ola=-1.2;olaV=humor==='dormido'?.35:.7;olaS=Math.random()<.65?1:-1}
     // solo, cada tanto, hace algo
     if(t>prox&&visto){const L=({neutro:['mirar','guino','ladear','panza','hola'],contento:['salto','festejo','panza','vuelta'],sorprendido:['mirar','susto','acercarse'],concentrado:['si','mirar'],dormido:[],curioso:['ladear','acercarse','mirar'],enamorado:['panza','acercarse','guino'],molesto:['no','panza'],triste:['si','mirar'],orgulloso:['pecho','aplauso','guino']})[humor];
-      const o=L.filter(x=>x!==ultGesto);if(o.length)gesto(o[Math.random()*o.length|0]);else prox=t+4}
+      const o=L.filter(x=>x!==ultGesto);if(o.length)gesto(o[Math.random()*o.length|0],true);else prox=t+4}
     if(B.signo&&t>signoEn&&visto){signo(B.signo);signoEn=t+(B.signo==='z'?1.5:B.signo==='!'?5:1.9)}
   }
   function pintar(q){
@@ -294,7 +294,7 @@ function crear(el,op={}){
     if(op.libre){const d=lienzo.width/innerWidth;uu=cam.u*d;cx=cam.x*d;cy=lienzo.height-cam.y*d;gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
       const x0=Math.max(0,cx-2.6*uu|0),y0=Math.max(0,cy-1.3*uu|0),x1=Math.min(lienzo.width,cx+2.6*uu+1|0),y1=Math.min(lienzo.height,cy+3*uu+1|0);if(x1<=x0||y1<=y0)return;gl.enable(gl.SCISSOR_TEST);gl.scissor(x0,y0,x1-x0,y1-y0)}
     gl.uniform2f(U.uR,lienzo.width,lienzo.height);gl.uniform2f(U.uCe,cx,cy);gl.uniform1f(U.uU,uu);
-    gl.uniform4f(U.uPose,H.gi+(q?R.gi.v+vuelta:0),H.ca+(q?R.ca.v:0),-(H.la+(q?R.la.v:0)),cl(H.es+(q?R.es.v+r:0),.6,1.5));
+    gl.uniform4f(U.uPose,H.gi+(q?R.gi.v+vuelta:0),H.ca+(q?R.ca.v:0),-(H.la+(q?R.la.v:0)),cl(H.es+(q?(R.es.v>0?tope*Math.tanh(R.es.v/tope):R.es.v)+r:0),.6,1.5));
     gl.uniform4f(U.uPos,q?tem:0,q?Math.min(R.al.v,1.15)*.72*(op.libre?Math.min(1,.24*innerHeight/cam.u):1):0,H.ac+(q?R.ac.v:0),q?R.pa.v:0);
     gl.uniform4f(U.uOjo,H.ow,H.oh,H.oc,H.oi);
     gl.uniform4f(U.uOjo2,H.mx+(q?R.mx.v:0),H.my+(q?R.my.v:0),q?ab[0]:1,q?ab[1]:1);
