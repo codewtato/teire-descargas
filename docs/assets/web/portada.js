@@ -93,7 +93,7 @@
  // en «Cuatro formas»: primero el título, después los cuatro usos
  const PU=.15,TU=.2125,usoN=p=>p<PU?-1:Math.min(3,Math.floor((p-PU)/TU+1e-6)),luzUsos=p=>{const n=usoN(p),r=n<0?p/PU:(p-PU)/TU-n,A=k=>paleta(k<0?'crema':'u'+k);if(r<=.9||n>2)return A(n);const k=sua((r-.9)/.1);return mzp(mzp(A(n),A(n+1),k),paleta('crema'),2*k*(1-k))}; // pasa por crema para que la mezcla no se ensucie
  const FORMAS=['mouse','tablero','flecha','papel','chat','link','reloj','celu'],TC=['flor','frutilla','sol','mar','foco','frutilla','sol','mar'];
- const g=Gota.crear($('#g')),pasos=$$('#pasos article'),pts=$$('#cosas .puntos i'),frase=$$('#frase span'),lgs=$$('.lg'),fan=$('#fan'),dia=$('.dia'),sis=$('.sis'),usoS=$('#usos'),mesas=$$('.mesa'),notch=$('#notch'),heroe=$('.he'),islaS=$('#isla'),tabs=$$('.tabs>span:not(.pl)'),rat=$('.rat'),palS=$('#pepi .pantalla'),soles=$$('.sol'),hero=$('.hero'),esp=$('#esp'),vit=$('#vitrina'),cg=$('#g');
+ const g=Gota.crear($('#g')),pasos=$$('#pasos article'),pts=$$('#cosas .puntos i'),frase=$$('#frase span'),lgs=$$('.lg'),fan=$('#fan'),dia=$('.dia'),sis=$('.sis'),usoS=$('#usos'),mesas=$$('.mesa'),notch=$('#notch'),heroe=$('.he'),islaS=$('#isla'),tabs=$$('.tabs>span:not(.pl)'),rat=$('.rat'),palS=$('#pepi .pantalla'),soles=$$('.sol'),hero=$('.hero'),esp=$('#esp'),vit=$('#vitrina'),cg=$('#g'),preT=$('#preguntas>div');
  const ptsU=[];
  let W=innerWidth,A=innerHeight,cel=false,pq=null,zona='',pp=0,tiempo=0,PA={y:0,f:1,piso:1},IS={est:'fuera',t:0,n:0,aw:780,ah:350},ME={x:0,y:0,f:1};
  const AI=.22,lona=p=>p<AI?0:.09+(p-AI)/(1-AI)*.91; // la portada ocupa hasta AI; ahí empieza la lona
@@ -124,7 +124,8 @@
   premium(){return{forma:'gota',x:W/2,y:A*1.6,s:60,al:0,c:TIN.flor}},
   // Pepi otra vez, parado en la primera línea de la lista; si pasás por un sistema, se alegra
   descargar(p,r){const u=cel?Math.min(W*.135,A*.063):Math.min(A*.20,W*.112),hv=$('.sis article:hover');return{forma:'pepi',x:W*(cel?.79:.85),y:cel?r.top+A*.2:sis.getBoundingClientRect().top-u*.75-Math.abs(Math.sin(tiempo*(hv?6:0)))*u*.12,s:u,h:hv?'contento':'neutro',c:TIN.flor,vel:30}},
-  preguntas(p,r){return{forma:'chat',cara:[0,.14,.95],h:'curioso',x:W*.17,y:r.top+Math.max(A*.74,Math.min(-r.top+A*.72,r.height-A*.4)),s:Math.min(A*.135,W*.08),al:cel?0:1,gi:.3,ca:.1,c:TIN.mar,vel:30}},
+  // siempre abajo del título, también cuando la sección se termina y el título se va para arriba (antes quedaba atrás de las letras)
+  preguntas(p,r){const s=Math.min(A*.135,W*.08);return{forma:'chat',cara:[0,.14,.95],h:'curioso',x:W*.17,y:Math.max(preT.getBoundingClientRect().bottom+A*.03+s*1.28,Math.min(A*.72,r.top+r.height-A*.4)),s,al:cel?0:1,gi:.3,ca:.1,c:TIN.mar,vel:30}},
   fin(p){const a=PIEL(),m=Math.min(A*.24,W*.24),k=sua(cl((p-.12)/.5)),u=lg(m,a.u,k),f=(u-m)/(a.u-m);return{forma:'pepi',x:W/2,y:mez(A*.56,a.y,f),s:u,h:'contento',c:TIN.flor,vel:18}}
  };
  const BASE={cara:0,h:'',cr:0,mira:0,ab:0,ac:0,al:1,br:0,vel:7,gi:0,ca:0,la:0,humor:'neutro'};
