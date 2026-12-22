@@ -47,7 +47,7 @@ const FAM={
 // la mezcla: la voz cuando Pepi te habla, la gota cuando se transforma, la madera cuando algo sale bien
 const V=FAM.vocecita,G=FAM.gotas,W=FAM.madera;FAM.mezcla={hola:V.hola,mensaje:V.mensaje,guino:V.guino,dormir:V.dormir,enamorado:V.enamorado,molesto:V.molesto,mareado:V.mareado,abrir:G.abrir,cerrar:G.cerrar,hover:W.hover,aviso:W.aviso,tarea:W.tarea,focoini:W.focoini,cumple:W.cumple};
 FAM.vocecita.cambia=(o,i)=>boca(o,0,.24,[4+nota5(i)/2,11],'uo',.9);FAM.gotas.cambia=FAM.mezcla.cambia=(o,i)=>{gota(o,0,820+i%4*70,.5,.03);gota(o,.075,300*Math.pow(2,nota5(i)/24),1,.08,1.7)};FAM.madera.cambia=(o,i)=>{tecla(o,0,nota5(i),.7,.7);tecla(o,.08,nota5(i)+7,.9,.8)};FAM.goma.cambia=(o,i)=>goma(o,0,240*Math.pow(2,nota5(i)/24),1,{d:.16,cae:-.4,tiembla:.12});
-// PASA: lo único que suena solo al bajar por la página. Una nota de madera corta, apagada y muy bajita (tato, 22/12: «uno más chill, que no joda tanto»)
+// PASA: lo único que suena solo al bajar por la página. Una nota de madera corta, apagada y muy bajita (pedido: «uno más chill, que no joda tanto»)
 FAM.mezcla.pasa=(o,i)=>{tecla(o,0,nota5(i)-2,.8,.32);let y=0;for(let k=0;k<o.length&&k<R;k++){y+=.11*(o[k]-y);o[k]=y*Math.min(1,k/500)*Math.exp(-Math.max(0,k/R-.05)*7)}};
 for(const k in VERS)if(k!=='mezcla')FAM[k]=FAM.mezcla;
 for(const k of['vocecita','gotas','madera','goma'])FAM[k].listo=FAM[k].tarea;FAM.mezcla.listo=G.mensaje;
