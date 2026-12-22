@@ -1,0 +1,1 @@
+import{H as e,V as t}from"./escritorio-Dw4eN1CG.js";var n=`tunoty:guardados-hoy`,r=e=>`${e.getFullYear()}-${e.getMonth()+1}-${e.getDate()}`,i=e=>{let i=r(new Date);t(n,{dia:i,n:e.filter(e=>r(new Date(e))===i).length})},a=()=>{let t=e(n,null);return t?.dia===r(new Date)?t.n:0};export{a as n,i as t};
