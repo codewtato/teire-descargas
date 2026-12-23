@@ -1,0 +1,1 @@
+export{t as aviso}from"./avisos-D79-e4p5.js";
