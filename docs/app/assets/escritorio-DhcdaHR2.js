@@ -1,1 +1,0 @@
-export{r as abrirEnlace}from"./escritorio-BWpt1ZYM.js";
