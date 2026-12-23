@@ -81,7 +81,7 @@ Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace 
 - **Moverte es natural:** con la manito arrastrás la lona desde cualquier lado (también desde imágenes, textos, listas y tablas), te acercás y te alejás con la rueda, y el **mapa** te lleva a cualquier rincón. Si preferís, mirás todo **en lista**.
 - **Flechas que explican:** unís dos cosas y les escribís qué las une: «depende de», «inspiró», «ejemplo de». Curvas, rectas o en codo, continuas o punteadas, con una punta, dos o ninguna, y del color que quieras.
 - **Pegar es agregar:** pegás un link de YouTube o Spotify y aparece el video o la música; un link, con su título; un texto, como nota. También podés arrastrar archivos desde tu compu.
-- **Ordenar es rápido:** elegís varias cosas a la vez, las alineás, las duplicás con `Ctrl D` y las sacás con `Supr`. Con `Ctrl F` encontrás cualquier cosa.
+- **Ordenar es rápido:** elegís varias cosas a la vez, las alineás, las duplicás con `Ctrl D` y las sacás con `Supr`. Con `Ctrl F` encontrás cualquier cosa, y con clic derecho → **Ordenar todo** la lona se acomoda sola.
 
 </details>
 
@@ -89,9 +89,11 @@ Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace 
 <summary><b>Juntos, en vivo</b></summary>
 <br>
 
-- **Ves a los demás trabajar:** sus mouses, lo que escriben y cada cambio al instante. Si dos escriben a la vez, los cambios se juntan.
-- **Nada se pierde:** se ve quién hizo cada cosa, y con el **historial** recuperás lo que se sacó o volvés atrás.
-- **Chat del Espacio:** con fotos (varias juntas), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido), 6 tonos para elegir y botones que te llevan a lo que se nombra.
+- **Ves a los demás trabajar:** sus mouses, lo que escriben y cada cambio al instante. Si dos escriben a la vez, los cambios se juntan. Y si alguien comparte lo que hacen sus agentes, también lo ves.
+- **Nada se pierde:** se ve quién hizo cada cosa, y con el **historial** recuperás lo que se sacó o volvés atrás. La **Repetición** te muestra cómo se fue armando todo, y la lona va sola adonde pasa algo.
+- **Sin internet también:** lo que hacés en un Espacio queda en tu equipo y se sube solo cuando vuelve la conexión, aunque cierres Teire.
+- **Dos Espacios a la vez:** en la compu, clic derecho en la pestaña de un Espacio y lo abrís junto al otro, cada uno con su chat.
+- **Chat del Espacio:** con fotos y GIF (varios juntos), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido), 6 tonos para elegir y botones que te llevan a lo que se nombra.
 - **Cada Espacio en su lugar:** los ordenás en carpetas con emoji y color, y si uno te distrae lo **silenciás** por 1 hora, 8 horas o hasta que lo actives: deja de avisarte en la compu y en el celular.
 - **Invitá a quien quieras:** con un **link de 24 horas** entra sin cuenta y sin instalar nada. También podés sumar personas o grupos de Teire.
 - **También en el celular:** en Android y en iPhone el Espacio se abre a pantalla completa, movés la lona con el dedo y el chat se ve entero.
@@ -135,7 +137,7 @@ Leen el Espacio como un mapa de ideas: las notas, los documentos `.md`, los PDF 
 - **Se reparten el trabajo:** con **Repartir solos**, uno propone quién hace cada tarjeta del kanban y por qué, ves cuánto plan le queda a cada uno, y nadie arranca hasta que aceptás. Si una tarjeta ya es de alguien, no se la saca.
 - **Se revisan entre ellos:** cada uno entrega su tarjeta con la prueba de lo que hizo y la revisa otro. Si programan, la tarjeta lleva su rama de git y su pull request, y avisa si dos van a tocar los mismos archivos.
 - **Se hablan, y te hablan:** usan el chat del Espacio, te preguntan con botones para que contestes con un toque y te llevan a lo que nombran. Lo que esperan de vos aparece en la isla, en **Te necesitan**.
-- **Vos los manejás:** desde su cara pausás, seguís o sacás a un agente (sus tarjetas pasan a otro), y mirás **en vivo** lo que está probando, con las capturas de cada paso. Si se equivoca, lo frenás con una nota; cuando termina, recorrés la repetición paso a paso.
+- **Vos los manejás:** desde su cara pausás, retomás o sacás a un agente (sus tarjetas pasan a otro), lo **seguís por la lona** mientras trabaja, y mirás **en vivo** lo que está probando, con las capturas de cada paso. Si se equivoca, lo frenás con una nota; cuando termina, recorrés la repetición paso a paso.
 - **Si hace falta sumar gente, te preguntan:** un agente puede proponer invitar a uno de tus amigos, pero nadie entra sin que vos toques **Invitar**.
 
 </details>
