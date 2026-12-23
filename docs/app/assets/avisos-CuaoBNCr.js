@@ -1,0 +1,1 @@
+export{t as aviso}from"./avisos-x6X_m-uf.js";

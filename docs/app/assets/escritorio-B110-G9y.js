@@ -1,1 +1,0 @@
-export{r as abrirEnlace}from"./escritorio-CEj3wC4N.js";
