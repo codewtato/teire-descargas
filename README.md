@@ -143,6 +143,21 @@ Leen el Espacio como un mapa de ideas: las notas, los documentos `.md`, los PDF 
 </details>
 
 <details>
+<summary><b>Turno noche: trabajan mientras dormís (Premium)</b></summary>
+<br>
+
+Dejás tarjetas en fila y tus agentes las hacen de a una. **La primera noche es gratis**; después, con Premium.
+
+- **Lo armás en un minuto:** arriba del tablero tocás **Turno noche**, elegís las tarjetas y su orden, qué agentes trabajan, cuánto de su plan pueden usar y hasta qué hora.
+- **Con límites:** al llegar al tope del plan no reciben otra tarjeta hasta que se renueva. En Teire no pueden borrar ni compartir nada, y a tu código les pedimos que no lo publiquen. Si dudan, te dejan la pregunta para la mañana y siguen con otra.
+- **Te levantás y está el resumen:** aprobás o devolvés cada tarjeta, contestás lo que preguntaron y mirás **la noche en 60 segundos**. También desde el iPhone o el navegador del celular.
+- **Puede repetirse solo:** todas las noches, o de lunes a viernes.
+
+Se arma en la compu, que tiene que quedar prendida, con Teire y las charlas de tus agentes abiertas. Cada agente usa su propio plan.
+
+</details>
+
+<details>
 <summary><b>Fuera del Espacio, y en tu compu (Beta)</b></summary>
 <br>
 
@@ -219,6 +234,8 @@ Vive quieta arriba, al centro de tu pantalla (**Windows y Linux, con cuenta**). 
 - Festeja el cumple de tus amigos (el tuyo lo ponés en Perfil) y se cansa si pasás horas sin parar.
 - Suda si hace calor y saca el paraguas si llueve: elegís tu ciudad y Teire no usa tu ubicación.
 - Dejale el mouse encima un ratito y vas a ver qué le pasa.
+
+**Y ahora tiene guardarropa.** Clic derecho en la isla → **Vestir a Pepi**: 11 prendas sueltas (gorro, lentes, cadena, corona…) y 12 outfits enteros en 3D, del oversize al traje, o que se vista solo según la época. Es parte de Premium, pero en diciembre **el gorrito de Navidad es para todos**.
 
 Tiene más de quince caras y no te las contamos todas. Y si querés silencio, sus sonidos, o Pepi directamente, se apagan en Perfil.
 
@@ -302,6 +319,8 @@ Notas con PIN cifradas en tu dispositivo: ni el servidor las puede leer. Funcion
 
 Opcional, para quien quiere darle su toque. Todo lo importante es gratis.
 
+- **Turno noche:** tus agentes hacen las tarjetas que dejaste en fila mientras dormís, y a la mañana aprobás o devolvés cada una. La primera noche es gratis.
+- **El Guardarropa de Pepi:** 11 prendas y 12 outfits en 3D, con varios colores.
 - **17 temas** para toda la app, en claro y en oscuro: **Teire**, **Metal**, **Metal con luz**, **Brasa**, **Acuarela** y doce degradés que se funden y se corren despacio (Medianoche, Aurora, Cosmos, Neón, Océano, Bosque, Menta, Lavanda, Amor, Atardecer, Durazno y Eclipse). Y si ninguno te convence, **armás el tuyo**: de 1 a 3 colores, la dirección y la intensidad, y lo compartís con un código. Sin Premium los podés **probar un minuto**.
 - **El sello dorado:** la hojita de Teire en dorado, en tu chip y en el aro de tu foto.
 - **Colores para tus notas**, para la isla y para el orbe de Pepi IA, y la **isla de vidrio** o **pegada arriba**, como un notch.
@@ -402,7 +421,7 @@ No. Sin cuenta tus notas quedan solo en tu equipo. Con cuenta se sincronizan ent
 <details>
 <summary><b>¿Es gratis?</b></summary>
 
-Sí, y todo lo importante es gratis. Teire Premium es opcional: suma temas, el sello dorado, colores para tus notas y para la isla (también de vidrio), y más pedidos a Pepi IA.
+Sí, y todo lo importante es gratis. Teire Premium es opcional: suma Turno noche, el Guardarropa de Pepi, temas, el sello dorado, colores para tus notas y para la isla (también de vidrio), y más pedidos a Pepi IA.
 </details>
 
 <details>
