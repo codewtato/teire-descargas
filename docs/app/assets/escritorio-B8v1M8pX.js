@@ -1,0 +1,1 @@
+export{r as abrirEnlace}from"./escritorio-ClokzgSg.js";
