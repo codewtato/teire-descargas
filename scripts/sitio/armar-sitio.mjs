@@ -241,6 +241,7 @@ const armar = (L) => {
         .replace("{{DEFS}}", () => readFileSync(join(aca, "logos.svg"), "utf8").trim())
         .replace("{{OTRO_IDIOMA}}", L === "es" ? '<a class="ch" href="/en/" hreflang="en" lang="en" data-lang="en">English</a>' : '<a class="ch" href="/" hreflang="es" lang="es" data-lang="es">Español</a>')
         .replace("{{FAQ}}", () => faqHtml)
+        .replace("{{ROPA3D}}", conMarca("web/ropa3d.js"))
         .replace("{{GUIONES}}", GUIONES.map((g) => `<script defer src="${conMarca(g)}"></script>`).join("\n"));
 };
 

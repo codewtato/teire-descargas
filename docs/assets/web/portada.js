@@ -199,12 +199,23 @@
 })();
 // Idioma: quien elige con el menú no vuelve a ser redirigido
 document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('idioma-sitio',a.dataset.lang)}catch(e){}}));
-// Guardarropa: cada botón le pone su look a Pepi; hasta que elegís uno, se cambia solo mientras lo mirás
+// Guardarropa: cada botón le pone su look a Pepi, en 3D y en vivo; hasta que elegís uno, se cambia solo mientras lo mirás
 (function(){
- const c=document.querySelector('.ropa');if(!c)return;const fs=[...c.querySelectorAll('.perch img')],bs=[...c.querySelectorAll('.looks button')];let n=Math.max(0,fs.findIndex(f=>f.classList.contains('on'))),se=false,reloj=0;
- const pon=k=>{n=k;fs.forEach((f,i)=>f.classList.toggle('on',i===k));bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
- bs.forEach((b,i)=>b.onclick=()=>{clearInterval(reloj);reloj=0;se=true;pon(i)});
- new IntersectionObserver(x=>{const ve=x[x.length-1].isIntersecting;clearInterval(reloj);reloj=0;if(ve&&!se)reloj=setInterval(()=>{const k=(n+1)%fs.length;if(!document.hidden&&!document.body.classList.contains('quieto')&&fs[k].complete)pon(k)},2400)},{threshold:.35}).observe(c);
+ const c=document.querySelector('.ropa');if(!c)return;const pe=c.querySelector('.perch'),fs=[...pe.querySelectorAll('img')],bs=[...c.querySelectorAll('.looks button')],quieto=()=>document.body.classList.contains('quieto');
+ let n=Math.max(0,fs.findIndex(f=>f.classList.contains('on'))),se=false,reloj=0,ve=false,M=null,pedido=false,listo=true,gestos=0;
+ const viste=(gesto)=>{const l=RopaPepi.looks[n],yo=n;listo=false;M.vestir(l,si=>{if(!si||yo!==n)return;listo=true;M.fijar(l.cara);pe.classList.add('vivo')});if(gesto)M.gesto(gesto)};
+ const pon=(k,gesto)=>{n=k;fs.forEach((f,i)=>f.classList.toggle('on',i===k));bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));if(M)viste(gesto)};
+ const frena=()=>{clearInterval(reloj);reloj=0};
+ bs.forEach((b,i)=>b.onclick=()=>{frena();se=true;pon(i,'vuelta')});
+ // El 3D se baja recién al acercarse. Si la placa no puede (o lo haría trabando la página), queda la foto.
+ const puede=()=>{const g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});if(!g)return false;const si=!!g.getExtension('KHR_parallel_shader_compile');const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return si};
+ const trae=()=>{if(pedido||quieto()||!puede())return;pedido=true;const s=document.createElement('script');s.src=pe.dataset['3d'];
+  s.onload=()=>{const d=document.createElement('div');d.className='p3d';pe.append(d);
+   M=RopaPepi.crear(d,{aparte:true,max:900,humor:'neutro',ropa:RopaPepi.looks[n],activo:()=>!quieto(),alPerder(){M=null;pe.classList.remove('vivo');d.remove()}});
+   if(!M)return d.remove();viste();d.onclick=()=>M&&M.gesto(['salto','festejo','panza','hola'][gestos++%4])};
+  document.head.append(s)};
+ new IntersectionObserver(x=>{if(x[x.length-1].isIntersecting)trae()},{rootMargin:'120% 0px'}).observe(c);
+ new IntersectionObserver(x=>{ve=x[x.length-1].isIntersecting;frena();if(ve&&!se)reloj=setInterval(()=>{const k=(n+1)%fs.length;if(!document.hidden&&!quieto()&&listo&&fs[k].complete)pon(k,'vuelta')},3600)},{threshold:.35}).observe(c);
 })();
 // Descargas: el botón grande reconoce tu sistema y baja directo el instalador de la última versión
 (function(){
