@@ -199,6 +199,13 @@
 })();
 // Idioma: quien elige con el menú no vuelve a ser redirigido
 document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('idioma-sitio',a.dataset.lang)}catch(e){}}));
+// Guardarropa: cada botón le pone su look a Pepi; hasta que elegís uno, se cambia solo mientras lo mirás
+(function(){
+ const c=document.querySelector('.ropa');if(!c)return;const fs=[...c.querySelectorAll('.perch img')],bs=[...c.querySelectorAll('.looks button')];let n=Math.max(0,fs.findIndex(f=>f.classList.contains('on'))),se=false,reloj=0;
+ const pon=k=>{n=k;fs.forEach((f,i)=>f.classList.toggle('on',i===k));bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+ bs.forEach((b,i)=>b.onclick=()=>{clearInterval(reloj);reloj=0;se=true;pon(i)});
+ new IntersectionObserver(x=>{const ve=x[x.length-1].isIntersecting;clearInterval(reloj);reloj=0;if(ve&&!se)reloj=setInterval(()=>{const k=(n+1)%fs.length;if(!document.hidden&&!document.body.classList.contains('quieto')&&fs[k].complete)pon(k)},2400)},{threshold:.35}).observe(c);
+})();
 // Descargas: el botón grande reconoce tu sistema y baja directo el instalador de la última versión
 (function(){
  const EN=document.documentElement.lang==='en',R='https://github.com/codewtato/teire-descargas/releases',ua=navigator.userAgent,nombres={windows:'Windows',android:'Android',linux:'Linux'};
