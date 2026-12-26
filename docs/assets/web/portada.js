@@ -166,7 +166,7 @@
   if(z==='agentes'&&g.gotas>.8&&g.tiros!==tiro){tiro=g.tiros;if(tiempo-ultS<9)voz.sonar('hover',.7)}}
  // tocarlo: reacciona y suena; si lo molestás mucho, se enoja un poquito
  const REAC=[['contento','guino'],['enamorado','enamorado'],['orgulloso','tarea'],['sorprendido','mareado'],['molesto','molesto']],encima=(x,y)=>g&&!q()&&(g.T.forma==='pepi'||g.T.forma==='malabar')&&g.E.al>.5&&g.E.s<A*.7&&Math.hypot(x-g.E.x,y-g.E.y)<Math.max(22,g.E.s*1.05);
- document.addEventListener('click',e=>{if(e.target.closest('a,button,summary,nav')||!encima(e.clientX,e.clientY))return;const [h,n]=REAC[nr++%REAC.length];reac={h,hasta:tiempo+1.7};g.ola(.95);if(pref!=='no'&&!voz.prendida){sonido(true,false);avi.classList.remove('ver')}voz.sonar(n)});
+ document.addEventListener('click',e=>{if(e.target.closest('a,button,summary,nav')||!encima(e.clientX,e.clientY))return;const [h,n]=REAC[nr++%REAC.length];reac={h,hasta:tiempo+1.7};g.ola(.95);voz.sonar(n)}); // tocar a Pepi no prende el sonido: solo el botón de arriba o «Escuchá a Pepi»
  addEventListener('pointermove',e=>{B.style.cursor=e.pointerType!=='touch'&&encima(e.clientX,e.clientY)?'pointer':''},{passive:true});
  $$('.sis article').forEach(a=>a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')voz.sonar('hover')}));$$('.sis .btn').forEach(a=>a.addEventListener('click',()=>voz.sonar('cumple')));
  const H={
