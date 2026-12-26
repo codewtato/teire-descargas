@@ -68,7 +68,7 @@ Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace 
 | **Imágenes y links** | Fotos, capturas y links con su título. |
 | **Video y música** | Pegás un link de YouTube o Spotify y se reproduce adentro. Cada uno lo puede silenciar solo para sí. |
 | **Páginas web** | Una página abierta adentro de una ventana, en la compu. |
-| **Secciones** | Agrupan lo que tienen adentro y se mueven con todo. |
+| **Secciones** | Agrupan lo que tienen adentro y se mueven con todo. Se acomodan solas en tarjetas parejas o quedan libres, y una fila arriba te lleva de una a otra. |
 | **Pomodoro** | Un temporizador para todos, para concentrarse a la vez. |
 | **Dibujos** | Un lápiz con colores para marcar, subrayar o hacer un esquema. |
 
