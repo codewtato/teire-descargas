@@ -121,7 +121,7 @@ ${cuerpo}
 </main>
 <footer><div class="ancho">
   <div><a class="logo" href="${home(i)}">${LOGO}teire</a><p style="margin-top:10px;max-width:26ch">${t.lema}</p></div>
-  <div><h4>${t.pie1}</h4><a href="${home(i)}#funciones">${i === 0 ? "Funciones" : "Features"}</a><a href="${home(i)}#espacio">${i === 0 ? "Espacio" : "Space"}</a><a href="${home(i)}#premium">Premium</a><a href="/app/">${t.abrirNavegador}</a></div>
+  <div><h4>${t.pie1}</h4><a href="${home(i)}#funciones">${i === 0 ? "Funciones" : "Features"}</a><a href="${home(i)}#espacio">${i === 0 ? "Espacio" : "Space"}</a><a href="${home(i)}#premium">Premium</a><a href="/app/">${t.abrirNavegador}</a><a href="https://discord.gg/hpYhxMbStM">Discord</a></div>
   <div><h4>${t.pie2}</h4>${link("alternativa-google-keep")}${link("notas-compartidas")}${link("iphone")}${EXTENSION_PUBLICADA ? link("extension") : ""}</div>
   <div><h4>${t.pie3}</h4>${link("privacidad")}${link("terminos")}${link("arrepentimiento")}</div>
   <div class="ult">© 2026 Teire · useteire.app · <a href="https://github.com/codewtato/${repo[i]}/releases">${t.anteriores}</a> · <a href="https://github.com/codewtato/${repo[i]}/issues">${t.reportar}</a></div>
