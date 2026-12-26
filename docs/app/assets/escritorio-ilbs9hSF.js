@@ -1,1 +1,0 @@
-export{r as abrirEnlace}from"./escritorio-Dbd9q_gp.js";

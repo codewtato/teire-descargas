@@ -1,0 +1,1 @@
+export{r as abrirEnlace}from"./escritorio-Ca7vdx_8.js";
