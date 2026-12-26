@@ -86,7 +86,7 @@ const armar = (p, i) => {
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descripcion)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITIO}/img/${i === 0 ? "compartir" : "compartir-en"}.png">
+<meta property="og:image" content="${SITIO}/img/${i === 0 ? "compartir-pepi" : "compartir-pepi-en"}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icono.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icono-32.png" type="image/png" sizes="32x32">
