@@ -203,7 +203,10 @@ document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',(
 (function(){
  const c=document.querySelector('.ropa');if(!c)return;const pe=c.querySelector('.perch'),fs=[...pe.querySelectorAll('img')],bs=[...c.querySelectorAll('.looks button')],quieto=()=>document.body.classList.contains('quieto');
  let n=Math.max(0,fs.findIndex(f=>f.classList.contains('on'))),se=false,reloj=0,ve=false,M=null,pedido=false,listo=true,gestos=0;
- const viste=(gesto)=>{const l=RopaPepi.looks[n],yo=n;listo=false;M.vestir(l,si=>{if(!si||yo!==n)return;listo=true;M.fijar(l.cara);pe.classList.add('vivo')});if(gesto)M.gesto(gesto)};
+ // Preparar una prenda tarda más de un segundo la primera vez. Mientras tanto se ve la foto del look elegido, nunca la ropa anterior, y el gesto lo hace recién con la nueva puesta.
+ const viste=(gesto)=>{const l=RopaPepi.looks[n],yo=n;listo=false;M.vestir(l,si=>{if(!si||yo!==n)return;listo=true;M.fijar(l.cara);pe.classList.add('vivo');if(gesto)M.gesto(gesto);junta()});if(!listo)pe.classList.remove('vivo')};
+ // Con el primer look puesto y la sección a la vista, las demás prendas se preparan solas: después cada botón responde en el acto.
+ const junta=()=>{if(M&&ve&&listo)M.alistar(RopaPepi.looks.map(l=>l.id))};
  const pon=(k,gesto)=>{n=k;fs.forEach((f,i)=>f.classList.toggle('on',i===k));bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));if(M)viste(gesto)};
  const frena=()=>{clearInterval(reloj);reloj=0};
  bs.forEach((b,i)=>b.onclick=()=>{frena();se=true;pon(i,'vuelta')});
@@ -215,7 +218,7 @@ document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',(
    if(!M)return d.remove();viste();d.onclick=()=>M&&M.gesto(['salto','festejo','panza','hola'][gestos++%4])};
   document.head.append(s)};
  new IntersectionObserver(x=>{if(x[x.length-1].isIntersecting)trae()},{rootMargin:'120% 0px'}).observe(c);
- new IntersectionObserver(x=>{ve=x[x.length-1].isIntersecting;frena();if(ve&&!se)reloj=setInterval(()=>{const k=(n+1)%fs.length;if(!document.hidden&&!quieto()&&listo&&fs[k].complete)pon(k,'vuelta')},3600)},{threshold:.35}).observe(c);
+ new IntersectionObserver(x=>{ve=x[x.length-1].isIntersecting;frena();junta();if(ve&&!se)reloj=setInterval(()=>{const k=(n+1)%fs.length;if(!document.hidden&&!quieto()&&listo&&fs[k].complete)pon(k,'vuelta')},3600)},{threshold:.35}).observe(c);
 })();
 // Descargas: el botón grande reconoce tu sistema y baja directo el instalador de la última versión
 (function(){
