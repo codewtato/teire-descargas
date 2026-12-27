@@ -35,7 +35,7 @@
 
 Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace un creador independiente en Argentina.
 
-> El nombre viene del japonés 手入れ (*teire*): cuidar algo con cariño, como a una planta. Por eso la hojita.
+> El nombre viene del japonés 手入れ (*teire*): cuidar algo con cariño. Acá, tus cosas y las de tu gente.
 
 ## El Espacio
 
@@ -92,6 +92,7 @@ Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace 
 - **Ves a los demás trabajar:** sus mouses, lo que escriben y cada cambio al instante. Si dos escriben a la vez, los cambios se juntan. Y si alguien comparte lo que hacen sus agentes, también lo ves.
 - **Nada se pierde:** se ve quién hizo cada cosa, y con el **historial** recuperás lo que se sacó o volvés atrás. La **Repetición** te muestra cómo se fue armando todo, y la lona va sola adonde pasa algo.
 - **Sin internet también:** lo que hacés en un Espacio queda en tu equipo y se sube solo cuando vuelve la conexión, aunque cierres Teire.
+- **Un Espacio adentro de otro:** vinculás un Espacio en la lona o en la tarjeta de un tablero, lo ves en chiquito y entrás con un toque.
 - **Dos Espacios a la vez:** en la compu, clic derecho en la pestaña de un Espacio y lo abrís junto al otro, cada uno con su chat.
 - **Chat del Espacio:** con fotos y GIF (varios juntos), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido), 6 tonos para elegir y botones que te llevan a lo que se nombra.
 - **Cada Espacio en su lugar:** los ordenás en carpetas con emoji y color, y si uno te distrae lo **silenciás** por 1 hora, 8 horas o hasta que lo actives: deja de avisarte en la compu y en el celular.
@@ -111,7 +112,7 @@ Tenés **3 Espacios propios** gratis y **5 con Premium**, y entrás a todos los 
 
 Conectá **Claude Code, Codex, Grok, Antigravity, Cursor, Gemini o cualquier agente que hable MCP** y trabajá con él adentro de tu Espacio. Lo ves **en vivo, como a una persona más**: su cara y su nombre arriba, su cursor yendo a lo que toca y, a un costado, sus pasos. Cada paso tiene **Deshacer**, y **Pará** lo frena cuando quieras.
 
-**Conectarlo es pegar un comando.** *Perfil → Agentes de IA* te lo da listo para copiar:
+**Conectarlo es pegar un comando.** *Ajustes → Agentes de IA* te lo da listo para copiar:
 
 ```
 claude mcp add --scope user teire -- "<ruta de Teire>" mcp
@@ -163,7 +164,7 @@ Se arma en la compu, que tiene que quedar prendida, con Teire y las charlas de t
 
 **En el resto de Teire.** Si les das permiso, los agentes manejan tus tareas, recordatorios y hábitos, tus notas y guardados, y los mensajes a tus amigos. Antes de escribirle a alguien, Teire te muestra a quién y qué dice, y sale solo si tocás **Mandar**.
 
-**En tu compu (Beta, Windows).** Si lo prendés en **Perfil → Agentes de IA → Manejar tu compu**, agente por agente, un agente puede mirar tu pantalla y usar el mouse y el teclado, también con varios monitores. Cada paso entra solo al panel **En vivo** de su tarjeta, y anda hasta con juegos y **Roblox Studio** (mantiene teclas como W y mueve la cámara con el botón derecho). Mientras lo hace, un borde verde rodea la pantalla; antes de mandar, borrar, instalar, pagar o cerrar algo, Teire te pregunta, y lo frenás al instante con `Esc` dos veces o moviendo el mouse.
+**En tu compu (Beta, Windows).** Si lo prendés en **Ajustes → Agentes de IA → Manejar tu compu**, agente por agente, un agente puede mirar tu pantalla y usar el mouse y el teclado, también con varios monitores. Cada paso entra solo al panel **En vivo** de su tarjeta, y anda hasta con juegos y **Roblox Studio** (mantiene teclas como W y mueve la cámara con el botón derecho). Mientras lo hace, un borde verde rodea la pantalla; antes de mandar, borrar, instalar, pagar o cerrar algo, Teire te pregunta, y lo frenás al instante con `Esc` dos veces o moviendo el mouse.
 
 </details>
 
@@ -171,7 +172,7 @@ Se arma en la compu, que tiene que quedar prendida, con Teire y las charlas de t
 <summary><b>Vos decidís qué pueden hacer</b></summary>
 <br>
 
-- **Viene apagado.** En **Perfil → Agentes de IA** elegís a qué Espacios entra (solo mirar o también cambiar) y qué puede hacer con tus notas, tu día, tus chats y tus amigos, cada cosa por separado.
+- **Viene apagado.** En **Ajustes → Agentes de IA** elegís a qué Espacios entra (solo mirar o también cambiar) y qué puede hacer con tus notas, tu día, tus chats y tus amigos, cada cosa por separado.
 - **Acceso total**, con su aviso en rojo: con eso prendido puede cambiar todo y escribir en tu nombre sin preguntarte, así que usalo solo con agentes en los que confíes. Las notas con PIN nunca las ve.
 - **Se queda en tu compu:** el agente le habla a la Teire que tenés abierta, con una clave que cambia cada vez que la abrís.
 
@@ -228,34 +229,34 @@ Vive quieta arriba, al centro de tu pantalla (**Windows y Linux, con cuenta**). 
   <img src="docs/img/readme/pepi.webp" alt="Pepi pasa por cinco humores: tranquilo, contento, atento, en foco y dormido. Con cada uno cambian su color, su cara y el fondo" width="100%">
 </picture></p>
 
-**Pepi** vive en tu isla y en tu Inicio. Se entiende igual en cualquier idioma: cambia de color y de cara según lo que pasa en tu día.
+**Pepi** vive en tu isla y en tu Inicio, en 3D. Se entiende igual en cualquier idioma: cambia de color y de cara según lo que pasa en tu día.
 
 - Se asombra cuando te escribe alguien, baila cuando suena música y te avisa cuando un agente te necesita.
-- Festeja el cumple de tus amigos (el tuyo lo ponés en Perfil) y se cansa si pasás horas sin parar.
+- Festeja el cumple de tus amigos (el tuyo lo ponés en Ajustes) y se cansa si pasás horas sin parar.
 - Suda si hace calor y saca el paraguas si llueve: elegís tu ciudad y Teire no usa tu ubicación.
 - Dejale el mouse encima un ratito y vas a ver qué le pasa.
 
 **Y ahora tiene guardarropa.** Clic derecho en la isla → **Vestir a Pepi**: 11 prendas sueltas (gorro, lentes, cadena, corona…) y 12 outfits enteros en 3D, del oversize al traje, o que se vista solo según la época. Es parte de Premium, pero en diciembre **el gorrito de Navidad es para todos**.
 
-Tiene más de quince caras y no te las contamos todas. Y si querés silencio, sus sonidos, o Pepi directamente, se apagan en Perfil.
+Tiene más de quince caras y no te las contamos todas. Y si querés silencio, sus sonidos, o Pepi directamente, se apagan en Ajustes.
 
 ## Tu día y tu gente
 
 <p align="center">
-  <img src="docs/img/readme/inicio.webp" alt="El Inicio de Teire: Pepi en grande, cuántas cosas tenés para hoy, tu semana, los hábitos, tus amigos y lo último que guardaste" width="100%">
+  <img src="docs/img/readme/inicio.webp" alt="El Inicio de Teire: Pepi en 3D te cuenta cuántas cosas tenés para hoy, y abajo están tu semana, lo de hoy y los hábitos, todo en una sola lista" width="100%">
 </p>
 
-**El Inicio te dice cómo viene el día:** qué hay para hoy, tu semana de un vistazo, tus hábitos, tu gente y lo último que guardaste.
+**El Inicio te dice cómo viene el día:** tu semana de un vistazo, lo de hoy, tus hábitos, tu gente y lo último que guardaste, una cosa abajo de la otra. A la izquierda, un menú finito que se esconde cuando querés más lugar.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/img/readme/notas.webp" alt="Notas de Teire pintadas con el color de su categoría" width="100%"></td>
+<td width="50%"><img src="docs/img/readme/notas.webp" alt="Las notas de Teire: a la izquierda las categorías, en el medio la lista y a la derecha la nota abierta" width="100%"></td>
 <td width="50%"><img src="docs/img/readme/calendario.webp" alt="Calendario de Teire con las tareas y los recordatorios del mes" width="100%"></td>
 </tr>
 <tr>
 <td valign="top">
 
-**Notas, listas y pizarrones** que se pintan con el color de su categoría. Con imágenes, audios, lugares y `[[enlaces]]` entre notas. Las fijadas van arriba y cada lista te dice cuánto falta.
+**Notas, listas y pizarrones** ordenados por categoría, con la nota abierta al lado de la lista. Con imágenes, audios, lugares y `[[enlaces]]` entre notas. Las fijadas van arriba y cada lista te dice cuánto falta.
 
 </td>
 <td valign="top">
@@ -298,7 +299,7 @@ Reels, videos, links, textos y capturas, agrupados por día. Pegá con `Ctrl+V` 
 <summary><b>Pedíselo con la voz</b></summary>
 <br>
 
-En la compu, `Ctrl K` abre la **barra de comandos**: buscás pantallas, notas, recordatorios y amigos, o creás una nota, un hábito o un foco sin tocar el mouse. Y si escribís una frase, Pepi IA la entiende: *«creá una lista de compras con pan y leche»*, *«recordame mañana a las 9 y mandáselo a Fede»*, *«mandale a Fede que llego tarde»*. También podés decir **«Oye Teire»**: la voz viene apagada y se prende en Perfil → Pepi IA. Compartir una nota siempre te pide confirmar. Pepi IA funciona **solo en español** por ahora.
+En la compu, `Ctrl K` abre la **paleta de comandos**: buscás pantallas, notas, recordatorios y amigos, o creás una nota, un hábito o un foco sin tocar el mouse. Con `?` ves todos los atajos. Y si escribís una frase, Pepi IA la entiende: *«creá una lista de compras con pan y leche»*, *«recordame mañana a las 9 y mandáselo a Fede»*, *«mandale a Fede que llego tarde»*. También podés decir **«Oye Teire»**: la voz viene apagada y se prende en Ajustes → Pepi IA. Compartir una nota siempre te pide confirmar. Pepi IA funciona **solo en español** por ahora.
 
 </details>
 
@@ -321,8 +322,8 @@ Opcional, para quien quiere darle su toque. Todo lo importante es gratis.
 
 - **Turno noche:** tus agentes hacen las tarjetas que dejaste en fila mientras dormís, y a la mañana aprobás o devolvés cada una. La primera noche es gratis.
 - **El Guardarropa de Pepi:** 11 prendas y 12 outfits en 3D, con varios colores.
-- **17 temas** para toda la app, en claro y en oscuro: **Teire**, **Metal**, **Metal con luz**, **Brasa**, **Acuarela** y doce degradés que se funden y se corren despacio (Medianoche, Aurora, Cosmos, Neón, Océano, Bosque, Menta, Lavanda, Amor, Atardecer, Durazno y Eclipse). Y si ninguno te convence, **armás el tuyo**: de 1 a 3 colores, la dirección y la intensidad, y lo compartís con un código. Sin Premium los podés **probar un minuto**.
-- **El sello dorado:** la hojita de Teire en dorado, en tu chip y en el aro de tu foto.
+- **17 temas** para toda la app, en claro y en oscuro: **Teire**, **Metal**, **Metal con luz**, **Brasa**, **Acuarela** y doce degradés que se funden y se corren despacio (Medianoche, Aurora, Cosmos, Neón, Océano, Bosque, Menta, Lavanda, Amor, Atardecer, Durazno y Eclipse). Y si ninguno te convence, **armás el tuyo**: partís de una paleta lista o tocás «¡Sorprendeme!», ajustás los colores viéndolo en vivo y lo compartís con un código. Sin Premium los podés **probar un minuto**.
+- **Tu marca Premium:** el cubo de Teire, el aro de tu foto y tu nombre en un degradé de verde a violeta.
 - **Colores para tus notas**, para la isla y para el orbe de Pepi IA, y la **isla de vidrio** o **pegada arriba**, como un notch.
 - **5 Espacios propios** en vez de 3.
 - **El triple de pedidos** a Pepi IA.
@@ -421,13 +422,13 @@ No. Sin cuenta tus notas quedan solo en tu equipo. Con cuenta se sincronizan ent
 <details>
 <summary><b>¿Es gratis?</b></summary>
 
-Sí, y todo lo importante es gratis. Teire Premium es opcional: suma Turno noche, el Guardarropa de Pepi, temas, el sello dorado, colores para tus notas y para la isla (también de vidrio), y más pedidos a Pepi IA.
+Sí, y todo lo importante es gratis. Teire Premium es opcional: suma Turno noche, el Guardarropa de Pepi, temas, tu marca Premium, colores para tus notas y para la isla (también de vidrio), y más pedidos a Pepi IA.
 </details>
 
 <details>
 <summary><b>¿Teire está en inglés?</b></summary>
 
-Sí: la app viene en español y en inglés, y toma el idioma de tu equipo (lo cambiás en Perfil → Apariencia). Pepi IA (por voz y por texto) por ahora funciona solo en español.
+Sí: la app viene en español y en inglés, y toma el idioma de tu equipo (lo cambiás en Ajustes → Apariencia). Pepi IA (por voz y por texto) por ahora funciona solo en español.
 </details>
 
 <details>

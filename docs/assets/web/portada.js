@@ -6,14 +6,14 @@
  ab.onclick=()=>menu(!nav.classList.contains('ver'));$$('a',nav).forEach(a=>a.onclick=()=>menu(false));addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});document.addEventListener('click',e=>{if(!e.target.closest('.m-b'))menu(false)});
  $('.aa').onclick=e=>{menu(false);const donde=[...document.querySelectorAll('main section')].find(x=>x.getBoundingClientRect().bottom>innerHeight*.5);B.classList.toggle('quieto');e.target.textContent=q()?EN?'Back to the animated view':'Volver a la vista con animaciones':EN?'Simple view, no animations':'Vista simple, sin animaciones';medir();if(donde)window.scrollTo({top:donde.getBoundingClientRect().top+scrollY,behavior:'instant'});tick()};
  const hx=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)/255),mz=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),mzp=(a,b,t)=>a.map((c,i)=>mz(c,b[i],t)),css=c=>'rgb('+c.map(v=>Math.round(v*255)).join(',')+')';
- /* la palabra «teire» dibujada con el trazo de la «t» del logo: cada letra se ensancha según g (0 a 1) */
- const marcas=$$('svg[data-marca]').map(s=>{s.innerHTML='<g fill="none" stroke="'+s.dataset.marca+'" stroke-linecap="round" stroke-linejoin="round"><path/><path/><path/><path/><path/></g><path fill="#5FD4A0"/><circle fill="'+s.dataset.marca+'"/>';return {s,ps:$$('g path',s),hoja:s.querySelector(':scope>path'),pu:$('circle',s),g:[.5,.5,.5,.5,.5],m:null}});
+ /* la palabra «teire» dibujada con un solo trazo: cada letra se ensancha según g (0 a 1) */
+ const marcas=$$('svg[data-marca]').map(s=>{s.innerHTML='<g fill="none" stroke="'+s.dataset.marca+'" stroke-linecap="round" stroke-linejoin="round"><path/><path/><path/><path/><path/></g><circle fill="'+s.dataset.marca+'"/>';return {s,ps:$$('g path',s),pu:$('circle',s),g:[.5,.5,.5,.5,.5],m:null}});
  function letras(M){
   const cel=innerWidth<=820,ANCHO=cel?560:900,tr=M.g.map((g,i)=>i===1||i===4?10+g*14:11+g*(cel?22:26)),sep=cel?16:22;
   let w=M.g.map((g,i)=>i===2?tr[i]:[46,60,0,38,60][i]+g*(cel?92:[190,130,0,170,130][i]));const libre=ANCHO-sep*4-tr[2],sum=w.reduce((a,b,i)=>i===2?a:a+b,0);w=w.map((v,i)=>i===2?v:v*libre/sum);
   let x=0;M.c=[];
   w.forEach((a,i)=>{const s=tr[i],h=s/2,p=M.ps[i],xl=x+h,xr=x+a-h,rx=(a-s)/2,cx=x+a/2,ry=50-h;let d='';
-   if(i===0){const v=x+Math.max(a*.34,s*.9),r=Math.min(26,xr-v);d=`M${v} ${-148+h}V${-h-r}Q${v} ${-h} ${v+r} ${-h}H${xr}M${xl} ${-100+h}H${xr}`;const k=.92+M.g[0]*.5,X=v+h+4,Y=-112;M.hoja.setAttribute('d',`M${X+44*k} ${Y-46*k}C${X+47*k} ${Y-14*k} ${X+30*k} ${Y+2*k} ${X} ${Y+2*k}C${X-2*k} ${Y-28*k} ${X+16*k} ${Y-46*k} ${X+44*k} ${Y-46*k}Z`)}
+   if(i===0){const v=x+Math.max(a*.34,s*.9),r=Math.min(26,xr-v);d=`M${v} ${-148+h}V${-h-r}Q${v} ${-h} ${v+r} ${-h}H${xr}M${xl} ${-100+h}H${xr}`;}
    else if(i===1||i===4)d=`M${xl} -50H${xr}A${rx} ${ry} 0 0 0 ${xl} -50A${rx} ${ry} 0 0 0 ${cx+rx*.8} ${-50+ry*.62}`;
    else if(i===2){d=`M${cx} ${-100+h}V${-h}`;M.pu.setAttribute('cx',cx);M.pu.setAttribute('cy',-116-s*.62);M.pu.setAttribute('r',s*.6)}
    else d=`M${xl} ${-100+h}V${-h}M${xl} -46Q${xl+2} ${-100+h} ${xr} ${-100+h}`;
@@ -154,7 +154,7 @@
   const on=tabs.find(t=>t.classList.contains('on'));if(on){notch.style.setProperty('--pi',on.offsetLeft+'px');const x0=W/2-(v3?IS.aw/2:-20),x=v3?x0+on.offsetLeft+on.offsetWidth*.66:W/2+40;rat.style.setProperty('--rx',x.toFixed(0)+'px');rat.style.setProperty('--ry',(v3?33:32)+'px')}
   else{const ce=p>.115;rat.style.setProperty('--rx',(ce?W/2+40:W*.72).toFixed(0)+'px');rat.style.setProperty('--ry',(ce?32:A*.42).toFixed(0)+'px')}}
  // ---- los sonidos de Pepi (?sonido=grave&dormir=nota&volumen=1, las opciones están en sonidos.js): solo cuando él hace algo; suena cuando te quedás un instante, no mientras pasás de largo
- const UR=new URLSearchParams(location.search),FA=UR.get('sonido'),SU=UR.get('dormir'),voz=Voz.crear(Voz.FAMILIAS.includes(FA)?FA:'grave',Voz.SUENOS.includes(SU)?SU:'nota'),son=$('.son'),avi=$('.avi');voz.volumen=Math.min(1.6,parseFloat(UR.get('volumen'))||1);let vk='',vt=0,vd='',tiro=0,ultS=0,reac=null,nr=0,pref=null;try{pref=localStorage.getItem('teire-sonido')}catch(e){}
+ const UR=new URLSearchParams(location.search),FA=UR.get('sonido'),SU=UR.get('dormir'),voz=Voz.crear(Voz.FAMILIAS.includes(FA)?FA:'tarareo',Voz.SUENOS.includes(SU)?SU:'nota'),son=$('.son'),avi=$('.avi');voz.volumen=Math.min(1.6,parseFloat(UR.get('volumen'))||1);let vk='',vt=0,vd='',tiro=0,ultS=0,reac=null,nr=0,pref=null;try{pref=localStorage.getItem('teire-sonido')}catch(e){}
  function sonido(v,guarda=true){voz.prender(v);son.setAttribute('aria-pressed',v);$('.ms',son).dataset.i=v?'volume_up':'volume_off';avi.classList.remove('ver');if(guarda){pref=v?'si':'no';try{localStorage.setItem('teire-sonido',pref)}catch(e){}if(v){voz.sonar('hola');vd=vk}}}
  if(pref==='si')sonido(true,false);son.onclick=()=>sonido(!voz.prendida);avi.onclick=()=>sonido(true);if(!pref&&!q())setTimeout(()=>{if(scrollY<innerHeight*.5&&!voz.prendida)avi.classList.add('ver')},1600);
  addEventListener('scroll',()=>{ultS=tiempo;if(scrollY>innerHeight*1.6)avi.classList.remove('ver')},{passive:true});

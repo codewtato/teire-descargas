@@ -344,9 +344,9 @@ export const PAGINAS = [
 <p><strong>Do you sign in with Google, Discord or GitHub?</strong> Those buttons aren't on iPhone, because they would take you out of the app. Tap <strong>“Sign in with an email code”</strong>, enter the email of that account and choose a password. It's the same account, and you'll still be able to sign in with Google on your other devices.</p>`]],
             ["notificaciones", ["Prendé las notificaciones", "Turn on notifications"], [
                 `<p>La primera vez que entres, Teire te va a preguntar si querés activarlas. Tocá <strong>Activar</strong> y después <strong>Permitir</strong>. Te avisan de mensajes, notas que te comparten y recordatorios, aunque la app esté cerrada.</p>
-<p>Si dijiste «Ahora no», las activás desde <strong>Perfil → Notificaciones</strong>. Necesitás iOS 16.4 o más nuevo.</p>`,
+<p>Si dijiste «Ahora no», las activás desde <strong>Ajustes → Notificaciones</strong>. Necesitás iOS 16.4 o más nuevo.</p>`,
                 `<p>The first time you open it, Teire will ask whether you want to turn them on. Tap <strong>Turn on</strong> and then <strong>Allow</strong>. They tell you about messages, notes shared with you and reminders, even when the app is closed.</p>
-<p>If you said “Not now”, you can turn them on from <strong>Profile → Notifications</strong>. You need iOS 16.4 or newer.</p>`]],
+<p>If you said “Not now”, you can turn them on from <strong>Settings → Notifications</strong>. You need iOS 16.4 or newer.</p>`]],
             ["guardar", ["Guardá links", "Save links"], [
                 `<p>En iPhone, Teire no puede mirar lo que copiaste por su cuenta. Lo más simple es esto:</p>
 <ol class="pasos">
@@ -363,7 +363,7 @@ export const PAGINAS = [
             ["atajo", ["Guardá desde Compartir, sin abrir Teire", "Save from Share, without opening Teire"], [
                 `<p>Es opcional y se arma una sola vez. Después, desde cualquier app tocás <strong>Compartir → Guardar en Teire</strong> y queda guardado. Necesitás una cuenta y la app <strong>Atajos</strong>, que viene con el iPhone.</p>
 <ol class="pasos">
-<li><span>En Teire, andá a <strong>Perfil → Guardar desde otras apps</strong>, tocá <strong>Generar código</strong> y copialo. No se lo pases a nadie.</span></li>
+<li><span>En Teire, andá a <strong>Ajustes → Guardar desde otras apps</strong>, tocá <strong>Generar código</strong> y copialo. No se lo pases a nadie.</span></li>
 <li><span>Abrí <strong>Atajos</strong>, tocá <strong>+</strong> y ponele de nombre <strong>Guardar en Teire</strong>.</span></li>
 <li><span>Agregá la acción <strong>Obtener contenido de URL</strong> y pegá esta dirección:<br><code>${FUNCION_GUARDAR}</code></span></li>
 <li><span>Tocá la flecha de esa acción y elegí método <strong>POST</strong> y cuerpo de la solicitud <strong>JSON</strong>.</span></li>
@@ -375,7 +375,7 @@ export const PAGINAS = [
 <p>Los nombres pueden variar un poco según tu versión de iOS. Si cambiás de código en Teire, actualizalo también en el atajo.</p>`,
                 `<p>It's optional and you set it up only once. After that, from any app you tap <strong>Share → Save to Teire</strong> and it's saved. You need an account and the <strong>Shortcuts</strong> app, which comes with the iPhone.</p>
 <ol class="pasos">
-<li><span>In Teire, go to <strong>Profile → Save from other apps</strong>, tap <strong>Generate code</strong> and copy it. Don't give it to anyone.</span></li>
+<li><span>In Teire, go to <strong>Settings → Save from other apps</strong>, tap <strong>Generate code</strong> and copy it. Don't give it to anyone.</span></li>
 <li><span>Open <strong>Shortcuts</strong>, tap <strong>+</strong> and name it <strong>Save to Teire</strong>.</span></li>
 <li><span>Add the <strong>Get Contents of URL</strong> action and paste this address:<br><code>${FUNCION_GUARDAR}</code></span></li>
 <li><span>Tap the arrow on that action and choose the <strong>POST</strong> method and <strong>JSON</strong> as the request body.</span></li>
