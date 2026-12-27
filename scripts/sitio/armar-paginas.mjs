@@ -88,9 +88,9 @@ const armar = (p, i) => {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITIO}/img/${i === 0 ? "compartir-pepi" : "compartir-pepi-en"}.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icono.svg" type="image/svg+xml">
-<link rel="icon" href="/img/icono-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/img/icono-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icono-180.png?v=2">
 <link rel="preload" href="/assets/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fuentes/iconos-teire.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/paginas.css">
