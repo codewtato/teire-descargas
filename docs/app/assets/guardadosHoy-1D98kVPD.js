@@ -1,0 +1,1 @@
+import{U as e,W as t}from"./escritorio-CZLgubdE.js";var n=`tunoty:guardados-hoy`,r=e=>`${e.getFullYear()}-${e.getMonth()+1}-${e.getDate()}`,i=t=>{let i=r(new Date);e(n,{dia:i,n:t.filter(e=>r(new Date(e))===i).length})},a=()=>{let e=t(n,null);return e?.dia===r(new Date)?e.n:0};export{a as n,i as t};
