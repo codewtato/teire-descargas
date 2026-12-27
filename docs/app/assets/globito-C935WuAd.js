@@ -1,0 +1,1 @@
+export{v as mostrarGlobito,y as pantallaGlobito}from"./globito-DTwFI-9X.js";

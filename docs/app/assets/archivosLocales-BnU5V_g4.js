@@ -1,0 +1,1 @@
+export{r as abrirPagina}from"./archivosLocales-DllB4rmY.js";
