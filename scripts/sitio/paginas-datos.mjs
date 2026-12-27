@@ -16,7 +16,7 @@ const FUNCION_GUARDAR = "https://zggniboficpdfqvbpexu.supabase.co/functions/v1/n
 export const PAGINAS = [
     // ------------------------------------------------------------------ Privacidad
     {
-        id: "privacidad", legal: true, fecha: ["15 de diciembre de 2026", "December 15, 2026"],
+        id: "privacidad", legal: true, fecha: ["27 de diciembre de 2026", "December 27, 2026"],
         slug: ["privacidad", "privacy"],
         nav: ["Privacidad", "Privacy"],
         titulo: ["Política de privacidad · Teire", "Privacy policy · Teire"],
@@ -30,7 +30,7 @@ export const PAGINAS = [
             ["Con cuenta, guardamos lo necesario para sincronizar y compartir.", "With an account, we store what's needed to sync and share."],
             ["No hay publicidad, analíticas ni venta de datos.", "There are no ads, no analytics and no selling of data."],
             ["Las notas con PIN se cifran en tu equipo: no las podemos leer.", "PIN-protected notes are encrypted on your device: we can't read them."],
-            ["Lo que le pedís a Pepi IA lo procesa Google Gemini.", "What you ask Pip AI is processed by Google Gemini."],
+            ["Lo que le pedís a Pepi IA lo procesa Google Gemini. Lo que dictás, Groq o Google Gemini.", "What you ask Pip AI is processed by Google Gemini. What you dictate, by Groq or Google Gemini."],
         ],
         secciones: [
             ["quien", ["Quién cuida tus datos", "Who looks after your data"], [
@@ -75,6 +75,7 @@ export const PAGINAS = [
                 `<ul>
 <li><strong>Notas con PIN:</strong> se cifran en tu equipo antes de subirse. Nosotros guardamos solo el texto cifrado y no lo podemos leer. Si te olvidás el PIN, no hay forma de recuperarlas.</li>
 <li><strong>«Oye Teire»:</strong> la app reconoce esas palabras en tu compu, sin mandar audio a ningún lado. Solo cuando la escucha (o cuando apretás Ctrl K) graba lo que pedís y lo manda a Pepi IA.</li>
+<li><strong>Dictar y «Pasar a texto»:</strong> cuando tocás el micrófono para dictar, o pasás a texto un audio o un video, el sonido va a nuestro servidor y de ahí a Groq o a Google Gemini, que devuelven lo que se dijo. Nuestro servidor no guarda ese sonido: solo queda el texto, donde lo escribiste.</li>
 <li><strong>La isla, el portapapeles y las capturas:</strong> Teire mira en tu compu si copiaste un link o sacaste una captura para ofrecerte guardarla. No se manda nada hasta que tocás Guardar.</li>
 <li><strong>La música de la isla:</strong> la isla lee en tu compu qué está sonando (el tema, el artista y la portada) y no lo manda a nuestros servidores. Para mostrar la letra, la app le pide a LRCLIB (lrclib.net) la letra del tema con su título, su artista y su duración y, si ahí no está, a lyrics.ovh.</li>
 <li><strong>Foco y notas pegadas al escritorio:</strong> lo que escribís en qué te enfocás y la posición de las notas pegadas quedan en tu equipo.</li>
@@ -84,6 +85,7 @@ export const PAGINAS = [
                 `<ul>
 <li><strong>PIN-protected notes:</strong> they're encrypted on your device before being uploaded. We only store the encrypted text and can't read it. If you forget the PIN, there's no way to recover them.</li>
 <li><strong>“Oye Teire”:</strong> the app recognizes those words on your computer, without sending audio anywhere. Only when it hears them (or when you press Ctrl K) does it record what you ask and send it to Pip AI.</li>
+<li><strong>Dictation and “Turn into text”:</strong> when you tap the microphone to dictate, or turn an audio or video into text, the sound goes to our server and from there to Groq or Google Gemini, which return what was said. Our server doesn't keep that sound: only the text stays, where you wrote it.</li>
 <li><strong>The island, the clipboard and screenshots:</strong> Teire checks on your computer whether you copied a link or took a screenshot, to offer to save it. Nothing is sent until you tap Save.</li>
 <li><strong>The island's music:</strong> the island reads on your computer what's playing (the track, the artist and the cover) and doesn't send it to our servers. To show the lyrics, the app asks LRCLIB (lrclib.net) for the track's lyrics using its title, artist and duration and, if it isn't there, lyrics.ovh.</li>
 <li><strong>Focus and notes pinned to the desktop:</strong> what you write as your focus and the position of pinned notes stay on your device.</li>
@@ -111,32 +113,34 @@ export const PAGINAS = [
 <thead><tr><th>Servicio</th><th>Para qué</th><th>Qué recibe</th></tr></thead>
 <tbody>
 <tr><td>Supabase</td><td>La base de datos, las cuentas y los archivos.</td><td>Todo lo que se guarda con tu cuenta. Sus servidores pueden estar fuera de Argentina.</td></tr>
-<tr><td>Google Gemini</td><td>Pepi IA, la voz con la que te contesta y los títulos automáticos de los links que compartís.</td><td>Lo que le pedís (el audio o el texto) y, para los títulos, la vista previa pública del link. Pasa por nuestro servidor: Google no recibe tu correo.</td></tr>
+<tr><td>Groq</td><td>Pasar a texto lo que dictás y los audios o videos que elijas.</td><td>El sonido y el idioma. Pasa por nuestro servidor: Groq no recibe tu nombre ni tu correo.</td></tr>
+<tr><td>Google Gemini</td><td>Pepi IA, la voz con la que te contesta, los títulos automáticos de los links que compartís y, si Groq no responde, pasar a texto lo que dictás.</td><td>Lo que le pedís (el audio o el texto), el sonido de lo que dictás y, para los títulos, la vista previa pública del link. Pasa por nuestro servidor: Google no recibe tu correo.</td></tr>
 <tr><td>Firebase (Google)</td><td>Los avisos en Android.</td><td>Un identificador de tu celular y el aviso.</td></tr>
 <tr><td>Apple</td><td>Los avisos en iPhone.</td><td>Un identificador de tu celular y el aviso cifrado, que Apple no puede leer.</td></tr>
 <tr><td>Mercado Pago y PayPal</td><td>Cobrar Premium y los regalos.</td><td>Los datos del pago, que cargás directamente en sus páginas.</td></tr>
 <tr><td>Google, Discord y GitHub</td><td>Entrar con esas cuentas, si lo elegís.</td><td>Que elegiste entrar a Teire con esa cuenta.</td></tr>
 <tr><td>Photon (komoot) y OpenStreetMap</td><td>Buscar lugares y mostrar el mapa en una nota.</td><td>Lo que buscás y la zona del mapa.</td></tr>
 <tr><td>LRCLIB y lyrics.ovh</td><td>La letra de la música que suena en la isla.</td><td>El título, el artista y la duración del tema.</td></tr>
-<tr><td>GitHub</td><td>Las descargas, las actualizaciones y este sitio.</td><td>Tu dirección IP al bajar o actualizar la app.</td></tr>
+<tr><td>GitHub</td><td>Las descargas, las actualizaciones, este sitio y los repos que ponés en un Espacio.</td><td>Tu dirección IP al bajar o actualizar la app y, si en un Espacio hay un repo, cuál es.</td></tr>
 </tbody></table></div>
-<p><strong>Sobre Pepi IA (antes «Teire IA»):</strong> hoy usamos el plan gratuito de Gemini. En ese plan, Google puede revisar y usar lo que se le manda para mejorar sus productos. No le pidas a Pepi IA nada que no quieras que lea otra persona. Pepi IA solo funciona en español.</p>
+<p><strong>Sobre Pepi IA (antes «Teire IA»):</strong> hoy usamos el plan gratuito de Gemini. En ese plan, Google puede revisar y usar lo que se le manda para mejorar sus productos. No le pidas a Pepi IA, ni dictes, nada que no quieras que lea otra persona. Pepi IA solo funciona en español.</p>
 <p>Además, compartimos datos si una ley o una autoridad competente nos lo exige.</p>`,
                 `<p>To work, Teire uses some services from other companies. Each one receives only what it needs:</p>
 <div class="tabla-marco"><table>
 <thead><tr><th>Service</th><th>What for</th><th>What it receives</th></tr></thead>
 <tbody>
 <tr><td>Supabase</td><td>The database, accounts and files.</td><td>Everything stored with your account. Its servers may be outside Argentina.</td></tr>
-<tr><td>Google Gemini</td><td>Pip AI, the voice it answers with and the automatic titles of links you share.</td><td>What you ask it (the audio or the text) and, for titles, the public preview of the link. It goes through our server: Google doesn't receive your email.</td></tr>
+<tr><td>Groq</td><td>Turning what you dictate, and the audio or video you choose, into text.</td><td>The sound and the language. It goes through our server: Groq doesn't receive your name or email.</td></tr>
+<tr><td>Google Gemini</td><td>Pip AI, the voice it answers with, the automatic titles of links you share and, if Groq doesn't respond, turning what you dictate into text.</td><td>What you ask it (the audio or the text), the sound of what you dictate and, for titles, the public preview of the link. It goes through our server: Google doesn't receive your email.</td></tr>
 <tr><td>Firebase (Google)</td><td>Notifications on Android.</td><td>An identifier of your phone and the notification.</td></tr>
 <tr><td>Apple</td><td>Notifications on iPhone.</td><td>An identifier of your phone and the encrypted notification, which Apple can't read.</td></tr>
 <tr><td>Mercado Pago and PayPal</td><td>Charging for Premium and gifts.</td><td>The payment details, which you enter directly on their pages.</td></tr>
 <tr><td>Google, Discord and GitHub</td><td>Signing in with those accounts, if you choose to.</td><td>That you chose to sign in to Teire with that account.</td></tr>
 <tr><td>Photon (komoot) and OpenStreetMap</td><td>Searching for places and showing the map in a note.</td><td>What you search for and the area of the map.</td></tr>
 <tr><td>LRCLIB and lyrics.ovh</td><td>The lyrics of the music playing on the island.</td><td>The track's title, artist and duration.</td></tr>
-<tr><td>GitHub</td><td>Downloads, updates and this website.</td><td>Your IP address when you download or update the app.</td></tr>
+<tr><td>GitHub</td><td>Downloads, updates, this website and the repos you put in a Space.</td><td>Your IP address when you download or update the app and, if a Space has a repo, which one it is.</td></tr>
 </tbody></table></div>
-<p><strong>About Pip AI (formerly “Teire AI”):</strong> we currently use Gemini's free plan. On that plan, Google may review and use what is sent to it to improve its products. Don't ask Pip AI anything you wouldn't want someone else to read. Pip AI only works in Spanish.</p>
+<p><strong>About Pip AI (formerly “Teire AI”):</strong> we currently use Gemini's free plan. On that plan, Google may review and use what is sent to it to improve its products. Don't ask Pip AI, or dictate, anything you wouldn't want someone else to read. Pip AI only works in Spanish.</p>
 <p>We also share data if a law or a competent authority requires it.</p>`]],
             ["otros", ["Lo que ven otras personas", "What other people see"], [
                 `<ul>
