@@ -68,6 +68,7 @@ Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace 
 | **Imágenes y links** | Fotos, capturas y links con su título. |
 | **Video y música** | Pegás un link de YouTube o Spotify y se reproduce adentro. Cada uno lo puede silenciar solo para sí. |
 | **Páginas web** | Una página abierta adentro de una ventana, en la compu. |
+| **Repos de GitHub** | Pegás el link de un repo público y ves sus pull requests, sus ramas y sus cambios. Cada tarjeta del kanban muestra cómo va el suyo y pasa sola a Listo cuando entra. |
 | **Secciones** | Agrupan lo que tienen adentro y se mueven con todo. Se acomodan solas en tarjetas parejas o quedan libres, y una fila arriba te lleva de una a otra. |
 | **Pomodoro** | Un temporizador para todos, para concentrarse a la vez. |
 | **Dibujos** | Un lápiz con colores para marcar, subrayar o hacer un esquema. |
@@ -82,6 +83,7 @@ Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace 
 - **Flechas que explican:** unís dos cosas y les escribís qué las une: «depende de», «inspiró», «ejemplo de». Curvas, rectas o en codo, continuas o punteadas, con una punta, dos o ninguna, y del color que quieras.
 - **Pegar es agregar:** pegás un link de YouTube o Spotify y aparece el video o la música; un link, con su título; un texto, como nota. También podés arrastrar archivos desde tu compu.
 - **Ordenar es rápido:** elegís varias cosas a la vez, las alineás, las duplicás con `Ctrl D` y las sacás con `Supr`. Con `Ctrl F` encontrás cualquier cosa, y con clic derecho → **Ordenar todo** la lona se acomoda sola.
+- **Ver por tipo:** con el botón al lado de la lupa ves juntas solo las páginas HTML, solo las imágenes, los PDF, las notas o lo que elijas, en cuadrícula o en lista. Nada se mueve de su lugar, y **Ver en la lona** te lleva a donde está cada cosa.
 
 </details>
 
@@ -138,6 +140,7 @@ Leen el Espacio como un mapa de ideas: las notas, los documentos `.md`, los PDF 
 - **Se reparten el trabajo:** con **Repartir solos**, uno propone quién hace cada tarjeta del kanban y por qué, ves cuánto plan le queda a cada uno, y nadie arranca hasta que aceptás. Si una tarjeta ya es de alguien, no se la saca.
 - **Se revisan entre ellos:** cada uno entrega su tarjeta con la prueba de lo que hizo y la revisa otro. Si programan, la tarjeta lleva su rama de git y su pull request, y avisa si dos van a tocar los mismos archivos.
 - **Se hablan, y te hablan:** usan el chat del Espacio, te preguntan con botones para que contestes con un toque y te llevan a lo que nombran. Lo que esperan de vos aparece en la isla, en **Te necesitan**.
+- **Te piden archivos sin entrar a tu compu:** si al agente de otra persona le falta algo tuyo, te lo pide en el chat. Vos elegís qué subir o le decís que no, y te lo devuelve cambiado sin tocar tu original.
 - **Vos los manejás:** desde su cara pausás, retomás o sacás a un agente (sus tarjetas pasan a otro), lo **seguís por la lona** mientras trabaja, y mirás **en vivo** lo que está probando, con las capturas de cada paso. Si se equivoca, lo frenás con una nota; cuando termina, recorrés la repetición paso a paso.
 - **Si hace falta sumar gente, te preguntan:** un agente puede proponer invitar a uno de tus amigos, pero nadie entra sin que vos toques **Invitar**.
 
@@ -256,7 +259,7 @@ Tiene más de quince caras y no te las contamos todas. Y si querés silencio, su
 <tr>
 <td valign="top">
 
-**Notas, listas y pizarrones** ordenados por categoría, con la nota abierta al lado de la lista. Con imágenes, audios, lugares y `[[enlaces]]` entre notas. Las fijadas van arriba y cada lista te dice cuánto falta.
+**Notas, listas y pizarrones** ordenados por categoría, con la nota abierta al lado de la lista. Con imágenes, audios, lugares y `[[enlaces]]` entre notas. **Hablá y se escribe solo** (Beta): tocá el micrófono en una nota, una lista, un chat o la isla y dictá hasta 5 minutos, en español o en inglés. Los audios que ya grabaste, y los archivos de audio o video de un Espacio, se convierten con **Pasar a texto** (hasta 10 minutos). Las fijadas van arriba y cada lista te dice cuánto falta.
 
 </td>
 <td valign="top">
