@@ -1,0 +1,1 @@
+var e=(e,t)=>t-e>=72e6||e>t,t=(e,t)=>t-Date.parse(e)>6048e5,n=async(e,t)=>{let n=0;for(let r=0;r<10;r++){let r=await e();if(!r.length)break;let i=0;for(let e=0;e<r.length;e+=100)i+=(await t(r.slice(e,e+100))).length;if(n+=i,!i)break}return n};export{t as n,e as r,n as t};

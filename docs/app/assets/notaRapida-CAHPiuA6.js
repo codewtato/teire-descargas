@@ -1,1 +1,0 @@
-export{a as pantallaNotaRapida}from"./notaRapida-Bp533Vm8.js";
