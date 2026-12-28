@@ -47,7 +47,9 @@ html::-webkit-scrollbar{display:none}/* nada se selecciona, salvo las respuestas
 h1{font-size:clamp(36px,min(5.6vw,8.6svh),84px);max-width:13.5em}.ini .sub{margin:2.2svh 0 3svh}.acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .ias{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:3svh;font-size:15px;color:var(--t2)}.ias b{display:flex;align-items:center;gap:7px;font-weight:500;color:var(--t)}.ias svg{width:20px;height:20px}
 .foto{position:absolute;left:50%;top:50%;width:min(88vw,1240px,112svh);aspect-ratio:2304/1355;margin:0;translate:-50% -36%;perspective:1400px}
-.foto img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:14px;border:1px solid var(--b)}
+.foto img,.foto video{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:14px;border:1px solid var(--b)}
+/* la demo: el video va arriba de su primera imagen y aparece cuando ya anda */
+.dm{width:100%;height:100%;position:relative}.foto video{position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}.foto video.demo-anda{opacity:1}.avisa{position:absolute;left:0;width:1px;top:52%;bottom:0;pointer-events:none}
 .dice{position:absolute;inset:calc(60px + 3.2svh) var(--mar) auto;text-align:center;font-size:clamp(34px,min(5.2vw,8svh),78px)}
 
 /* ---------- 2 · vacía ---------- */
@@ -176,7 +178,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 26px;padding:26px var(--mar) 34px;bo
 .lona{aspect-ratio:33/28}.fila:nth-of-type(even) h3{--de:-4vw!important}
 body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 .cubo{--c:min(36svh,300px)}#inicio .cubo{top:60px}h1{font-size:clamp(33px,9.6vw,54px)}.ini{padding-bottom:4svh}.ini .btn{flex:1 1 100%}.acc{width:min(100%,340px)}
-/* la captura entera, sin recortar los costados */.foto{width:calc(100vw - 16px);translate:-50% -50%}.foto img{border-radius:10px}
+/* la captura entera, sin recortar los costados */.foto{width:calc(100vw - 16px);translate:-50% -50%}.foto img,.foto video{border-radius:10px}
 .fila{grid-template-columns:1fr;gap:5svh;padding-top:6svh}.fila:nth-of-type(even)>div:first-child{order:0}.fila h3{font-size:clamp(54px,18vw,110px)}.dib{width:min(82%,320px)}.vac{gap:9svh}
 #agentes .pega{grid-template-columns:minmax(0,1fr);align-content:center;gap:4svh}.pasos{margin-top:18px}.tj{font-size:11.5px;line-height:1.2;padding:6px 7px}.col span{font-size:12px;padding:6px 9px}.ag{font-size:11px;gap:5px;padding:2px 8px 2px 2px}.ag svg{width:18px;height:18px}.ok{width:18px;height:18px;right:-5px;top:-6px}.ok::after{left:6px;top:3px}.pide{bottom:-13%}.pide>div{font-size:13px;padding:10px 12px;gap:10px}.pide i{font-size:12.5px;padding:6px 10px}
 .cine{border-radius:12px;margin-inline:calc(var(--mar)*-1 + 12px)}
@@ -257,7 +259,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 <a id="idi" href="IDIOMA" hreflang="OTRO" lang="OTRO">OTROTXT</a><a class="btn ll" href="#bajar" data-en="Download">Descargar</a></header>
 
 <main>
-<section id="inicio"><div class="pega" data-vivo>
+<section id="inicio"><i class="avisa" id="avisa"></i><div class="pega" data-vivo>
   <div class="cubo s" aria-hidden="true">
     <svg class="pz s" style="--x:0;--y:-46%" viewBox="0 0 260 250"><g stroke="#A6A6AD" stroke-opacity=".85" stroke-width="1.3" stroke-dasharray="5 4.5" stroke-linejoin="round"><path fill="#151517" d="M130 84Q134 82 138 84L209 124Q213 127 209 130L138 170Q130 174 122 170L51 130Q47 127 51 124L122 84Q126 82 130 84Z"/></g><path d="M130 100L186 128L130 158L74 128Z" fill="#0B0B0C"/></svg>
     <div class="notas s pz2"><div class="nt" style="--k:var(--li)"><i></i><b></b></div><div class="nt b" style="--k:var(--na)"><i></i><b></b></div><div class="nt c" style="--k:#8FB8FF"><i></i><b></b></div></div>
@@ -265,7 +267,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
     <svg class="pz s" style="--x:-20%;--y:40%" viewBox="0 0 260 250"><path fill="#1B1B1E" stroke="#A6A6AD" stroke-opacity=".85" stroke-width="1.3" stroke-dasharray="5 4.5" d="M94 158Q94 153 99 156L122 169Q127 172 127 177V206Q127 212 121 209L98 196Q94 194 94 190Z"/></svg>
     <svg class="pz s" style="--x:42%;--y:24%" viewBox="0 0 260 250"><path fill="#232327" stroke="#A6A6AD" stroke-opacity=".85" stroke-width="1.3" stroke-dasharray="5 4.5" d="M212 136Q212 129 206 132L138 170Q134 173 134 178V231Q134 238 140 235L208 197Q212 195 212 190Z"/></svg>
   </div>
-  <figure class="foto"><img class="s" src="media/espacio-es.webp" srcset="media/espacio-es-chica.webp 1100w,media/espacio-es.webp 2304w" sizes="(max-width:820px) 100vw, 1240px" width="2304" height="1355" alt="Un Espacio de Teire con un tablero, notas, gastos y un calendario"></figure>
+  <figure class="foto"><div class="s dm"><img src="media/demo-es.webp" srcset="media/demo-es-chica.webp 1100w,media/demo-es.webp 2304w" sizes="(max-width:820px) 100vw, 1240px" width="2304" height="1354" alt="Un Espacio de Teire: en el chat le piden algo a dos agentes, y ellos mueven sus tarjetas en el tablero" data-alt-en="A Teire Space: two agents get a request in the chat and move their cards on the board"><video id="demo" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-v="media/demo-es.mp4" data-c="media/demo-es-chica.mp4"></video></div></figure>
   <div class="ini s"><h1 data-en="Your Space to build with your people and your agents.">Tu Espacio para crear con tu gente y tus agentes.</h1>
     <p class="sub" data-en="Notes, boards, files and chats in one place. People and AI agents work there at the same time.">Notas, tableros, archivos y chats en un solo lugar. Ahí trabajan a la vez personas y agentes de IA.</p>
     <div class="acc"><a class="btn ll" href="https://github.com/codewtato/teire-descargas/releases/latest" data-en="Download for Windows">Descargar para Windows</a><a class="btn" href="https://useteire.app/app/" data-en="Open in the browser">Abrir en el navegador</a></div><p class="ias"><span data-en="Works with">Funciona con</span><b><svg viewBox="0 0 24 24"><use href="#claude"/></svg>Claude Code</b><b><svg viewBox="0 0 24 24"><use href="#codex"/></svg>Codex</b><b><svg viewBox="0 0 24 24"><use href="#gemini"/></svg>Gemini</b><b><svg viewBox="0 0 24 24"><use href="#cursor"/></svg>Cursor</b><b><svg viewBox="0 0 24 24"><use href="#grok"/></svg>Grok</b><span data-en="and more">y más</span></p></div>
@@ -456,6 +458,13 @@ new IntersectionObserver(function(l){visto=l[l.length-1].isIntersecting}).observ
 var cerca=new IntersectionObserver(function(l){if(!l[l.length-1].isIntersecting)return;cerca.disconnect();if(!puede())return;var s=d.createElement('script');s.src=raiz+'pepi3d.js';s.onload=function(){
  P=RopaPepi.crear(c,{aparte:true,max:innerWidth<=820?520:760,humor:h,activo:function(){return true},alPerder:foto});if(!P)return;
  P.vestir(null,function(si){if(!si||!P)return;P.fijar(h);c.classList.add('v3');vigila()});c.onclick=function(){if(P&&h!=='dormido')P.gesto('salto')}};d.head.appendChild(s)},{rootMargin:'150% 0px'});cerca.observe(d.getElementById('pepi'))})();
+</script>
+<script>
+/* la demo del Espacio: se baja recién al llegar, anda mientras se ve y se frena al irse. Con menos movimiento o ahorro de datos queda la imagen. */
+(function(){var v=document.getElementById('demo'),n=navigator.connection;if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches||(n&&n.saveData))return;
+var ve=false;function anda(){if(ve&&!document.hidden){if(!v.src)v.src=innerWidth<821?v.dataset.c:v.dataset.v;var p=v.play();if(p)p.catch(function(){})}else v.pause()}
+v.addEventListener('playing',function(){v.classList.add('demo-anda')});document.addEventListener('visibilitychange',anda);
+new IntersectionObserver(function(l){ve=l[l.length-1].isIntersecting;if(!ve&&v.src)v.currentTime=0;anda()}).observe(document.getElementById('avisa'))})();
 </script>
 </body>
 </html>

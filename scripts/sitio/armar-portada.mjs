@@ -28,8 +28,8 @@ for (const l of ["es", "en"]) {
         .replace('<html lang="es"', '<html lang="en"')
         .replace(/ data-en="([^"]*)"([^>]*)>[^<]*</g, (_, x, r) => `${r}>${x.replace(/&quot;/g, '"')}<`)
         .replace(/ href="[^"]*" data-href="([^"]*)"/g, ' href="$1"')
-        .replace(/alt="Pepi" data-alt-en="Pip"/, 'alt="Pip"')
-        .replace(/media\/(espacio|tapa)-es/g, "media/$1-en");
+        .replace(/alt="[^"]*" data-alt-en="([^"]*)"/g, 'alt="$1"')
+        .replace(/media\/(espacio|tapa|demo)-es/g, "media/$1-en");
     else t = t.replace(/ data-(alt-en|en|href)="[^"]*"/g, "");
     if (/data-(en|href)=/.test(t)) throw new Error("quedó texto sin pasar: " + l);
 
