@@ -174,10 +174,12 @@ void main(){
   G=mat3(cr,-sr,0., sr,cr,0., 0.,0.,1.)*mat3(1.,0.,0., 0.,cp,-sp, 0.,sp,cp)*mat3(cy,0.,sy, 0.,1.,0., -sy,0.,cy);
   vec3 ro=vec3(p,2.7),rd=vec3(0.,0.,-1.);float t=0.,mi=9.,tm=0.;bool toco=false;float mk=0.;
   float a=0.;vec3 w=vec3(0.),n=vec3(0.),k=vec3(0.);int fase=0;
+  float corte=px<.0012?.004:max(.0014,.3*px);// de cerquísima alcanza con menos precisión: es todo degradado
   for(int i=0;i<90;i++){ // primero avanza hasta tocar; después, cuatro pasos más para saber hacia dónde mira la superficie
     float d=mapa(fase==0?ro+rd*t:w+k*.0035);
-    if(fase==0){if(d<mi){mi=d;tm=t;mk=gK;}if(d<.0014)toco=true;else t+=max(d,.006);
-      if(toco||t>5.4||i>83){a=toco?1.:1.-smoothstep(0.,1.2*px,mi);if(a<=0.)break;w=ro+rd*tm;fase=1;k=vec3(1.,-1.,-1.);}}
+
+    if(fase==0){if(d<mi){mi=d;tm=t;mk=gK;}if(d<corte)toco=true;else t+=max(d,.006);
+      if(toco||t>4.6||i>83){a=toco?1.:1.-smoothstep(0.,1.2*px,mi);if(a<=0.)break;w=ro+rd*tm;fase=1;k=vec3(1.,-1.,-1.);}}
     else{n+=k*d;fase++;if(fase>4)break;k=fase==2?vec3(-1.,-1.,1.):fase==3?vec3(-1.,1.,-1.):vec3(1.);}}
   vec3 lz=color(vec3(p*.8,.5));float gl2=uGl*exp(-max(mi,0.)*2.6)*smoothstep(2.6,1.2,R);
   vec4 res=vec4(lz*gl2*.42,gl2*.10);
@@ -219,26 +221,43 @@ void main(){
 }`;
 const N={t:0,gota:1,gotas:2,pila:3,isla:4,pepi:5,aro:6,mouse:7,tablero:8,flecha:9,papel:10,chat:11,link:12,reloj:13,celu:14,ojos:15,compu:16,libro:17,valija:18,casa:19,malabar:20};
 const rgb=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)/255),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),at=(r,m,dt,v)=>m+(r-m)*Math.exp(-dt*v);
-function crear(cv){
+function crear(cv,op={}){
   const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});if(!gl)return null;
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   // Un programa por cada par de figuras (la que está y la que viene). Se preparan de a uno, en segundo plano, en el orden de la página.
   const par=gl.getExtension('KHR_parallel_shader_compile'),progs={},cola=[],NU=['uCe','uU','uT','uA','uB','uM','uAc','uBl','uAl','uGl','uRo','uFl','uC','uG','uOjo','uOjo2','uOjo3','uPar','uCara','uCr','uMa','uLi','uOla'];
-  let U=null,actual=null;const clave=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+  let U=null,actual=null,saltar=4,previo=0;const clave=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
   function pedir(a,b){const k=clave(a,b);if(progs[k])return progs[k];
     const s=(t,c)=>{const x=gl.createShader(t);gl.shaderSource(x,c);gl.compileShader(x);return x},de=[...new Set([a,b])],P=gl.createProgram(),v=s(gl.VERTEX_SHADER,V),f=s(gl.FRAGMENT_SHADER,de.map(n=>'#define F'+n+'\n').join('')+(de.some(n=>n>15&&n<20)?'#define COSA\n':'')+F);
     gl.attachShader(P,v);gl.attachShader(P,f);gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);return progs[k]={k,P,v,f,desde:performance.now(),listo:false}}
   function lista(e){if(e.listo||e.mal)return e.listo;if(par&&!gl.getProgramParameter(e.P,par.COMPLETION_STATUS_KHR))return false;
     if(!gl.getProgramParameter(e.P,gl.LINK_STATUS)){e.mal=true;if(!gl.isContextLost())console.error('Gota',e.k,gl.getShaderInfoLog(e.f)||gl.getProgramInfoLog(e.P));return false}
     e.U={};NU.forEach(k=>e.U[k]=gl.getUniformLocation(e.P,k));e.ms=performance.now()-e.desde;return e.listo=true}
-  function usar(e){if(actual===e)return;actual=e;U=e.U;gl.useProgram(e.P);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)}
+  function usar(e){if(actual===e)return;actual=e;saltar=4;previo=0;U=e.U;gl.useProgram(e.P);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)}
   // prepara el próximo par de la cola recién cuando terminó el anterior
   let enCurso=null;function adelantar(){if(enCurso&&!lista(enCurso)&&!enCurso.mal)return;enCurso=null;while(cola.length){const [a,b]=cola.shift();if(!progs[clave(a,b)]){enCurso=pedir(a,b);return}}}
   // E = cómo está ahora; T = adónde va
   const T={forma:'t',x:0,y:0,s:100,gi:0,ca:0,la:0,ab:0,ac:0,al:1,br:1,c:null,vel:7,mx:0,my:0,cx:0,cy:0,cs:1,cw:0,cr:0},E={cx:0,cy:0,cs:1,cw:0,cr:0,x:0,y:0,s:1,gi:0,ca:0,la:0,ab:0,ac:0,al:0,br:1};
-  let A=0,B=0,M=0,t=0,pul=0,giro=0,giros=0,fl=[0,0,0],lento=0,cal=1,primera=true,parp=2,cerr=0,abr=1,ol=-9,olV=0,olS=1,otra=1.2,hum='';const col=[...Array(6)].map(()=>[.2,.8,.5]),tin=new Float32Array(18),gG=new Float32Array(18),gM=new Float32Array(6),K=window.Pepi3D?Pepi3D.NORMAL:{},HU=window.Pepi3D?Pepi3D.DATOS:{},ojos=Object.assign({},K);
+  let A=0,B=0,M=0,t=0,pul=0,giro=0,giros=0,fl=[0,0,0],primera=true,parp=2,cerr=0,abr=1,ol=-9,olV=0,olS=1,otra=1.2,hum='';const col=[...Array(6)].map(()=>[.2,.8,.5]),tin=new Float32Array(18),gG=new Float32Array(18),gM=new Float32Array(6),K=window.Pepi3D?Pepi3D.NORMAL:{},HU=window.Pepi3D?Pepi3D.DATOS:{},ojos=Object.assign({},K);
   gl.enable(gl.SCISSOR_TEST);
-  function medir(){const d=Math.min(devicePixelRatio||1,innerWidth<=820?1.5:1.25)*cal;cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+  /* La nitidez se ajusta sola: cada tanto se mide cuánto tarda de verdad la placa en dibujar y se elige la mayor nitidez que entra en el tiempo de un cuadro.
+     Pepi chico se ve nítido en cualquier equipo; a pantalla completa, que es puro degradado, baja lo que haga falta. Quieto se afina, en movimiento se aliviana. */
+  const NIV=[1,.84,.7,.58,.48,.4,.33,.27,.22],LLAVE='teire-ritmo';let niv=3,costo=0,proximo=0,areaV=0,cuando=0,sondeo=0,areaS=0,cambioN=0,movio=0;
+  try{costo=parseFloat(sessionStorage.getItem(LLAVE))||0}catch(e){}
+  addEventListener('scroll',()=>{movio=performance.now()},{passive:true});
+  const tope=()=>Math.min(devicePixelRatio||1,innerWidth<=820?1.5:1.25);
+  function medir(){const d=tope()*NIV[niv];cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+  function afinar(area){ // area: lo que se va a dibujar, en puntos de pantalla
+    // lo chico nunca baja de un punto por punto de pantalla: ahí se notaría y casi no cuesta
+    if(!costo)return;const ya=performance.now(),da=ya-movio<350?(costo>60?5:8):13,to=tope(),piso=!op.sinPlaca&&area<innerWidth*innerHeight*.3?NIV.findLastIndex(v=>v*to>=Math.min(.95,to*.84)):NIV.length-1,ms=n=>area*Math.pow(tope()*NIV[n],2)/1e6*costo;let n=niv;
+    if(ms(n)>da*1.15)while(n<piso&&ms(n)>da)n++;else if(n&&ya-cambioN>600&&ms(n-1)<da*.8)n--;
+    if(n>piso)n=Math.max(0,piso);
+    if(n!==niv){niv=n;cambioN=ya;medir()}}
+  const un=new Uint8Array(4),espera=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,un); // espera a que la placa termine
+  // cuánto ocupa cada figura girando entera: medio ancho, desde y hasta qué altura (en tamaños). Sin dato, todo el lugar
+  const OCUPA={1:[1,-1,1],5:[1,-.8,1.78],6:[1.64,-1.64,1.66],7:[1.24,-1.28,1.28],8:[1.28,-.97,1.21],9:[1.44,-1.11,1.11],10:[.9,-1.16,1.16],11:[1.22,-1.11,.98],12:[1.48,-1.25,1.05],13:[1.26,-1.26,1.26],14:[.64,-1.24,1.24],16:[1.63,-.9,1.62],17:[1.02,-1.2,1.62],18:[1.2,-1.22,1.55],19:[1.52,-1.16,1.8],20:[1.78,-.82,1.8]};
+  function caja(ca,la){const a=OCUPA[A],b=OCUPA[B];if(!a||!b)return[-2.6,-2.6,2.6,2.6];const m=.09+.22*pul,r=Math.max(a[0],b[0]),sc=Math.abs(Math.sin(ca)),y0=Math.min(a[1],b[1])-r*sc,y1=Math.max(a[2],b[2])+r*sc,c=Math.cos(la),s=Math.sin(la),X=[],Y=[];
+    for(const x of [-r,r])for(const y of [y0,y1]){X.push(x*c-y*s,x*c+y*s);Y.push(y*c+x*s,y*c-x*s)}return[Math.min(...X)-m,Math.min(...Y)-m,Math.max(...X)+m,Math.max(...Y)+m]}
   const api={E,T,medir,puntos:[],progs,
     // las figuras de la página en orden, para tenerlas listas antes de que hagan falta
     preparar(L){cola.length=0;for(let i=1;i<L.length;i++)cola.push([N[L[i-1]],N[L[i]]])},
@@ -248,12 +267,13 @@ function crear(cv){
     // sin animar: queda en la meta
     fijo(){for(const k in E)E[k]=T[k];A=B=N[T.forma];M=0;const e=pedir(A,A);gl.getProgramParameter(e.P,gl.LINK_STATUS);if(!lista(e))return;usar(e);if(T.c)T.c.map(rgb).forEach((c,i)=>col[i]=c);dibujar()},
     cuadro(dt){
-      if(dt>.032+((window.pasoWeb||0)>.02?.02:0)&&dt<.3)lento++;else lento=Math.max(0,lento-1);if(lento>45&&cal>.5){cal*=.82;lento=0;medir()}
       if(primera){const e=pedir(N[T.forma],N[T.forma]);if(!lista(e))return;primera=false;usar(e);for(const k in E)if(k!=='al')E[k]=T[k];A=B=N[T.forma]}
-      adelantar();
-      let r=dt;while(r>.0001){const h=Math.min(r,1/60);paso(h);r-=h}dibujar()}};
+      if(costo||t>3)adelantar(); // primero mide la placa y recién después prepara las figuras que siguen: medir mientras prepara la haría esperar
+      let r=dt;while(r>.0001){const h=Math.min(r,1/60);paso(h);r-=h}
+      // si ni con la nitidez más baja entra en un cuadro, dibuja uno de cada tantos: así el scroll nunca queda esperando a Pepi
+      const ya=performance.now();if(ya<proximo)return;dibujar();const ms=areaV*Math.pow(tope()*NIV[niv],2)/1e6*costo;proximo=ms>15?ya+Math.min(180,ms*2.5):0}};
   function paso(h){t+=h;const o=N[T.forma];
-    if(M===0&&B!==o){const e=pedir(B,o);if(lista(e)){usar(e);B=o;M=.0001;giros+=1}}
+    if(M===0&&B!==o){const e=pedir(B,o);if(lista(e)){usar(e);B=o;M=.0001;if(o!==N.aro)giros+=1}}
     if(M>0){M+=h*(B!==o?3.2:1.55);if(M>=1){A=B;M=0}}
     pul=Math.sin(Math.PI*cl(M));giro=at(giro,giros*6.2832,h,4.2);
     for(const k of ['x','y','s'])E[k]=at(E[k],T[k],h,T.vel);for(const k of ['cx','cy','cs','cw','cr'])E[k]=at(E[k],T[k],h,9);for(const k of ['gi','ca','la','ab','ac','br'])E[k]=at(E[k],T[k],h,5);E.al=at(E.al,T.al,h,9);
@@ -265,12 +285,16 @@ function crear(cv){
     const H=Object.assign({},K,HU[T.humor]);for(const k in K)ojos[k]=at(ojos[k],H[k],h,10)}
   const e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   function dibujar(){
-    const d=cv.width/innerWidth,u=E.s*d*(1+.10*pul),x=E.x*d,y=cv.height-E.y*d,mal=A===20||B===20,R=2.6*u,Ra=(mal?3.9:2.6)*u;
+    const mal=A===20||B===20,pp=T.forma==='pepi',gi=E.gi+giro+(pp?T.mx*.5:.22*Math.sin(t*.6)+T.mx*.45),ca=E.ca+(pp?-T.my*.2:.10*Math.sin(t*.8+1)-T.my*.25),cj=caja(ca,E.la),luz=E.br>.004&&!op.sinPlaca,L=luz?[-2.6,-2.6,2.6,mal?3.9:2.6]:cj,ve=E.al>=.004&&E.s>=1;
+    // lo que se ve de esa caja, en puntos de pantalla: con eso se elige la nitidez antes de dibujar
+    const su=E.s*(1+.10*pul),an=Math.max(0,Math.min(innerWidth,E.x+cj[2]*su)-Math.max(0,E.x+cj[0]*su)),al=Math.max(0,Math.min(innerHeight,E.y-cj[1]*su)-Math.max(0,E.y-cj[3]*su)),area=an*al;areaV=area;if(ve&&area)afinar(area);
+    const d=cv.width/innerWidth,u=su*d,x=E.x*d,y=cv.height-E.y*d;
     gl.scissor(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.viewport(0,0,cv.width,cv.height);
-    if(!U||E.al<.004||E.s<1)return;
-    const x0=Math.max(0,Math.floor(x-R)),y0=Math.max(0,Math.floor(y-R)),x1=Math.min(cv.width,Math.ceil(x+R)),y1=Math.min(cv.height,Math.ceil(y+Ra));if(x1<=x0||y1<=y0)return;gl.scissor(x0,y0,x1-x0,y1-y0);
-    gl.uniform2f(U.uCe,x,y);gl.uniform1f(U.uU,u);gl.uniform1f(U.uT,t);gl.uniform1f(U.uA,A);gl.uniform1f(U.uB,B);gl.uniform1f(U.uM,M?e(M):0);gl.uniform1f(U.uAc,E.ac);gl.uniform1f(U.uBl,pul);gl.uniform1f(U.uAl,E.al);gl.uniform1f(U.uGl,E.br);gl.uniform1f(U.uLi,mal?3.9:2.6);gl.uniform3f(U.uOla,ol,ol>-5?olV*cl(2-E.s/(innerHeight*.45)):0,olS);
-    const pp=T.forma==='pepi',gi=E.gi+giro+(pp?T.mx*.5:.22*Math.sin(t*.6)+T.mx*.45),ca=E.ca+(pp?-T.my*.2:.10*Math.sin(t*.8+1)-T.my*.25);gl.uniform3f(U.uRo,gi,ca,E.la);
+    api.gotas=0; // si no se dibuja nada, tampoco quedan los logos flotando
+    if(!U||!ve)return;
+    const x0=Math.max(0,Math.floor(x+L[0]*u)),y0=Math.max(0,Math.floor(y+L[1]*u)),x1=Math.min(cv.width,Math.ceil(x+L[2]*u)),y1=Math.min(cv.height,Math.ceil(y+L[3]*u));if(x1<=x0||y1<=y0)return;gl.scissor(x0,y0,x1-x0,y1-y0);
+    gl.uniform2f(U.uCe,x,y);gl.uniform1f(U.uU,u);gl.uniform1f(U.uT,t);gl.uniform1f(U.uA,A);gl.uniform1f(U.uB,B);gl.uniform1f(U.uM,M?e(M):0);gl.uniform1f(U.uAc,E.ac);gl.uniform1f(U.uBl,pul);gl.uniform1f(U.uAl,E.al);gl.uniform1f(U.uGl,luz?E.br:0);gl.uniform1f(U.uLi,mal?3.9:2.6);gl.uniform3f(U.uOla,ol,ol>-5?olV*cl(2-E.s/(innerHeight*.45)):0,olS);
+    gl.uniform3f(U.uRo,gi,ca,E.la);
     gl.uniform3f(U.uFl,fl[0],fl[1],fl[2]);col.forEach((c,i)=>tin.set(c,i*3));gl.uniform3fv(U.uC,tin);
     // las seis gotas giran alrededor, en un anillo inclinado; api.puntos dice dónde quedó cada una en la pantalla
     const ab=E.ab;for(let i=0;i<6;i++){const an=i/6*6.2832+t*.32,r=1.58*ab,px=Math.cos(an)*r,pz=Math.sin(an)*r,ty=-.50*pz+.10*Math.sin(t*1.3+i*2)*ab;const X=px*.97-ty*.16,Y=ty*.97+px*.16;gG[i*3]=X;gG[i*3+1]=Y;gG[i*3+2]=pz*.8;api.puntos[i]={x:E.x+X*E.s,y:E.y-Y*E.s,z:pz/1.58,s:E.s}}
@@ -280,7 +304,10 @@ function crear(cv){
         X*=ab;Y*=ab;Z*=ab;gG.set([X,Y,Z],i*3);api.puntos[i]={x:E.x+X*E.s,y:E.y-Y*E.s,z:1,s:E.s,v:1,g}}}
     gl.uniform3fv(U.uMa,gM);gl.uniform3fv(U.uG,gG);const de=mal?20:2;api.gotas=(B===de?(M?e(M):1):(A===de&&M?1-e(M):0))*cl(ab*1.6-.5)*E.al;
     const h=ojos;gl.uniform4f(U.uOjo,h.ow||0,h.oh||0,h.oc||0,h.oi||0);gl.uniform4f(U.uOjo2,(h.mx||0)+T.mx*.08,(h.my||0)+T.my*.06,abr,abr);gl.uniform4f(U.uOjo3,h.ot||1,h.od||0,h.ob||0,h.ru||0);gl.uniform4f(U.uCara,E.cx,E.cy,E.cs,E.cw);gl.uniform1f(U.uCr,E.cr);gl.uniform4f(U.uPar,h.pa1||0,h.pa2||0,h.pb1||0,h.pb2||0);
-    gl.drawArrays(gl.TRIANGLES,0,3)}
+    const ya=performance.now(),mide=saltar?!saltar--:!enCurso&&area*d*d>6e4&&(ya>sondeo||area>areaS*1.7&&ya-cuando>90);if(!mide){gl.drawArrays(gl.TRIANGLES,0,3);return}
+    espera();const de0=performance.now();gl.drawArrays(gl.TRIANGLES,0,3);espera();const fin=performance.now();espera();const ms=Math.max(.05,fin-de0-(performance.now()-fin)),mp=area*d*d/1e6,cr=ms/Math.max(mp,.02),cu=previo?Math.min(cr,previo):0;previo=cr;if(!cu){sondeo=0;return} // los primeros dibujos de cada figura incluyen su preparación: no cuentan; y vale la menor de dos medidas seguidas
+   
+    costo=costo?costo+(cu-costo)*(cu>costo?.6:.35):cu;areaS=area;cuando=performance.now();sondeo=cuando+(costo*mp<2?1500:400);api.costo=costo;api.pesado=cu>35?(api.pesado||0)+1:0;api.nivel=NIV[niv];try{sessionStorage.setItem(LLAVE,costo.toFixed(2))}catch(e){}}
   api.preparar('t,gota,mouse,tablero,flecha,papel,chat,link,reloj,celu,gota,gotas,pepi,gota,isla,pepi,aro,gota,pepi,chat,ojos,gota'.split(','));medir();return api}
 window.Gota={crear,FORMAS:Object.keys(N)};
 })();

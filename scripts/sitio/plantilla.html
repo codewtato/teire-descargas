@@ -236,7 +236,8 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
 .ms{font:normal 20px/1 'Material Symbols Rounded';letter-spacing:0;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;font-feature-settings:"liga";font-variation-settings:"FILL" 0;-webkit-font-smoothing:antialiased;flex:none;width:1em;overflow:hidden}.ms::before{content:attr(data-i)}
 #isla{--alto:720;--res:cubic-bezier(.34,1.3,.5,1)}#isla .pantalla{justify-content:center;gap:0;padding:calc(var(--vt,14px) + var(--ah,350px) + 14px) var(--margen) 20px}.isla-t .chips li{display:inline-flex;align-items:center;gap:7px}.isla-t .chips .ms{font-size:18px}
 .vitrina{position:absolute;order:0;left:0;right:0;top:var(--vt,14px);height:0;opacity:1;display:block}
-.notch{position:absolute;left:50%;top:0;width:var(--nw,54px);height:var(--nh,54px);border-radius:27px;background:#050505;color:#F4EFE6;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.13),0 26px 70px -18px rgba(255,120,60,.42),0 14px 30px rgba(0,0,0,.45);transform:translate(-50%,-190px) scale(.4);transition:width .55s var(--res),height .55s var(--res),border-radius .55s var(--res),transform .6s var(--res)}
+.notch{position:absolute;left:50%;top:0;width:var(--nw,54px);height:var(--nh,54px);border-radius:27px;background:#050505;color:#F4EFE6;overflow:hidden;--ha:95,212,160;box-shadow:0 0 0 1px rgba(255,255,255,.13),0 18px 54px -14px rgba(var(--ha),.3),0 44px 120px -34px rgba(var(--ha),.42),0 14px 30px rgba(0,0,0,.4);transform:translate(-50%,-190px) scale(.4);transition:width .55s var(--res),height .55s var(--res),border-radius .55s var(--res),transform .6s var(--res),box-shadow 1.1s ease}
+.notch.h0{--ha:255,190,84}.notch.h1{--ha:255,122,186}.notch.h2{--ha:141,123,255}
 .v1 .notch{transform:translate(-50%,0)}.v3 .notch{border-radius:34px}.v2:not(.v3) .notch{animation:entra .5s var(--res)}@keyframes entra{0%{transform:translate(-50%,0)}35%{transform:translate(-50%,5px) scale(1.07,.9)}70%{transform:translate(-50%,-1px) scale(.98,1.03)}100%{transform:translate(-50%,0)}}
 .cerr{position:absolute;left:54px;top:0;height:54px;display:flex;align-items:center;gap:11px;white-space:nowrap;font-weight:700;font-size:15px;opacity:0;transform:translateX(-14px) scale(.9);transition:opacity .16s,transform .4s var(--res)}.v2 .cerr{opacity:1;transform:none;transition-delay:.12s}.v3 .cerr{opacity:0;transition-delay:0s}.nec{display:inline-flex;align-items:center;gap:7px;color:#FFC86B;background:rgba(255,200,107,.14);box-shadow:inset 0 0 0 1.5px rgba(255,200,107,.5);border-radius:99px;padding:8px 14px 8px 11px}.nec .ms{font-size:19px}.mas{color:#9B9BA1}
 .abie{position:absolute;left:50%;top:0;width:var(--aw,780px);height:var(--ah,350px);transform:translateX(-50%);opacity:0;transition:opacity .16s;display:flex;flex-direction:column}.v3 .abie{opacity:1;transition:opacity .22s .14s}
@@ -282,6 +283,61 @@ h1{font-size:clamp(46px,10.4vw,186px);letter-spacing:-.075em;line-height:.84;tex
 /* no se puede pintar el texto ni arrastrar nada, salvo donde sirve copiar (las respuestas de las preguntas) */
 html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}a,img,svg{-webkit-user-drag:none}
 .faq details p,.faq details p *{-webkit-user-select:text;user-select:text}.faq details p::selection,.faq details p *::selection{background:#5FD4A0;color:#101613}
+/* equipos justos (lo decide portada.js midiendo): los desenfoques son lo más caro de dibujar para un celular; sin ellos entra igual, con opacidad y movimiento */
+.ahorra .pasos article,.ahorra .vw{filter:none}.ahorra .rat{filter:none}
+/* celulares de altura media: sin esto el renglón de «La isla» quedaba tapado */
+@media (max-width:820px) and (min-height:721px) and (max-height:800px){.isla-t h2{font-size:30px;margin:7px 0 9px}.isla-t .sub{font-size:14px;line-height:1.4}.isla-t .chips{margin-top:12px}}
+/* las filas de Descargar con el mouse encima: fondo suave y letra clara */
+.sis article::before{background:linear-gradient(90deg,rgba(244,239,230,.1),rgba(244,239,230,.05))}.sis h3,.sis p{transition:color .3s}.sis article:hover h3,.sis article:focus-within h3{color:var(--f)}.sis article:hover p,.sis article:focus-within p{color:#D9D9DE}.sis article:focus-within::before{opacity:1}
+/* «Premium» en cualquier texto: el degradé del sello; en los fondos claros va más oscuro, para que se lea */
+.pm{--a:#4fe3a1;--b:#a67dff;font-weight:700;white-space:nowrap;background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}#premium .pre-h .pm,#premium .ropa .pm{--a:#07563a;--b:#5a2fd6}
+.lejos .ca>div{animation-play-state:paused!important}
+.ta .som{position:absolute;inset:0;border-radius:inherit;background:#000;pointer-events:none;will-change:opacity} /* el mismo oscurecido, con una capa encima en vez de un filtro */
+.sin-placa .ca>div{animation:none}
+.ahorra .dia article{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,22,19,.88)}
+</style>
+<style>
+/* ===== el negro, la letra y las esquinas de la app de hoy ===== */
+/* el negro de la app: mismas superficies, bordes y textos que la app de escritorio */
+#agentes .plan{--tinta:#F4EFE6;--tenue:#A6A6AD;--linea:#2E2E33;--crema:#0B0B0C;background:#151517;box-shadow:inset 0 0 0 1px #34343A,0 34px 60px -30px #000}
+#agentes .med{background:#2E2E33}#agentes .plan h4 span{color:#A6A6AD}
+.esp .pz:not([style*="background"]){background:#151517;color:#F4EFE6;box-shadow:inset 0 0 0 1px #34343A}
+.esp .cols>div{background:#1B1B1E;color:#F4EFE6}.esp .cols em{color:#0B0B0C;background:#FFC86B;border-radius:7px;padding:3px 9px;width:max-content}.esp .cols>div:nth-child(2) em{background:#8FD0FF}.esp .cols>div:nth-child(3) em{background:#5FD4A0}
+.esp .tj{background:#232327;color:#F4EFE6;box-shadow:inset 0 0 0 1px #3A3A40}.esp .tj small{color:#A6A6AD}
+.dia article,.ahorra .dia article,.quieto .dia article{background:#151517;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px #34343A}
+:root{--sans:Geist,Inter,system-ui,sans-serif;--serif:var(--sans)}
+h1,h2,.gr,.js .claro h2,.js .claro .gr,.uso h3,.pasos h3,.sis h3,.pan h3{font-weight:680;letter-spacing:-.05em;line-height:.95}
+/* las palabras que iban en cursiva: la cursiva de la misma letra, con color */
+h1 em,h2 em,.claro h2 em,.js .claro h2 em{font-style:italic;font-weight:inherit;letter-spacing:inherit;padding-right:.04em}
+h1 em,.js .claro h2 em{color:var(--em,#0A6A45)}#premium{--em:#5A2FD6}#pepi{--em:#0A4A31}
+/* el sello de Premium, igual que en la app (premium.css y diseno-nuevo.css): el cubo con el degradé verde a violeta */
+:root{--premium-1:#4fe3a1;--premium-2:#9b6bff;--cubo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='7 2 86 95'%3E%3Cpath d='M48.4 7.8Q50 6.9 51.6 7.8L83.3 26.1Q84.8 27 83.3 27.9L51.6 46.2Q50 47.1 48.4 46.2L16.7 27.9Q15.2 27 16.7 26.1ZM85.8 32.2Q87.3 31.3 87.3 33.1L87.3 69.8Q87.3 71.6 85.8 72.5L54.1 90.8Q52.5 91.7 52.5 89.9L52.5 53.2Q52.5 51.4 54.1 50.5ZM12.7 33.1Q12.7 31.3 14.2 32.2L26.4 39.3Q28 40.2 28 42L28 78.6Q28 80.4 26.4 79.5L14.2 72.5Q12.7 71.6 12.7 69.8ZM33 44.9Q33 43.1 34.5 44L45.9 50.5Q47.5 51.4 47.5 53.2L47.5 68.2Q47.5 70 45.9 69.2L34.5 62.6Q33 61.7 33 59.9Z'/%3E%3C/svg%3E")}
+.sello{display:inline-flex;align-items:center;gap:.42em;padding:.42em .72em .42em .55em;border-radius:9px;background:linear-gradient(rgba(155,107,255,.16),rgba(155,107,255,.16)),#0B0B0C;box-shadow:inset 0 0 0 1px rgba(155,107,255,.45);font:700 clamp(20px,1.9vw,28px)/1 var(--sans);letter-spacing:-.02em}
+.sello i{width:1.12em;height:1.12em;background:linear-gradient(135deg,var(--premium-1) 22%,var(--premium-2) 78%);-webkit-mask:var(--cubo) center/contain no-repeat;mask:var(--cubo) center/contain no-repeat}
+.sello b{font-weight:inherit;padding:.06em 0;background:linear-gradient(100deg,var(--premium-1),var(--premium-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.con-sello{display:flex;align-items:center;gap:12px}.prem .sello{font-size:17px;margin-bottom:14px}
+.kr{letter-spacing:inherit}.pal-p{font-weight:760}@media (min-width:821px){.desc h2{font-size:clamp(70px,11vw,210px)}}
+.btn,.pil,.chips li,.m-b .bajar,.looks button{border-radius:9px}.barra .logo,.m-b{border-radius:13px}.m-b nav{border-radius:16px}.barra .izq{border-radius:13px}.son,.avi,.manana em{border-radius:9px}.m-b nav a,.m-b nav button{border-radius:9px}
+/* ===== el video con los números ===== */
+.cine{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#151517;box-shadow:0 0 0 1px #34343A,0 40px 80px -40px #000}
+.cine img,.cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bajov{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}.bajov p{color:var(--tx2);font-size:17px;line-height:1.35;margin:0}
+.oir{flex:none;margin-left:auto;border:0;background:none;padding:0;cursor:pointer;font:600 15px/1 var(--sans);color:#17120A}
+.oir span{display:flex;align-items:center;gap:10px;background:#F4EFE6;border-radius:9px;padding:14px 16px 14px 14px}
+.oir span::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
+.oir:focus-visible span{outline:3px solid #5FD4A0;outline-offset:3px}.oir[hidden]{display:none}
+
+.numeros .mira{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:5vw;align-items:center;margin-bottom:9svh}
+.mira h2{font-size:clamp(36px,4.6vw,76px);font-weight:800;letter-spacing:-.055em;line-height:.98;margin:0;text-wrap:balance}.mira p{color:var(--tx2);font-size:clamp(16px,1.25vw,19px);line-height:1.5;margin:18px 0 0}
+.mira .lado{width:min(100%,900px,100svh);justify-self:end;display:grid;gap:14px}
+.numeros ul{grid-template-columns:repeat(5,1fr);gap:3vw}.numeros li.numeros-x,.numeros ul li:nth-child(n){grid-column:auto;align-self:start;border-top:1px solid #34343A;padding:22px 0 0}
+.numeros ul li:nth-child(n) strong{font-size:clamp(34px,3.7vw,62px);letter-spacing:-.05em;line-height:1}.numeros .d{margin-top:10px;font-size:15.5px}
+@media (max-width:820px){.numeros .mira{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:44px}.mira .lado{width:100%}.numeros ul{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}.numeros ul li:nth-child(n) strong{font-size:40px}.numeros ul li:nth-child(5){grid-column:1/-1}}
+/* qué viene con Premium, a la vista en cada tarjeta */
+.pan .con-sello{flex-wrap:wrap;gap:8px 10px;padding-right:0}.sello.mini,.prem .sello.mini{font-size:14px;margin:0;letter-spacing:-.01em}.noche .con-sello{padding-right:90px}
+/* un solo Pepi: espera al lado del título, camina hasta el probador y ahí se viste */
+.pre{position:relative}.p3d.viaja{position:absolute;left:0;top:0;bottom:auto;height:auto;z-index:3;opacity:0;transition:opacity .25s;transform-origin:50% 100%;cursor:pointer;will-change:transform}.p3d.viaja.ya{opacity:1}.quieto .p3d.viaja{display:none}
+.p3d.viaja.cambia canvas{animation:look .42s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 88%}@keyframes look{0%{scale:1.05 .88}55%{scale:.98 1.05}100%{scale:1}}
 </style>
 </head>
 <body>
@@ -317,7 +373,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
   <nav id="menu" aria-label="Secciones"><a href="#inicio">El Espacio</a><a href="#agentes">Agentes de IA</a><a href="#usos">Para qué sirve</a><a href="#isla">La isla</a><a href="#pepi">Pepi y tu día</a><a href="#preguntas">Preguntas</a>{{OTRO_IDIOMA}}<button class="ch aa" type="button">Vista simple, sin animaciones</button></nav></div>
 </div>
 <main>
-<section class="esc" id="inicio" data-esc data-luz="noche" data-quieto="0"><span id="espacio"></span>
+<section class="esc" id="inicio" data-esc data-luz="app" data-quieto="0"><span id="espacio"></span>
  <div class="pantalla">
   <div class="hero">
    <p class="nuevo"><b>Nuevo</b>Hablá y se escribe solo, tus repos de GitHub en el Espacio y todo ordenado por tipo</p>
@@ -362,7 +418,9 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
  </div>
 </section>
 
-<section class="numeros" id="numeros" data-luz="noche" aria-label="Teire en números"><ul>
+<section class="numeros" id="numeros" data-luz="app" aria-label="Teire en números">
+ <div class="mira"><div><h2>Miralo en 38 segundos.</h2><p>De una idea a una web lista, en la misma lona.</p></div><div class="lado"><div class="cine" data-v="/assets/web/video/espacio-es.mp4"><img src="/assets/web/video/tapa-es.webp" width="1280" height="720" loading="lazy" alt="De una idea a una web lista, en la misma lona."></div><div class="bajov"><button class="oir" type="button"><span>Ver con sonido</span></button></div></div></div>
+<ul>
  <li><strong>+1.000</strong><span class="d">descargas desde octubre</span></li>
  <li><strong>3 / 5</strong><span class="d">Espacios propios (3 gratis, 5 con Premium)</span></li>
  <li><strong>4</strong><span class="d">sistemas: Windows, Linux, Android e iPhone</span></li>
@@ -370,7 +428,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
  <li><strong>En vivo</strong><span class="d">personas y agentes MCP en la misma lona</span></li>
 </ul></section>
 
-<section class="esc claro" id="agentes" data-esc data-luz="lila" data-quieto=".1">
+<section class="esc" id="agentes" data-esc data-luz="app" data-quieto=".1">
  <div class="pantalla">
   <div class="ag">
    <p class="rot">Agentes de IA en el Espacio</p>
@@ -430,7 +488,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
  </div>
 </section>
 
-<section class="esc" id="isla" data-esc data-luz="brasa" data-quieto=".3">
+<section class="esc" id="isla" data-esc data-luz="app" data-quieto=".3">
  <div class="pantalla">
   <div class="isla-t"><p class="rot">La isla · Windows y Linux</p><h2>Todo tu día y tus agentes, <em>arriba de tu pantalla.</em></h2><p class="sub">Vive quieta arriba mientras programás, estudiás o jugás. Pasás el mouse y se abre con lo que tus agentes necesitan, tus tareas, tu música y tus amigos, sin abrir Teire.</p>
    <ul class="chips"><li data-desde=".135" data-hasta=".34"><i class="ms" data-i="notifications_active"></i>Te necesitan</li><li data-desde=".34" data-hasta=".50"><i class="ms" data-i="smart_toy"></i>Agentes y chat</li><li data-desde=".50" data-hasta=".66"><i class="ms" data-i="calendar_today"></i>Tu día y hábitos</li><li data-desde=".66" data-hasta=".83"><i class="ms" data-i="music_note"></i>Música con letra</li><li data-desde=".83" data-hasta="2"><i class="ms" data-i="timer"></i>Foco, Escenas y Guardar</li></ul></div>
@@ -463,7 +521,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
   <div class="carta2"><p>Pepi vive en tu isla y en tu Inicio. Festeja cuando terminás algo, se concentra cuando empezás un Foco, se asombra si te escribe un amigo y se duerme cuando no estás. No regaña y lo apagás cuando quieras.</p><small>Pepi IA (la asistente por voz y texto) por ahora funciona solo en español.</small></div>
  </div>
 </section>
-<div id="dia"><section class="dia" data-luz="noche" aria-label="Tu día">
+<div id="dia"><section class="dia" data-luz="app" aria-label="Tu día">
  <article><div class="dv" style="--f:var(--menta)"><div class="sem"><i></i><i style="--t:22%;--co:#5FD4A0"></i><i></i><i style="--t:10%;--co:#D9523C"></i><i style="--t:48%;--co:#5FD4A0"></i><i></i><i style="--t:30%;--co:#D99A1C"></i></div><p>🔥 12 días</p></div><h3>Tareas, calendario y hábitos</h3><p>Mes, semana, agenda, recordatorios que avisan con la app cerrada y hasta 8 hábitos con racha.</p></article>
  <article><div class="dv" style="--f:var(--celeste)"><div class="lt ok"><i></i><span>Pan y café</span></div><div class="lt ok"><i></i><span>Entradas del sábado</span></div><div class="lt"><i></i><span>Regalo para Lu</span></div></div><h3>Listas y chats con amigos</h3><p>Listas compartidas donde ves quién tilda cada cosa al instante, grupos y notas compartidas.</p></article>
  <article><div class="dv" style="--f:var(--lila)"><div class="pines"><i></i><i></i><i></i><i></i></div><p class="cen">🔒 cifrada en tu equipo</p></div><h3>Notas con PIN y sin internet</h3><p>Tus notas protegidas se cifran en tu equipo: nadie más las lee. Y todo anda offline y sincroniza al volver.</p></article>
@@ -479,8 +537,8 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
   <div><h3>Con o sin cuenta</h3><p>Sin cuenta queda todo local en tu equipo. Con cuenta sincronizás y compartís cuando vos quieras.</p></div>
  </div>
  <div class="pre">
-  <div class="pre-h"><p class="rot">Premium · opcional</p><h2>Vestí a Pepi.<br>Y andá <em>a dormir.</em></h2><p class="sub">Dos cosas nuevas para quien quiere más: un Pepi con tu estilo y agentes que trabajan de noche.</p></div>
-  <article class="pan ropa"><p class="rot">Guardarropa de Pepi</p><h3>11 prendas y 12 outfits en 3D.</h3><p class="tx">Elegís el look y Pepi lo lleva puesto en la isla y en el Inicio. El gorrito de Navidad es para todos.</p>
+  <div class="pre-h"><p class="rot con-sello"><span class="sello"><i aria-hidden="true"></i><b>Premium</b></span>opcional</p><h2>Vestí a Pepi.<br>Y andá <em>a dormir.</em></h2><p class="sub">El Guardarropa de Pepi y el Turno noche vienen con Teire Premium. Es opcional: todo lo esencial sigue siendo gratis.</p></div>
+  <article class="pan ropa"><p class="rot con-sello">Guardarropa de Pepi <span class="sello mini"><i aria-hidden="true"></i><b>Premium</b></span></p><h3>11 prendas y 12 outfits en 3D.</h3><p class="tx">Con Premium elegís el look y Pepi lo lleva puesto en la isla y en el Inicio. El gorrito de Navidad es para todos.</p>
    <div class="perch" data-3d="{{ROPA3D}}">
     <img src="/img/ropa/navidad.webp" width="640" height="640" loading="lazy" decoding="async" alt="Pepi con el gorrito rojo de Navidad">
     <img src="/img/ropa/oversize.webp" width="640" height="640" loading="lazy" decoding="async" alt="Pepi con gorro de lana y buzo gris oversize" class="on">
@@ -489,14 +547,14 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
     <img src="/img/ropa/trap.webp" width="640" height="640" loading="lazy" decoding="async" alt="Pepi con gorra negra, lentes oscuros y cadena dorada">
     <img src="/img/ropa/traje.webp" width="640" height="640" loading="lazy" decoding="async" alt="Pepi con saco azul y corbata rosa">
    </div><div class="looks" role="group" aria-label="Probale un look"><button type="button" aria-pressed="false">Navidad</button><button type="button" aria-pressed="true">Oversize</button><button type="button" aria-pressed="false">Universitaria</button><button type="button" aria-pressed="false">Puffer</button><button type="button" aria-pressed="false">Trap</button><button type="button" aria-pressed="false">Traje</button></div></article>
-  <article class="pan noche"><p class="rot">Turno noche</p><h3>Tus agentes trabajan mientras dormís.</h3><p class="tx">Dejás tarjetas en fila y tus agentes las hacen de a una. A la mañana aprobás o devolvés cada una.</p>
+  <article class="pan noche"><p class="rot con-sello">Turno noche <span class="sello mini"><i aria-hidden="true"></i><b>Premium</b></span></p><h3>Tus agentes trabajan mientras dormís.</h3><p class="tx">Con Premium dejás tarjetas en fila y tus agentes las hacen de a una. A la mañana aprobás o devolvés cada una.</p>
    <ul class="fila-n"><li class="ok"><i></i>Ordenar las fotos del viaje<small>Lista</small></li><li class="ok"><i></i>Corregir el menú en el celular<small>Lista</small></li><li class="va"><i></i>Escribir las preguntas frecuentes<small>La está haciendo</small></li><li><i></i>Comparar tres hoteles<small>Sin empezar</small></li></ul>
    <div class="manana"><div><b>Buen día</b><span>Así quedó tu noche</span></div><div><em>Aprobar</em><em>Devolver</em></div></div>
-   <p class="letra-n">Una noche de prueba gratis; después, con Premium. Se arma en la compu, que tiene que quedar prendida con Teire y las charlas de tus agentes abiertas. Usa el plan de cada agente.</p></article>
-  <div class="prem"><div><h3>Todo lo esencial viene gratis.</h3><p>Gratis ya tenés 3 Espacios propios, la isla, agentes de IA, hábitos y listas compartidas. Premium suma espacio extra, personalización y ayuda a que Teire siga creciendo.</p></div><ul><li>5 Espacios propios en vez de 3</li><li>Temas para la app (o armás el tuyo: elegís una combinación, le cambiás los colores y listo) y colores con vidrio para la isla</li><li>60 pedidos por día a Pepi IA, en vez de 20</li></ul></div>
+   <p class="letra-n">La primera noche es gratis, para que lo pruebes. Se arma en la compu, que tiene que quedar prendida con Teire y las charlas de tus agentes abiertas. Usa el plan de cada agente.</p></article>
+  <div class="prem"><div><h3>Todo lo esencial viene gratis.</h3><p>Gratis ya tenés 3 Espacios propios, la isla, agentes de IA, hábitos y listas compartidas. Premium suma todo lo de esta lista y ayuda a que Teire siga creciendo.</p></div><div><span class="sello"><i aria-hidden="true"></i><b>Premium</b></span><ul><li>Guardarropa de Pepi: 11 prendas y 12 outfits en 3D</li><li>Turno noche: tus agentes trabajan mientras dormís</li><li>5 Espacios propios en vez de 3</li><li>Temas para la app (o armás el tuyo: elegís una combinación, le cambiás los colores y listo) y colores con vidrio para la isla</li><li>60 pedidos por día a Pepi IA, en vez de 20</li></ul></div></div>
  </div></section>
 
-<section class="desc claro" id="descargar" data-luz="amarillo">
+<section class="desc" id="descargar" data-luz="app">
  <p class="rot">Descargar</p><h2>Bajala <em>gratis.</em></h2><p class="sub">Se actualiza sola. Elegí tu sistema y armá tu primer Espacio en un minuto.</p>
  <div class="sis">
   <article style="--f:#BFE5D0"><h3>Windows</h3><p>10 y 11 · con la isla y puente MCP</p><a class="btn v" href="https://github.com/codewtato/teire-descargas/releases/latest" data-buscar="setup.exe">Descargar .exe</a></article>
@@ -507,7 +565,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:
  <p class="nota-win">Si Windows muestra un aviso al instalar, tocá «Más información» y «Ejecutar de todas formas»: el instalador todavía no tiene firma paga.</p>
 </section>
 
-<section class="faq claro" id="preguntas" data-luz="crema">
+<section class="faq" id="preguntas" data-luz="app">
  <div><p class="rot">Preguntas frecuentes</p><h2>Lo que más <em>nos preguntan.</em></h2></div>
  <div>
 {{FAQ}}

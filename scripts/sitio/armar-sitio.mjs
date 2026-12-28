@@ -47,45 +47,38 @@ const TEXTOS = {
 // ---------------------------------------------------------------- preguntas frecuentes (página, buscadores y botón Preguntá)
 // k = palabras que el botón Preguntá busca en lo que escribe la persona (en los dos idiomas).
 const FAQ = [
-    { k: ["espacio", "lona", "cuantos", "tres", "cinco", "kanban", "flecha", "space", "canvas", "how many", "board", "arrow"],
-      q: { es: "¿Qué es un Espacio y cuántos puedo crear gratis?", en: "What is a Space, and how many can I create for free?" },
-      a: { es: "Un Espacio es una lona sin bordes para organizar proyectos, estudios o viajes con notas, tableros kanban, bocetos HTML, documentos, gráficos, archivos y flechas con texto, junto con personas y agentes de IA en vivo. Con tu cuenta gratis podés crear hasta 3 Espacios propios (5 con Premium) y entrar sin límite a todos los que te compartan. En la compu podés tener dos abiertos a la vez, cada uno con su chat.", en: "A Space is a borderless canvas to organize projects, study work or trips with notes, kanban boards, HTML sketches, docs, charts, files and labeled arrows, live with people and AI agents. With a free account you can create up to 3 Spaces of your own (5 with Premium) and join as many shared Spaces as people invite you to. On your computer you can keep two open at once, each with its own chat." } },
-    { k: ["invitar", "link", "24", "whatsapp", "sin cuenta", "invitado", "invite", "guest", "without account"],
-      q: { es: "¿Cómo invito a alguien que no usa Teire?", en: "How do I invite someone who doesn't use Teire?" },
-      a: { es: "Adentro del Espacio tocás Compartir y creás un link de 24 horas (para mirar o para editar). Quien lo abra entra directo desde el navegador, sin crearse cuenta ni instalar nada, y podés cerrar el link cuando quieras.", en: "Inside your Space tap Share and create a 24-hour link (view-only or can edit). Anyone who opens it joins straight from their browser without creating an account or installing anything, and you can close the link whenever you want." } },
-    { k: ["agente", "ia", "mcp", "claude", "codex", "antigravity", "grok", "cursor", "gemini", "jefe", "rol", "repartir", "permiso", "te necesitan", "agent", "ai", "chief", "role", "split", "permission", "needs you"],
-      q: { es: "¿Cómo trabajan los agentes de IA dentro de un Espacio?", en: "How do AI agents work inside a Space?" },
-      a: { es: "Desde Ajustes → Agentes de IA activás el puente local MCP y copiás el comando listo para Claude Code, Codex, Antigravity, Gemini, Grok o Cursor. Entran con el logo de su empresa, leen la Guía del Espacio, reciben roles (como Jefe, Diseño o Revisión), proponen cómo repartirse las tarjetas según el plan que les queda, hacen preguntas con botones en «Te necesitan» y hasta podés aprobar permisos de Claude Code desde Teire.", en: "From Settings → AI agents you turn on the local MCP bridge and copy the ready-made command for Claude Code, Codex, Antigravity, Gemini, Grok or Cursor. They join with their company logo, read the Space Guide, take roles (like Chief, Design or Review), propose how to split kanban cards based on remaining plan quota, ask button questions in “Needs you”, and even let you approve Claude Code permissions right from Teire." } },
-    { k: ["turno", "noche", "dormir", "mientras duermo", "night", "shift", "sleep", "overnight"],
-      q: { es: "¿Mis agentes pueden trabajar mientras duermo?", en: "Can my agents work while I sleep?" },
-      a: { es: "Sí, con el Turno noche. Elegís las tarjetas, qué agentes trabajan, hasta qué hora y cuánto de su plan pueden usar. Las hacen de a una y a la mañana aprobás o devolvés cada una. Se arma en la compu, que tiene que quedar prendida con Teire y las charlas de tus agentes abiertas. Tenés una noche de prueba gratis y después va con Premium.", en: "Yes, with Night shift. You pick the cards, which agents work, until what time and how much of their plan they can use. They work through them one by one, and in the morning you approve each one or send it back. You set it up on your computer, which has to stay on with Teire and your agents' chats open. You get one free trial night, and after that it comes with Premium." } },
-    { k: ["gratis", "cuesta", "precio", "pagar", "premium", "free", "cost", "price", "pay"],
-      q: { es: "¿Teire es gratis? ¿Qué suma Premium?", en: "Is Teire free? What does Premium add?" },
-      a: { es: "Sí, todo lo esencial viene gratis: 3 Espacios propios, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. Teire Premium es opcional y suma el Turno noche (tus agentes hacen las tarjetas que dejás en fila mientras dormís), el Guardarropa de Pepi, con 11 prendas y 12 outfits en 3D, 5 Espacios propios en vez de 3, temas para toda la app (o armás el tuyo con tus colores), colores con vidrio para la isla y 60 pedidos por día a Pepi IA en vez de 20.", en: "Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Teire Premium is optional and adds Night shift (your agents work through the cards you line up while you sleep), Pip's wardrobe, with 11 pieces and 12 outfits in 3D, 5 Spaces of your own instead of 3, themes for the whole app (or build your own from your colors), color and glass styles for the island, and 60 daily Pip AI requests instead of 20." } },
-    { k: ["isla", "linux", "fedora", "gnome", "celular", "android", "pantalla completa", "island", "phone", "fullscreen"],
-      q: { es: "¿La isla anda en Linux y cómo se ve el Espacio en el celular?", en: "Does the island work on Linux, and how do Spaces look on phones?" },
-      a: { es: "La isla funciona en Windows y en Linux (probada en Fedora con GNOME), con cuenta. En Android e iPhone tenés toda la app y el Espacio abre a pantalla completa para moverte con un dedo, hacer zoom con dos y contestar a tus agentes al paso.", en: "The island works on Windows and Linux (tested on Fedora with GNOME), with an account. On Android and iPhone you get the full app and Spaces open full-screen so you can pan with one finger, pinch to zoom, and reply to your agents on the go." } },
-    { k: ["escena", "pestaña", "personalizar", "elegir", "comando", "scene", "tabs", "customize", "choose", "command"],
-      q: { es: "¿Puedo elegir qué pestañas muestra la isla y armar Escenas?", en: "Can I choose which tabs the island shows and build Scenes?" },
-      a: { es: "Sí. Con el botón de ajustes de la isla prendés y apagás las pestañas que quieras («Te necesitan», Agentes, Hoy, Música con letra, Foco, Amigos, Notas, Guardados o Apps). En Apps armás tus Escenas para abrir varias aplicaciones con un toque, y el campo de notas funciona como barra de comandos.", en: "Yes. With the island's settings button you turn tabs on and off (“Needs you”, Agents, Today, Music with lyrics, Focus, Friends, Notes, Saved or Apps). In Apps you build Scenes to launch several apps in one tap, and the notes field works as a command bar." } },
-    { k: ["cuenta", "registr", "login", "entrar", "sin internet", "offline", "account", "sign", "register"],
-      q: { es: "¿Necesito una cuenta o internet para usar Teire?", en: "Do I need an account or internet to use Teire?" },
-      a: { es: "No. Sin cuenta tus notas y tareas quedan solo en tu equipo y funcionan sin internet. Con cuenta (correo, Google, Discord o GitHub) sincronizás entre tus dispositivos, usás la isla y compartís Espacios y listas. Si se te corta internet en un Espacio, lo que hacés queda en tu equipo y se sube solo cuando vuelve.", en: "No. Without an account your notes and tasks stay on your device only and work offline. With an account (email, Google, Discord or GitHub) you sync across devices, use the island, and share Spaces and lists. If you lose your connection in a Space, what you do stays on your device and syncs on its own once you're back online." } },
-    { k: ["hábito", "habito", "racha", "habit", "streak"],
-      q: { es: "¿Teire tiene hábitos y rachas?", en: "Does Teire have habits and streaks?" },
-      a: { es: "Sí. Sumás hasta 8 hábitos (agua, caminar, leer o los tuyos), los tildás una vez por día y Teire cuenta tu racha de días seguidos. Si le ponés una hora, te avisa en la isla con «Hecho» o «En 30 min»; sin isla, con un aviso de la app.", en: "Yes. You add up to 8 habits (water, walking, reading or your own), check each one once a day and Teire counts your streak of days in a row. If you set a time, it nudges you on the island with “Done” or “In 30 min”; without the island, with an in-app alert." } },
-    { k: ["datos", "privacidad", "publicidad", "analitic", "pin", "historial", "borr", "deshacer", "ctrl z", "data", "privacy", "ads", "track", "history", "delete", "undo"],
-      q: { es: "¿Qué hacen con mis datos y qué pasa si se borra algo en un Espacio?", en: "What do you do with my data, and what if something gets deleted in a Space?" },
-      a: { es: "No mostramos publicidad, no usamos analíticas ni vendemos datos, y las notas con PIN se cifran en tu equipo antes de subirse. Adentro de un Espacio, Ctrl + Z deshace solo lo tuyo, clic derecho muestra quién hizo cada cosa y el historial guarda 14 días para recuperar elementos borrados o volver el Espacio atrás.", en: "We don't show ads, use analytics or sell data, and PIN notes are encrypted on your device before upload. Inside a Space, Ctrl + Z only undoes your own actions, right-click shows who made each item, and 14-day history lets you restore deleted items or roll the Space back." } },
-    { k: ["iphone", "ios", "apple", "ipad", "sin instalar", "navegador", "safari", "browser"],
-      q: { es: "¿Puedo usarla en el iPhone o sin instalar nada?", en: "Can I use it on iPhone, or without installing anything?" },
-      a: { es: "Sí. Abrí useteire.app/app en Safari y agregala a la pantalla de inicio: queda con su ícono como cualquier app y el Espacio funciona a pantalla completa. También anda en cualquier navegador de escritorio.", en: "Yes. Open useteire.app/app in Safari and add it to your home screen: it gets its own icon like any app and Spaces work full-screen. It also works in any desktop browser." } },
-    { k: ["advertencia", "aviso", "windows protegi", "smartscreen", "virus", "firma", "warning", "protected your pc", "signature"],
-      q: { es: "¿Por qué Windows muestra un aviso al instalar?", en: "Why does Windows show a warning when installing?" },
-      a: { es: "Porque el instalador todavía no tiene una firma de código paga y Windows advierte en apps nuevas. No significa que tenga un virus: tocá «Más información» y después «Ejecutar de todas formas».", en: "Because the installer doesn't have a paid code signature yet and Windows warns on newer apps. It doesn't mean it has a virus: click “More info” and then “Run anyway”." } },
-    { k: ["ingles", "english", "idioma", "language", "voz", "voice", "oye teire", "teire ia", "teire ai", "pepi ia", "pip ai", "pepi", "pip"],
-      q: { es: "¿Teire está en inglés? ¿Y Pepi IA?", en: "Is Teire available in English? What about Pip AI?" },
-      a: { es: "Toda la app, los Espacios y la isla están en español y en inglés (Pepi se llama Pip en inglés). Pepi IA, la asistente por voz y órdenes «Oye Teire», por ahora funciona solo en español.", en: "The whole app, Spaces and the island are in Spanish and English (Pepi is called Pip in English). Pip AI, the “Oye Teire” voice and command assistant, works in Spanish only for now." } },
+    {
+        q: { es: "¿Qué es un Espacio?", en: "What is a Space?" },
+        a: { es: "Una lona sin bordes para organizar proyectos, estudios o viajes con notas, tableros kanban, documentos, bocetos HTML, gráficos y flechas, junto con tu gente y tus agentes de IA en vivo. Gratis podés crear hasta 3 Espacios propios (5 con Premium) y entrar sin límite a los que te compartan.", en: "A borderless canvas to organize projects, study work or trips with notes, kanban boards, docs, HTML sketches, charts and arrows, live with your people and your AI agents. For free you can create up to 3 Spaces of your own (5 with Premium) and join as many shared Spaces as you like." },
+    },
+    {
+        q: { es: "¿Cómo invito a alguien que no usa Teire?", en: "How do I invite someone who doesn't use Teire?" },
+        a: { es: "Adentro del Espacio tocás Compartir y creás un link de 24 horas, para mirar o para editar. Quien lo abra entra directo desde el navegador, sin crearse cuenta ni instalar nada, y podés cerrar el link cuando quieras.", en: "Inside your Space tap Share and create a 24-hour link, to view or to edit. Anyone who opens it joins straight from their browser without creating an account or installing anything, and you can close the link whenever you want." },
+    },
+    {
+        q: { es: "¿Cómo trabajan los agentes de IA en un Espacio?", en: "How do AI agents work in a Space?" },
+        a: { es: "Desde Ajustes → Agentes de IA activás el puente local MCP y copiás el comando listo para Claude Code, Codex, Antigravity, Gemini, Grok o Cursor. Entran al Espacio, leen su Guía, se reparten las tarjetas y te preguntan con botones cuando necesitan una decisión tuya.", en: "From Settings → AI agents you turn on the local MCP bridge and copy the ready-made command for Claude Code, Codex, Antigravity, Gemini, Grok or Cursor. They join the Space, read its Guide, split the cards and ask you with buttons when they need a decision from you." },
+    },
+    {
+        q: { es: "¿Teire gasta tokens?", en: "Does Teire use tokens?" },
+        a: { es: "Teire no: las notas, los tableros, la isla y el chat con tu gente funcionan sin gastar tokens. Los que usan tokens son tus agentes, del plan que ya tenés, cuando leen o escriben. Por eso Teire les hace leer lo menos posible: un Espacio grande les llega en resumen (en uno nuestro, 93 % menos texto), los cambios en un tablero vuelven en una línea y cada mensaje despierta solo al agente que corresponde.", en: "Teire doesn't: notes, boards, the island and the chat with your people work without spending tokens. The ones that use tokens are your agents, from the plan you already have, when they read or write. That's why Teire makes them read as little as possible: a big Space reaches them as a summary (93% less text in one of ours), board changes come back as one line, and each message wakes only the right agent." },
+    },
+    {
+        q: { es: "¿Teire es gratis? ¿Qué suma Premium?", en: "Is Teire free? What does Premium add?" },
+        a: { es: "Sí, todo lo esencial es gratis: 3 Espacios propios, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. Premium es opcional y suma el Turno noche (tus agentes hacen las tarjetas que dejás en fila mientras dormís), el Guardarropa de Pepi, 5 Espacios propios, temas para toda la app y 60 pedidos por día a Pepi IA en vez de 20.", en: "Yes, everything essential is free: 3 Spaces of your own, AI agents, the island, tasks, calendar, habits and shared lists. Premium is optional and adds Night shift (your agents work through the cards you line up while you sleep), Pip's wardrobe, 5 Spaces of your own, themes for the whole app and 60 daily Pip AI requests instead of 20." },
+    },
+    {
+        q: { es: "¿En qué dispositivos anda?", en: "Which devices does it work on?" },
+        a: { es: "En Windows y Linux, con la isla arriba de la pantalla. En Android con su app. En iPhone, abrís useteire.app/app en Safari y la agregás a la pantalla de inicio. También anda en cualquier navegador, sin instalar nada. Está en español y en inglés; Pepi IA, por ahora, solo en español.", en: "Windows and Linux, with the island at the top of your screen. Android with its own app. On iPhone, open useteire.app/app in Safari and add it to your Home Screen. It also works in any browser, with nothing to install. It's in English and Spanish; Pip AI is Spanish only for now." },
+    },
+    {
+        q: { es: "¿Necesito una cuenta o internet?", en: "Do I need an account or internet?" },
+        a: { es: "No. Sin cuenta, tus notas y tareas quedan solo en tu equipo y funcionan sin internet. Con cuenta (correo, Google, Discord o GitHub) sincronizás entre tus dispositivos, usás la isla y compartís Espacios y listas. Si se corta internet, lo que hacés se sube solo cuando vuelve.", en: "No. Without an account your notes and tasks stay on your device only and work offline. With an account (email, Google, Discord or GitHub) you sync across devices, use the island, and share Spaces and lists. If you lose your connection, what you do syncs on its own once you're back online." },
+    },
+    {
+        q: { es: "¿Qué hacen con mis datos?", en: "What do you do with my data?" },
+        a: { es: "No mostramos publicidad, no usamos analíticas ni vendemos datos, y las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado.", en: "We show no ads, use no analytics and sell no data, and PIN notes are encrypted on your device before they sync. In a Space you can undo your own changes with Ctrl + Z, and history keeps 14 days so you can recover what was deleted." },
+    },
 ];
 
 // ---------------------------------------------------------------- utilidades
@@ -183,8 +176,8 @@ const head = (L) => {
         `<link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">`,
         `<link rel="icon" href="/img/icono-32.png?v=2" type="image/png" sizes="32x32">`,
         `<link rel="apple-touch-icon" href="/img/icono-180.png?v=2">`,
-        `<link rel="preload" href="/assets/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`,
-        `<link rel="preload" href="/assets/fuentes/playfair-display-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>`,
+        `<link rel="preload" href="/assets/fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`,
+        `<link rel="preload" href="/assets/fuentes/geist-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>`,
         ir,
         `<script type="application/ld+json">\n${JSON.stringify(datos, null, 2).replace(/</g, "\\u003c")}\n</script>`,
     ].filter(Boolean).join("\n");
@@ -198,6 +191,8 @@ const conMarca = (ruta) => `/assets/${ruta}?v=${createHash("sha256").update(read
 const letra = (familia, estilo, peso, archivo, muestra = "swap") =>
     `@font-face{font-family:'${familia}';font-style:${estilo};font-weight:${peso};font-display:${muestra};src:url(/assets/fuentes/${archivo}.woff2) format('woff2')}`;
 const FUENTES = [
+    letra("Geist", "normal", "100 900", "geist-latin-wght-normal"),
+    letra("Geist", "italic", "100 900", "geist-latin-wght-italic"),
     letra("Playfair Display", "normal", "600", "playfair-display-latin-600-normal"),
     letra("Playfair Display", "italic", "600 700", "playfair-display-latin-600-italic"),
     letra("Playfair Display", "normal", "700", "playfair-display-latin-700-normal"),
@@ -207,7 +202,7 @@ const FUENTES = [
 const LOGO = `<svg viewBox="5 4.5 90 90" aria-hidden="true"><path fill="currentColor" d="M48.44 7.79Q50 6.89 51.56 7.79L83.28 26.1Q84.84 27 83.28 27.9L51.56 46.21Q50 47.11 48.44 46.21L16.72 27.9Q15.16 27 16.72 26.1ZM85.78 32.23Q87.34 31.33 87.34 33.13L87.34 69.76Q87.34 71.56 85.78 72.46L54.06 90.77Q52.5 91.67 52.5 89.87L52.5 53.24Q52.5 51.44 54.06 50.54ZM12.66 33.13Q12.66 31.33 14.22 32.23L26.42 39.27Q27.98 40.17 27.98 41.97L27.98 78.6Q27.98 80.4 26.42 79.5L14.22 72.46Q12.66 71.56 12.66 69.76ZM32.98 44.86Q32.98 43.06 34.54 43.96L45.94 50.54Q47.5 51.44 47.5 53.24L47.5 68.25Q47.5 70.05 45.94 69.15L34.54 62.57Q32.98 61.67 32.98 59.87Z"/></svg>`;
 const cara = (k) => `<i class="ia ia-${k}" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-${k === "gemini" ? "google" : k}"/></svg></i>`;
 const CARAS_CSS = ".ia{display:inline-grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:32%;font-style:normal;vertical-align:-.45em}.ia svg{width:72%;height:72%;display:block}.ia-claude{background:#D97757}.ia-google{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.ia-gemini{background:#0E1530;box-shadow:inset 0 0 0 1px rgba(140,170,255,.35)}.ia-openai,.ia-grok,.ia-cursor{background:#0D0D0F;box-shadow:inset 0 0 0 1px #3A3A42}";
-const GUIONES = ["pepi-web.js", "web/pepi3d.js", "web/gota.js", "web/sonidos.js", "web/portada.js"];
+const GUIONES = ["pepi-web.js", "web/pepi3d.js", "web/gota.js", "web/sonidos.js", "web/portada.js", "web/video.js"];
 // Cada página en español tiene su par en inglés.
 const PARES = {
     "/iphone/": "/en/iphone/", "/extension/": "/en/extension/", "/alternativa-google-keep/": "/en/google-keep-alternative/", "/notas-compartidas/": "/en/shared-notes/",
@@ -220,6 +215,12 @@ const conAire = (html) => {
     return html.replace(/<h[12]\b[^>]*>.*?<\/h[12]>|<div class="pal-p".*?<\/div>/g, r).replace(/(<article class="uso.*?)(<h3>.*?<\/h3>)/gs, (_, a, b) => a + r(b));
 };
 
+// Cada «Premium» suelto en un texto lleva el degradé del sello (los que ya están dentro del sello quedan como están).
+const conDegrade = (html) => {
+    const partes = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>)/g);
+    return partes.map((p, i) => (p.startsWith("<") || partes[i - 1] === "<b>" ? p : p.replace(/\bPremium\b/g, '<span class="pm">Premium</span>'))).join("");
+};
+
 // ---------------------------------------------------------------- armado
 const armar = (L) => {
     let html = plantilla.replace(/\{\{ia:(\w+)\}\}/g, (_, k) => cara(k));
@@ -227,10 +228,12 @@ const armar = (L) => {
         html = traducir(html);
         // Esta frase se prende palabra por palabra: va entera.
         html = html.replace(/(<h2 id="frase">).*?(<\/h2>)/s, (_, a, b) => a + ["Your", "stuff", "is", "<em>yours,</em>", "and", "what", "matters", "is", "<em>free.</em>"].map((x) => `<span>${x}</span>`).join(" ") + b);
+        // El video y su foto tienen una versión por idioma.
+        html = html.replaceAll("/video/espacio-es.mp4", "/video/espacio-en.mp4").replaceAll("/video/tapa-es.webp", "/video/tapa-en.webp");
         for (const [es, en] of Object.entries(PARES)) html = html.replaceAll(`href="${es}"`, `href="${en}"`);
     }
-    const faqHtml = FAQ.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q[L])}</summary><p>${esc(f.a[L])}</p></details>`).join("\n");
-    return conAire(html)
+    const faqHtml = FAQ.map((f, i) => `<details${i === 0 ? " open" : ""}><summary><span>${conDegrade(esc(f.q[L]))}</span></summary><p>${conDegrade(esc(f.a[L]))}</p></details>`).join("\n");
+    return conDegrade(conAire(html))
         .replaceAll("{{T}}", LOGO)
         .replace("{{HEAD}}", () => head(L))
         .replace("{{LANG}}", L)

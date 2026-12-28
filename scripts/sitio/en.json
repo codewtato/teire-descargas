@@ -383,6 +383,13 @@
   "Las notas con PIN se cifran antes de salir de tu dispositivo. Sin tu PIN, ni nosotros las podemos abrir.": "PIN notes are encrypted before leaving your device. Without your PIN, not even we can open them.",
   "Con o sin cuenta": "With or without an account",
   "Sin cuenta queda todo local en tu equipo. Con cuenta sincronizás y compartís cuando vos quieras.": "Without an account everything stays local on your device. With an account you sync and share whenever you choose.",
+  "El Guardarropa de Pepi y el Turno noche vienen con Teire Premium. Es opcional: todo lo esencial sigue siendo gratis.": "Pip's wardrobe and Night shift come with Teire Premium. It's optional: everything essential stays free.",
+  "Con Premium elegís el look y Pepi lo lleva puesto en la isla y en el Inicio. El gorrito de Navidad es para todos.": "With Premium you pick a look and Pip wears it on the island and on Home. The Christmas hat is for everyone.",
+  "Con Premium dejás tarjetas en fila y tus agentes las hacen de a una. A la mañana aprobás o devolvés cada una.": "With Premium you line up cards and your agents work through them one by one. In the morning you approve each one or send it back.",
+  "La primera noche es gratis, para que lo pruebes. Se arma en la compu, que tiene que quedar prendida con Teire y las charlas de tus agentes abiertas. Usa el plan de cada agente.": "The first night is free, so you can try it. You set it up on your computer, which has to stay on with Teire and your agents' chats open. It uses each agent's own plan.",
+  "Gratis ya tenés 3 Espacios propios, la isla, agentes de IA, hábitos y listas compartidas. Premium suma todo lo de esta lista y ayuda a que Teire siga creciendo.": "For free you already get 3 Spaces of your own, the island, AI agents, habits and shared lists. Premium adds everything on this list and helps Teire keep growing.",
+  "Guardarropa de Pepi: 11 prendas y 12 outfits en 3D": "Pip's wardrobe: 11 pieces and 12 outfits in 3D",
+  "Turno noche: tus agentes trabajan mientras dormís": "Night shift: your agents work while you sleep",
   "Premium · opcional": "Premium · optional",
   "Todo lo esencial viene gratis.": "Everything essential comes free.",
   "Gratis ya tenés 3 Espacios propios, la isla, agentes de IA, hábitos y listas compartidas. Premium suma espacio extra, personalización y ayuda a que Teire siga creciendo.": "For free you already get 3 Spaces of your own, the island, AI agents, habits and shared lists. Premium adds extra room, customization, and helps Teire keep growing.",
@@ -571,5 +578,9 @@
   "Pepi con campera puffer negra y lentes oscuros": "Pip in a black puffer jacket and dark glasses",
   "Pepi con gorra negra, lentes oscuros y cadena dorada": "Pip in a black cap, dark glasses and a gold chain",
   "Traje": "Suit",
-  "Pepi con saco azul y corbata rosa": "Pip in a blue blazer and a pink tie"
+  "Pepi con saco azul y corbata rosa": "Pip in a blue blazer and a pink tie",
+  "Miralo en 38 segundos.": "Watch it in 38 seconds.",
+  "De una idea a una web lista, en la misma lona.": "From an idea to a finished website, on the same canvas.",
+  "Ver con sonido": "Watch with sound",
+  "opcional": "optional"
 }
