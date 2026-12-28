@@ -1,0 +1,2 @@
+# Van firmados: si git cambia un salto de linea, la firma deja de valer.
+docs/pantallas/** -text
