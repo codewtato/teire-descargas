@@ -456,7 +456,7 @@ Teire no: las notas, los tableros, la isla y el chat con tu gente funcionan sin 
 <details>
 <summary><b>¿Teire es gratis? ¿Qué suma Premium?</b></summary>
 
-Sí, todo lo esencial es gratis: 3 Espacios propios, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. Premium es opcional y suma el Turno noche (tus agentes hacen las tarjetas que dejás en fila mientras dormís), el Guardarropa de Pepi, 5 Espacios propios, temas para toda la app y 60 pedidos por día a Pepi IA en vez de 20.
+Sí, todo lo esencial es gratis: 3 Espacios propios, 3 clientes a los que mostrarles tu trabajo, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. Premium es opcional y suma el Turno noche (tus agentes hacen las tarjetas que dejás en fila mientras dormís), el Guardarropa de Pepi, 5 Espacios propios, hasta 10 clientes, temas para toda la app y 60 pedidos por día a Pepi IA en vez de 20.
 </details>
 
 <details>
