@@ -269,11 +269,12 @@ document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',(
 })();
 // Descargas: el botón grande reconoce tu sistema y baja directo el instalador de la última versión
 (function(){
- const EN=document.documentElement.lang==='en',R='https://github.com/codewtato/teire-descargas/releases',ua=navigator.userAgent,nombres={windows:'Windows',android:'Android',linux:'Linux'};
+ const EN=document.documentElement.lang==='en',R='https://github.com/codewtato/teire-descargas/releases',ua=navigator.userAgent,nombres={windows:'Windows',linux:'Linux'};
  const so=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'iphone':/android/i.test(ua)?'android':/windows/i.test(ua)?'windows':/linux|x11|cros/i.test(ua)?'linux':'otro';
  const bs=document.querySelectorAll('[data-descargar]');
  bs.forEach(b=>{if(so==='iphone'){b.textContent=EN?'Install on iPhone':'Instalar en iPhone';b.href=EN?'/en/iphone/':'/iphone/'}
-  else if(nombres[so]){b.textContent=(EN?'Download for ':'Descargar para ')+nombres[so];b.href=so==='android'?R+'/download/android/Teire.apk':R+'/latest'}
+  else if(so==='android'){b.textContent=EN?'Open on Android':'Abrir en Android';b.href='/app/'} // por ahora, en Android se usa como web
+  else if(nombres[so]){b.textContent=(EN?'Download for ':'Descargar para ')+nombres[so];b.href=R+'/latest'}
   else b.textContent=EN?'Download for free':'Descargar gratis'});
  fetch('https://api.github.com/repos/codewtato/teire-descargas/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(v=>{
   const de=f=>((v.assets||[]).find(a=>a.name.toLowerCase().endsWith(f))||{}).browser_download_url,mio=so==='windows'?de('setup.exe'):so==='linux'?de('.appimage'):'';

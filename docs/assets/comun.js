@@ -14,12 +14,13 @@
     : /linux|x11|cros/i.test(ua) ? "linux"
     : "otro";
   const NOMBRES = { windows: "Windows", android: "Android", linux: "Linux" };
-  const DIRECTO = { android: REPO + "/download/android/Teire.apk", iphone: "/iphone/" };
+  const DIRECTO = { android: "/app/", iphone: "/iphone/" };
   document.documentElement.dataset.so = so;
 
   document.querySelectorAll("[data-descargar]").forEach((boton) => {
     const texto = boton.querySelector("[data-texto]") || boton;
     if (so === "iphone") texto.textContent = "Instalar en iPhone";
+    else if (so === "android") texto.textContent = "Abrir en Android"; // por ahora, en Android se usa como web
     else if (NOMBRES[so]) texto.textContent = `Descargar para ${NOMBRES[so]}`;
     boton.href = DIRECTO[so] || REPO + "/latest";
   });

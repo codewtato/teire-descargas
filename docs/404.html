@@ -2,29 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>No encontramos esta página · Teire</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/teire.css">
-<style>
-.perdida { min-height: 70vh; display: grid; place-items: center; text-align: center; padding-block: 64px; }
-.perdida .orbe { width: 120px; height: 120px; margin: 0 auto 28px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #F4EFE6, #8FE3BC 40%, #1F9D6E); box-shadow: 0 24px 60px -10px rgba(95,212,160,.45); position: relative; }
-.perdida .orbe::before, .perdida .orbe::after { content: ""; position: absolute; top: 46px; width: 10px; height: 12px; border-radius: 50%; background: var(--tinta); }
-.perdida .orbe::before { left: 40px; } .perdida .orbe::after { right: 40px; }
-.perdida h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); }
-.perdida p { color: var(--gris); margin-top: 12px; }
-.perdida .boton { margin-top: 28px; }
-</style>
+<link rel="preload" href="/assets/fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/paginas.css?v=3">
 </head>
 <body>
-<main class="perdida ancho">
-  <div>
-    <div class="orbe" aria-hidden="true"></div>
-    <h1>Esta página no está.</h1>
-    <p>Capaz el link quedó viejo, o la isla se lo guardó en otro lado.</p>
-    <a class="boton descargar" href="/">Ir a Teire</a>
-  </div>
-</main>
+<header class="barra"><a class="logo" href="/" aria-label="Teire, inicio"><svg viewBox="5 4.5 90 90" aria-hidden="true"><path fill="currentColor" d="M48.44 7.79Q50 6.89 51.56 7.79L83.28 26.1Q84.84 27 83.28 27.9L51.56 46.21Q50 47.11 48.44 46.21L16.72 27.9Q15.16 27 16.72 26.1ZM85.78 32.23Q87.34 31.33 87.34 33.13L87.34 69.76Q87.34 71.56 85.78 72.46L54.06 90.77Q52.5 91.67 52.5 89.87L52.5 53.24Q52.5 51.44 54.06 50.54ZM12.66 33.13Q12.66 31.33 14.22 32.23L26.42 39.27Q27.98 40.17 27.98 41.97L27.98 78.6Q27.98 80.4 26.42 79.5L14.22 72.46Q12.66 71.56 12.66 69.76ZM32.98 44.86Q32.98 43.06 34.54 43.96L45.94 50.54Q47.5 51.44 47.5 53.24L47.5 68.25Q47.5 70.05 45.94 69.15L34.54 62.57Q32.98 61.67 32.98 59.87Z"/></svg>teire</a>
+<nav aria-label="Páginas"><a href="/#cosas">Lo tuyo</a><a href="/#agentes">Agentes</a><a href="/#video">Video</a><a href="/#preguntas">Preguntas</a></nav>
+<a id="idi" href="/en/" hreflang="en" lang="en" aria-label="Read in English">EN</a><a class="btn p" href="/#descargar">Descargar</a></header>
+<main class="sola"><svg class="caja" viewBox="0 0 100 100" fill="#151517" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round" aria-hidden="true"><path d="M50 48 14 28v42l36 21z"/><path d="M50 48l36-20v42L50 91z"/><path d="M14 28 50 8l36 20-36 20z" fill="#0B0B0C"/></svg><h1>Esta página no está.</h1><p>Capaz el link quedó viejo, o la isla se lo guardó en otro lado.</p><a class="btn p" href="/">Ir a Teire</a></main>
+<footer><span>© 2026 Teire</span><a href="/app/">Abrir en el navegador</a><a href="https://discord.gg/hpYhxMbStM">Discord</a><a href="/iphone/">iPhone</a><a href="/alternativa-google-keep/">Alternativa a Keep</a><a href="/notas-compartidas/">Notas compartidas</a><a href="/privacidad/">Privacidad</a><a href="/terminos/">Términos</a><a href="/arrepentimiento/">Arrepentimiento</a><a href="https://github.com/codewtato/teire-descargas/releases">Versiones anteriores</a><a href="https://github.com/codewtato/teire-descargas/issues">Reportar un problema</a></footer>
 </body>
 </html>

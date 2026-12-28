@@ -582,8 +582,8 @@ export const PAGINAS = [
 </ul>
 <div class="botones"><a class="btn p" href="{{home}}#descargar">Get Teire for free</a><a class="btn s" href="/app/">Use it in your browser</a></div>`]],
             ["donde", ["Dónde la podés usar", "Where you can use it"], [
-                `<p>Hay app para <strong>Windows, Android y Linux</strong>, se instala en <a href="{{pagina:iphone}}">iPhone desde Safari</a> y también funciona en el navegador. Con una cuenta gratis, tus notas se sincronizan entre todos tus dispositivos.</p>`,
-                `<p>There are apps for <strong>Windows, Android and Linux</strong>, it installs on <a href="{{pagina:iphone}}">iPhone from Safari</a> and it also works in the browser. With a free account, your notes sync across all your devices.</p>`]],
+                `<p>Hay app para <strong>Windows y Linux</strong>, se instala en <a href="{{pagina:iphone}}">iPhone desde Safari</a> y, por ahora, en Android desde Chrome. También funciona en cualquier navegador. Con una cuenta gratis, tus notas se sincronizan entre todos tus dispositivos.</p>`,
+                `<p>There are apps for <strong>Windows and Linux</strong>, it installs on <a href="{{pagina:iphone}}">iPhone from Safari</a> and, for now, on Android from Chrome. It also works in any browser. With a free account, your notes sync across all your devices.</p>`]],
             ["antes", ["Lo que tenés que saber antes de cambiarte", "What to know before you switch"], [
                 `<ul>
 <li><strong>Todavía no hay importador.</strong> Tus notas de Keep se pasan a mano, copiando y pegando. Si tenés cientos, arrancá con las que usás.</li>

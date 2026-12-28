@@ -2,67 +2,20 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Las Mesas ahora son Espacios · Teire</title>
 <meta name="description" content="Las Mesas de Teire ahora son Espacios.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../icono.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-<style>
-:root{--tinta:#0B0B0C;--superficie:#161618;--superficie-2:#1E1E21;--borde:#27272B;--crema:#F4EFE6;--brote:#5FD4A0;--sol:#FFC86B;--coral:#FF7A66;--gris:#9B9BA1}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{min-height:100vh;background:var(--tinta);color:var(--crema);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
-a{color:inherit}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:28px}
-.marca svg{width:30px;height:30px}
-.marca span{font-weight:700;font-size:24px;letter-spacing:-.045em}
-.tarjeta{width:100%;max-width:460px;background:var(--superficie);border:1px solid var(--borde);border-radius:24px;padding:28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.kicker{margin:0 0 14px;color:var(--brote);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.mesa{display:flex;align-items:center;gap:14px}
-.avatar{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--color,#9fdcc2);color:var(--tinta);font-weight:700;font-size:20px}
-h1{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(24px,6vw,30px);line-height:1.15}
-.quien{margin:4px 0 0;color:var(--gris);font-size:14px}
-.codigo-caja{margin:22px 0 0;padding:16px;border-radius:18px;background:var(--superficie-2);text-align:center}
-.codigo-caja small{display:block;color:var(--gris);font-size:12.5px}
-.codigo{display:block;margin-top:4px;font-family:ui-monospace,"Cascadia Mono",Menlo,monospace;font-size:clamp(24px,7vw,30px);font-weight:700;letter-spacing:.08em;user-select:all}
-.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible{outline:2px solid var(--brote);outline-offset:3px}
-.btn-brote{background:var(--brote);color:var(--tinta)}
-.btn-borde{background:transparent;border-color:var(--borde);color:var(--crema)}
-.btn-borde:hover{border-color:var(--brote)}
-.pasos{margin:24px 0 0;padding:0;list-style:none;counter-reset:paso;display:grid;gap:10px}
-.pasos li{counter-increment:paso;display:flex;gap:12px;align-items:flex-start;color:var(--gris);font-size:14.5px}
-.pasos li::before{content:counter(paso);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(95,212,160,.14);color:var(--brote);font-weight:700;font-size:13px}
-.pasos b{color:var(--crema);font-weight:600}
-.aviso{margin:18px 0 0;padding:12px 14px;border-radius:14px;font-size:14px}
-.aviso-error{background:rgba(255,122,102,.12);color:var(--coral)}
-.aviso-info{background:rgba(255,200,107,.1);color:var(--sol)}
-.copiado{min-height:20px;margin:8px 0 0;color:var(--brote);font-size:13px;text-align:center}
-.pie{margin-top:28px;color:var(--gris);font-size:13px;text-align:center}
-.pie em{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--brote)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
-</style>
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/assets/fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/paginas.css?v=3">
 </head>
 <body>
-<a class="marca" href="../" aria-label="Teire">
-  <svg viewBox="5 4.5 90 90" aria-hidden="true"><path fill="#F4EFE6" d="M48.44 7.79Q50 6.89 51.56 7.79L83.28 26.1Q84.84 27 83.28 27.9L51.56 46.21Q50 47.11 48.44 46.21L16.72 27.9Q15.16 27 16.72 26.1ZM85.78 32.23Q87.34 31.33 87.34 33.13L87.34 69.76Q87.34 71.56 85.78 72.46L54.06 90.77Q52.5 91.67 52.5 89.87L52.5 53.24Q52.5 51.44 54.06 50.54ZM12.66 33.13Q12.66 31.33 14.22 32.23L26.42 39.27Q27.98 40.17 27.98 41.97L27.98 78.6Q27.98 80.4 26.42 79.5L14.22 72.46Q12.66 71.56 12.66 69.76ZM32.98 44.86Q32.98 43.06 34.54 43.96L45.94 50.54Q47.5 51.44 47.5 53.24L47.5 68.25Q47.5 70.05 45.94 69.15L34.54 62.57Q32.98 61.67 32.98 59.87Z"/></svg>
-  <span>teire</span>
-</a>
-
-<main class="tarjeta">
-  <p class="kicker">Este link ya no sirve</p>
-  <h1 id="titulo">Las Mesas ahora son Espacios</h1>
-  <p class="pie">Pedile a quien te invitó un link nuevo. Los links de un Espacio se abren directo, sin cuenta.</p>
-  <a class="btn" href="../">Conocer Teire</a>
-</main>
-
-<p class="pie">Teire · <em>cuidá lo tuyo</em></p>
-
+<header class="barra"><a class="logo" href="/" aria-label="Teire, inicio"><svg viewBox="5 4.5 90 90" aria-hidden="true"><path fill="currentColor" d="M48.44 7.79Q50 6.89 51.56 7.79L83.28 26.1Q84.84 27 83.28 27.9L51.56 46.21Q50 47.11 48.44 46.21L16.72 27.9Q15.16 27 16.72 26.1ZM85.78 32.23Q87.34 31.33 87.34 33.13L87.34 69.76Q87.34 71.56 85.78 72.46L54.06 90.77Q52.5 91.67 52.5 89.87L52.5 53.24Q52.5 51.44 54.06 50.54ZM12.66 33.13Q12.66 31.33 14.22 32.23L26.42 39.27Q27.98 40.17 27.98 41.97L27.98 78.6Q27.98 80.4 26.42 79.5L14.22 72.46Q12.66 71.56 12.66 69.76ZM32.98 44.86Q32.98 43.06 34.54 43.96L45.94 50.54Q47.5 51.44 47.5 53.24L47.5 68.25Q47.5 70.05 45.94 69.15L34.54 62.57Q32.98 61.67 32.98 59.87Z"/></svg>teire</a>
+<nav aria-label="Páginas"><a href="/#cosas">Lo tuyo</a><a href="/#agentes">Agentes</a><a href="/#video">Video</a><a href="/#preguntas">Preguntas</a></nav>
+<a id="idi" href="/en/" hreflang="en" lang="en" aria-label="Read in English">EN</a><a class="btn p" href="/#descargar">Descargar</a></header>
+<main class="sola"><svg class="caja" viewBox="0 0 100 100" fill="#151517" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round" aria-hidden="true"><path d="M50 48 14 28v42l36 21z"/><path d="M50 48l36-20v42L50 91z"/><path d="M14 28 50 8l36 20-36 20z" fill="#0B0B0C"/></svg><h1>Las Mesas ahora son Espacios</h1><p>Este link ya no sirve. Pedile a quien te invitó un link nuevo. Los links de un Espacio se abren directo, sin cuenta.</p><a class="btn p" href="/">Conocer Teire</a></main>
+<footer><span>© 2026 Teire</span><a href="/app/">Abrir en el navegador</a><a href="https://discord.gg/hpYhxMbStM">Discord</a><a href="/iphone/">iPhone</a><a href="/alternativa-google-keep/">Alternativa a Keep</a><a href="/notas-compartidas/">Notas compartidas</a><a href="/privacidad/">Privacidad</a><a href="/terminos/">Términos</a><a href="/arrepentimiento/">Arrepentimiento</a><a href="https://github.com/codewtato/teire-descargas/releases">Versiones anteriores</a><a href="https://github.com/codewtato/teire-descargas/issues">Reportar un problema</a></footer>
 </body>
 </html>

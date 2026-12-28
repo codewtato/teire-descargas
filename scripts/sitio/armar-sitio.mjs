@@ -1,5 +1,9 @@
-// Arma la portada de useteire.app en español (docs/index.html) y en inglés (docs/en/index.html).
-// Uso, desde la raíz del repo:  node scripts/sitio/armar-sitio.mjs
+// PORTADA ANTERIOR (hasta diciembre de 2026). La de ahora se arma con armar-portada.mjs, desde la carpeta portada/.
+// Este script queda de archivo y no corre, para que no pise la nueva.
+if (!process.argv.includes("--anterior")) {
+    console.error("Esta es la portada anterior. La de ahora se arma con: node scripts/sitio/armar-portada.mjs");
+    process.exit(1);
+}
 //
 // Qué se edita y dónde:
 //   - plantilla.html : el diseño y los textos en español.
@@ -69,7 +73,7 @@ const FAQ = [
     },
     {
         q: { es: "¿En qué dispositivos anda?", en: "Which devices does it work on?" },
-        a: { es: "En Windows y Linux, con la isla arriba de la pantalla. En Android con su app. En iPhone, abrís useteire.app/app en Safari y la agregás a la pantalla de inicio. También anda en cualquier navegador, sin instalar nada. Está en español y en inglés; Pepi IA, por ahora, solo en español.", en: "Windows and Linux, with the island at the top of your screen. Android with its own app. On iPhone, open useteire.app/app in Safari and add it to your Home Screen. It also works in any browser, with nothing to install. It's in English and Spanish; Pip AI is Spanish only for now." },
+        a: { es: "En Windows y Linux, con la isla arriba de la pantalla. En Android, por ahora se instala como web: abrís useteire.app/app en Chrome y tocás «Agregar a la pantalla principal». En iPhone, abrís useteire.app/app en Safari y la agregás a la pantalla de inicio. También anda en cualquier navegador, sin instalar nada. Está en español y en inglés; Pepi IA, por ahora, solo en español.", en: "Windows and Linux, with the island at the top of your screen. On Android, for now it installs as a web app: open useteire.app/app in Chrome and tap “Add to Home screen”. On iPhone, open useteire.app/app in Safari and add it to your Home Screen. It also works in any browser, with nothing to install. It's in English and Spanish; Pip AI is Spanish only for now." },
     },
     {
         q: { es: "¿Necesito una cuenta o internet?", en: "Do I need an account or internet?" },

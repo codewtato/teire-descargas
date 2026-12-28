@@ -26,14 +26,14 @@ const repo = ["teire-descargas", "teire-downloads"];
 const T = [
     {
         locale: "es_AR", otro: "en_US", saltar: "Saltar al contenido", ultima: "Última actualización", enEstaPagina: "En esta página", lo: "Lo importante, en corto",
-        descargar: "Descargar", idiomaEtiqueta: "Idioma / Language", tema: "Cambiar entre claro y oscuro", principal: "Páginas", inicio: "Inicio", lema: "Tu día y el de tu gente, en un solo lugar. Hecha en Argentina.",
-        pie1: "Teire", pie2: "Comparar", pie3: "Legal", abrirNavegador: "Abrir en el navegador", anteriores: "Versiones anteriores", reportar: "Reportar un problema",
+        descargar: "Descargar", principal: "Páginas", inicio: "Inicio",
+        abrirNavegador: "Abrir en el navegador", anteriores: "Versiones anteriores", reportar: "Reportar un problema",
         aviso: "",
     },
     {
         locale: "en_US", otro: "es_AR", saltar: "Skip to content", ultima: "Last updated", enEstaPagina: "On this page", lo: "The short version",
-        descargar: "Download", idiomaEtiqueta: "Idioma / Language", tema: "Switch between light and dark", principal: "Pages", inicio: "Home", lema: "Your day and your people's, all in one place. Made in Argentina.",
-        pie1: "Teire", pie2: "Compare", pie3: "Legal", abrirNavegador: "Open in your browser", anteriores: "Previous versions", reportar: "Report a problem",
+        descargar: "Download", principal: "Pages", inicio: "Home",
+        abrirNavegador: "Open in your browser", anteriores: "Previous versions", reportar: "Report a problem",
         aviso: "Courtesy translation. Teire is run from Argentina and these texts are governed by Argentine law: if the English and the Spanish versions differ, the Spanish version prevails.",
     },
 ];
@@ -49,6 +49,14 @@ const enlaces = (html, i) =>
         })
         .replaceAll("{{home}}", home(i));
 
+// La barra y el pie son los de la portada (scripts/sitio/plantilla.html): si cambia uno, cambian los dos.
+const SECCIONES = [["#cosas", "Lo tuyo", "Your things"], ["#agentes", "Agentes", "Agents"], ["#video", "Video", "Video"], ["#preguntas", "Preguntas", "Questions"]];
+const barra = (i, par) => `<header class="barra"><a class="logo" href="${home(i)}" aria-label="Teire, ${T[i].inicio.toLowerCase()}">${LOGO}teire</a>
+<nav aria-label="${T[i].principal}">${SECCIONES.map(([a, ...n]) => `<a href="${home(i)}${a}">${n[i]}</a>`).join("")}</nav>
+<a id="idi" href="${par}" hreflang="${LANGS[1 - i]}" lang="${LANGS[1 - i]}" aria-label="${i === 0 ? "Read in English" : "Leer en español"}">${LANGS[1 - i].toUpperCase()}</a><a class="btn p" href="${home(i)}#descargar">${T[i].descargar}</a></header>`;
+const EN_EL_PIE = ["iphone", "alternativa-google-keep", "notas-compartidas", "privacidad", "terminos", "arrepentimiento", ...(EXTENSION_PUBLICADA ? ["extension"] : [])];
+const pieDe = (i, id) => `<footer><span>© 2026 Teire</span><a href="/app/">${T[i].abrirNavegador}</a><a href="https://discord.gg/hpYhxMbStM">Discord</a>${EN_EL_PIE.map((x) => PAGINAS.find((q) => q.id === x)).map((q) => `<a href="${ruta(q, i)}"${q.id === id ? ' aria-current="page"' : ""}>${q.nav[i]}</a>`).join("")}<a href="https://github.com/codewtato/${repo[i]}/releases">${T[i].anteriores}</a><a href="https://github.com/codewtato/${repo[i]}/issues">${T[i].reportar}</a></footer>`;
+
 const armar = (p, i) => {
     const t = T[i];
     const url = SITIO + ruta(p, i);
@@ -62,10 +70,6 @@ const armar = (p, i) => {
         { "@type": "ListItem", position: 1, name: "Teire", item: SITIO + home(i) },
         { "@type": "ListItem", position: 2, name: h1, item: url },
     ] };
-    const nav = PAGINAS.filter((x) => ["privacidad", "terminos", "arrepentimiento", "iphone"].includes(x.id))
-        .map((x) => `<a href="${ruta(x, i)}"${x.id === p.id ? ' aria-current="page"' : ""}>${x.nav[i]}</a>`).join("");
-    const pie = (id) => PAGINAS.find((x) => x.id === id);
-    const link = (id) => `<a href="${ruta(pie(id), i)}">${pie(id).nav[i]}</a>`;
     return `<!doctype html>
 <html lang="${LANGS[i]}">
 <head>
@@ -86,59 +90,31 @@ const armar = (p, i) => {
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descripcion)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITIO}/img/${i === 0 ? "compartir-pepi" : "compartir-pepi-en"}.jpg">
+<meta property="og:image" content="${SITIO}/img/${i === 0 ? "compartir-caja" : "compartir-caja-en"}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/img/icono-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/icono-180.png?v=2">
-<link rel="preload" href="/assets/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fuentes/iconos-teire.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/paginas.css">
-<script>try{if(localStorage.getItem('tema-sitio')==='oscuro')document.documentElement.dataset.tema='oscuro'}catch(e){}</script>
+<link rel="preload" href="/assets/fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/paginas.css?v=3">
 <script type="application/ld+json">${JSON.stringify(migas).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">${t.saltar}</a>
-<header class="nav">
-  <div class="ancho">
-    <a class="logo" href="${home(i)}" aria-label="Teire, ${t.inicio.toLowerCase()}">${LOGO}teire</a>
-    <nav aria-label="${t.principal}">${nav}</nav>
-    <button class="tema" id="tema" aria-label="${t.tema}"><i class="mi">dark_mode</i></button>
-    <div class="idioma" role="group" aria-label="${t.idiomaEtiqueta}"><a href="${ruta(p, 0)}" hreflang="es" lang="es" data-lang="es"${i === 0 ? ' aria-current="true"' : ""}>ES</a><a href="${ruta(p, 1)}" hreflang="en" lang="en" data-lang="en"${i === 1 ? ' aria-current="true"' : ""}>EN</a></div>
-    <a class="btn p chico" href="${home(i)}#descargar">${t.descargar}</a>
-  </div>
-</header>
+${barra(i, ruta(p, 1 - i))}
 <main id="contenido" class="legal">
-  <div class="ancho">
-    <nav class="legal-indice" aria-label="${t.enEstaPagina}"><p>${t.enEstaPagina}</p><ol>${indice}</ol></nav>
-    <article class="legal-texto">
-      <h1>${h1}</h1>
-      <p class="fecha">${t.ultima}: ${(p.fecha ?? FECHA)[i]}</p>${p.legal && t.aviso ? `\n      <p class="aviso-idioma"><span>${t.aviso} <a href="${ruta(p, 0)}" hreflang="es" lang="es">Read the Spanish version</a>.</span></p>` : ""}
+  <h1>${h1}</h1>
+  <p class="fecha">${t.ultima}: ${(p.fecha ?? FECHA)[i]}</p>${p.legal && t.aviso ? `\n  <p class="aviso-idioma"><span>${t.aviso} <a href="${ruta(p, 0)}" hreflang="es" lang="es">Read the Spanish version</a>.</span></p>` : ""}
+  <div class="cuerpo">
+    <nav class="indice" aria-label="${t.enEstaPagina}"><p>${t.enEstaPagina}</p><ol>${indice}</ol></nav>
+    <article class="texto">
       <div class="resumen"><h2>${t.lo}</h2><ul>${resumen}</ul></div>
 ${cuerpo}
     </article>
   </div>
 </main>
-<footer><div class="ancho">
-  <div><a class="logo" href="${home(i)}">${LOGO}teire</a><p style="margin-top:10px;max-width:26ch">${t.lema}</p></div>
-  <div><h4>${t.pie1}</h4><a href="${home(i)}#funciones">${i === 0 ? "Funciones" : "Features"}</a><a href="${home(i)}#espacio">${i === 0 ? "Espacio" : "Space"}</a><a href="${home(i)}#premium">Premium</a><a href="/app/">${t.abrirNavegador}</a><a href="https://discord.gg/hpYhxMbStM">Discord</a></div>
-  <div><h4>${t.pie2}</h4>${link("alternativa-google-keep")}${link("notas-compartidas")}${link("iphone")}${EXTENSION_PUBLICADA ? link("extension") : ""}</div>
-  <div><h4>${t.pie3}</h4>${link("privacidad")}${link("terminos")}${link("arrepentimiento")}</div>
-  <div class="ult">© 2026 Teire · useteire.app · <a href="https://github.com/codewtato/${repo[i]}/releases">${t.anteriores}</a> · <a href="https://github.com/codewtato/${repo[i]}/issues">${t.reportar}</a></div>
-</div></footer>
-<script>
-(() => {
-  const raiz = document.documentElement, boton = document.getElementById('tema');
-  const pintar = () => { boton.firstElementChild.textContent = raiz.dataset.tema === 'oscuro' ? 'light_mode' : 'dark_mode'; };
-  boton.addEventListener('click', () => {
-    raiz.dataset.tema = raiz.dataset.tema === 'oscuro' ? '' : 'oscuro';
-    try { localStorage.setItem('tema-sitio', raiz.dataset.tema === 'oscuro' ? 'oscuro' : 'claro'); } catch (e) {}
-    pintar();
-  });
-  pintar();
-  document.querySelectorAll('.idioma a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('idioma-sitio', a.dataset.lang); } catch (e) {} }));
-})();
-</script>
+${pieDe(i, p.id)}
+<script>document.getElementById('idi').addEventListener('click',function(){try{localStorage.setItem('idioma-sitio',this.lang)}catch(e){}})</script>
 </body>
 </html>
 `;
@@ -152,9 +128,33 @@ for (const p of PAGINAS) {
     }
 }
 
+// Las dos páginas de una sola pantalla: no se indexan y van solo en español.
+const CAJA = `<svg class="caja" viewBox="0 0 100 100" fill="#151517" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round" aria-hidden="true"><path d="M50 48 14 28v42l36 21z"/><path d="M50 48l36-20v42L50 91z"/><path d="M14 28 50 8l36 20-36 20z" fill="#0B0B0C"/></svg>`;
+const sola = (titulo, descripcion, cuerpo) => `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${titulo}</title>
+${descripcion ? `<meta name="description" content="${descripcion}">\n` : ""}<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/assets/fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/paginas.css?v=3">
+</head>
+<body>
+${barra(0, "/en/")}
+<main class="sola">${CAJA}${cuerpo}</main>
+${pieDe(0)}
+</body>
+</html>
+`;
+writeFileSync(join(docs, "404.html"), sola("No encontramos esta página · Teire", "", `<h1>Esta página no está.</h1><p>Capaz el link quedó viejo, o la isla se lo guardó en otro lado.</p><a class="btn p" href="/">Ir a Teire</a>`));
+writeFileSync(join(docs, "unirse", "index.html"), sola("Las Mesas ahora son Espacios · Teire", "Las Mesas de Teire ahora son Espacios.", `<h1>Las Mesas ahora son Espacios</h1><p>Este link ya no sirve. Pedile a quien te invitó un link nuevo. Los links de un Espacio se abren directo, sin cuenta.</p><a class="btn p" href="/">Conocer Teire</a>`));
+
 // Mapa del sitio: cada página con su par en el otro idioma.
 const prioridad = { privacidad: "0.4", terminos: "0.4", arrepentimiento: "0.3", iphone: "0.7", extension: "0.6", "notas-compartidas": "0.8", "alternativa-google-keep": "0.7" };
-const entrada = (es, en, prio) => [es, en].map((u, k) => `  <url><loc>${SITIO}${u}</loc><lastmod>${FECHA_ISO}</lastmod><priority>${prio}</priority>
+const entrada = (es, en, prio) => [es, en].map((u, k) => `  <url><loc>${SITIO}${u}</loc><lastmod>${es === "/" ? "2026-12-27" : FECHA_ISO}</lastmod><priority>${prio}</priority>
     <xhtml:link rel="alternate" hreflang="es" href="${SITIO}${es}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${SITIO}${en}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${es}"/>
