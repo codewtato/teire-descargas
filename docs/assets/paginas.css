@@ -3,7 +3,7 @@
 @font-face{font-family:Geist;src:url(/assets/fuentes/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--f:#0B0B0C;--s:#151517;--s2:#1B1B1E;--s3:#232327;--b:#3A3A40;--t:#F4EFE6;--t2:#A6A6AD;--v:#5FD4A0;--mar:clamp(20px,5vw,80px)}
 *{box-sizing:border-box;margin:0}
-html{background:var(--f);color-scheme:dark;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:92px;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+html{background:var(--f);color-scheme:dark;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:92px;scrollbar-width:none}html::-webkit-scrollbar{display:none}/* nada se selecciona, salvo el texto de la guía, que sirve copiarlo */body{-webkit-user-select:none;user-select:none}.texto{-webkit-user-select:text;user-select:text}.texto .btn,.texto summary{-webkit-user-select:none;user-select:none}
 body{font:400 17px/1.6 Geist,Inter,system-ui,sans-serif;color:var(--t);background:var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--v);outline-offset:3px;border-radius:8px}

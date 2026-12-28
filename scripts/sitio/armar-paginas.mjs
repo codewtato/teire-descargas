@@ -96,7 +96,7 @@ const armar = (p, i) => {
 <link rel="icon" href="/img/icono-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/icono-180.png?v=2">
 <link rel="preload" href="/assets/fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/paginas.css?v=3">
+<link rel="stylesheet" href="/assets/paginas.css?v=4">
 <script type="application/ld+json">${JSON.stringify(migas).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -140,7 +140,7 @@ ${descripcion ? `<meta name="description" content="${descripcion}">\n` : ""}<met
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="/assets/fuentes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/paginas.css?v=3">
+<link rel="stylesheet" href="/assets/paginas.css?v=4">
 </head>
 <body>
 ${barra(0, "/en/")}
