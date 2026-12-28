@@ -24,8 +24,10 @@ p{text-wrap:pretty}.sub{color:var(--t2);max-width:34em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--b);font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}
 .btn:hover{background:var(--s3)}.btn.ll{background:var(--t);color:var(--f);border-color:transparent}.btn.ll:hover{background:#fff}
 
-/* barra: fondo lleno, sin vidrio */
-.barra{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;height:60px;padding:0 var(--mar);background:var(--f)}
+/* barra: deja ver el fondo con un velo y un desenfoque mínimo que se desvanecen hacia abajo, así no corta lo que pasa. Sobre el crema se da vuelta (.claro) */
+.barra{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;height:60px;padding:0 var(--mar);color:var(--t)}
+.barra::before{content:"";position:absolute;z-index:-1;inset:0 0 -26px;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--f) 80%,transparent),color-mix(in srgb,var(--f) 56%,transparent) 62%,transparent);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+.barra.claro{--t:#0B0B0C;--t2:#4A4740;--f:#F4EFE6}.barra.claro .btn.ll:hover{background:#2C2C30}.barra a{transition:color .25s,background-color .25s}
 .barra .logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}.logo svg{width:25px;height:25px}
 .barra nav{display:flex;gap:22px;font-size:15px}.barra nav a{color:var(--t2);text-decoration:none}.barra nav a:hover{color:var(--t)}
 .barra .btn{min-height:36px;padding:0 14px;font-size:15px;border-radius:8px}#idi{text-decoration:none;padding:10px 4px;font-size:15px;color:var(--t2)}
@@ -437,6 +439,9 @@ function paso(t){var v=Math.abs(scrollY-y),dt=a?t-a:16;y=scrollY;a=t;n++;if(dt>2
  k+=(Math.min(9,v*16/Math.max(dt,8)*.2)-k)*.28;if(k<.25&&v<1){fin();return}f.setAttribute('stdDeviation','0 '+k.toFixed(2));ve.forEach(function(e){if(!e.style.filter)e.style.filter='url(#mb)'});vivo=requestAnimationFrame(paso)}
 function va(){if(!vivo){y=y||scrollY;vivo=requestAnimationFrame(paso)}}
 addEventListener('scroll',va,{passive:true})})();
+/* La barra se pone clara mientras tiene atrás el crema del video (las nubes de los costados ya son crema en su mitad de adentro) */
+(function(){var b=d.querySelector('.barra'),v=d.getElementById('video'),n=d.querySelector('.nubes'),p=0;function mira(){p=0;var r=v.getBoundingClientRect(),m=n.offsetHeight*.42;b.classList.toggle('claro',r.top-m<30&&r.bottom+m>30)}
+addEventListener('scroll',function(){if(!p)p=requestAnimationFrame(mira)},{passive:true});addEventListener('resize',mira);mira()})();
 var o=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})});[].forEach.call(d.querySelectorAll('[data-vivo]'),function(e){o.observe(e)});
 /* Pepi en 3D, solo en su sección. Se baja al acercarse y se prepara de fondo. Queda la foto si: pidieron menos movimiento, ahorran datos, hay poca memoria,
    la placa no puede, o si ya puesto los cuadros no llegan. Nada de esto se manda a ningún lado. */
