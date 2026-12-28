@@ -1,55 +1,46 @@
-<p align="center"><picture>
+<p align="center"><a href="https://useteire.app/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/portada-quieta.webp">
-  <img src="docs/img/readme/portada.webp" alt="Tu Espacio para crear con tu gente y tus agentes. Pepi sale del fondo, se vuelve una gota y de la gota aparece una lona con notas, un tablero y un gráfico" width="100%">
-</picture></p>
+  <img src="docs/img/readme/portada.webp" alt="Tu Espacio para crear con tu gente y tus agentes. Una caja dibujada con líneas se abre y de adentro sale un Espacio de Teire, con sus notas, su tablero y sus gráficos" width="100%">
+</picture></a></p>
 
 <p align="center">
   <a href="https://useteire.app/#descargar"><img src="docs/img/readme/boton-windows.png" alt="Descargar para Windows" height="44"></a>
-  <a href="https://github.com/codewtato/teire-descargas/releases/download/android/Teire.apk"><img src="docs/img/readme/boton-android.png" alt="Bajar el APK para Android" height="44"></a>
-  <a href="https://useteire.app/iphone/"><img src="docs/img/readme/boton-iphone.png" alt="Instalar en iPhone" height="44"></a>
-  <a href="https://useteire.app/#descargar"><img src="docs/img/readme/boton-linux.png" alt="Descargar para Linux" height="44"></a>
-</p>
-<p align="center">
-  <a href="https://useteire.app/app/"><img src="docs/img/readme/boton-web.png" alt="Abrir Teire en el navegador" height="44"></a>
+  <a href="https://useteire.app/app/"><img src="docs/img/readme/boton-web.png" alt="Abrir en el navegador" height="44"></a>
+  <a href="https://useteire.app/#descargar"><img src="docs/img/readme/boton-linux.png" alt="Linux" height="44"></a>
+  <a href="#android"><img src="docs/img/readme/boton-android.png" alt="Android" height="44"></a>
+  <a href="https://useteire.app/iphone/"><img src="docs/img/readme/boton-iphone.png" alt="iPhone" height="44"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/codewtato/teire-descargas/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/codewtato/teire-descargas?label=versi%C3%B3n&color=5FD4A0&labelColor=101613&style=flat-square"></a>
-  <a href="https://github.com/codewtato/teire-descargas/releases"><img alt="Descargas" src="https://img.shields.io/github/downloads/codewtato/teire-descargas/total?label=descargas&color=5FD4A0&labelColor=101613&style=flat-square"></a>
+  <a href="https://github.com/codewtato/teire-descargas/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/codewtato/teire-descargas?label=versi%C3%B3n&color=5FD4A0&labelColor=0B0B0C&style=flat-square"></a>
+  <a href="https://github.com/codewtato/teire-descargas/releases"><img alt="Descargas" src="https://img.shields.io/github/downloads/codewtato/teire-descargas/total?label=descargas&color=B79CFF&labelColor=0B0B0C&style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://useteire.app"><b>useteire.app</b></a> &nbsp;·&nbsp;
-  <a href="#el-espacio">El Espacio</a> &nbsp;·&nbsp;
-  <a href="#tus-agentes-de-ia">Agentes</a> &nbsp;·&nbsp;
-  <a href="#la-isla">La isla</a> &nbsp;·&nbsp;
-  <a href="#conocé-a-pepi">Pepi</a> &nbsp;·&nbsp;
-  <a href="#descargar">Descargar</a> &nbsp;·&nbsp;
-  <a href="#preguntas-frecuentes">Preguntas</a> &nbsp;·&nbsp;
+  <a href="https://useteire.app/"><b>useteire.app</b></a> &nbsp;·&nbsp;
+  <a href="#una-lona-sin-bordes-donde-todo-cobra-sentido">La lona</a> &nbsp;·&nbsp;
+  <a href="#un-equipo-de-agentes-que-se-organiza-con-vos">Agentes</a> &nbsp;·&nbsp;
+  <a href="#pepi-te-avisa">Pepi</a> &nbsp;·&nbsp;
+  <a href="#todo-tu-día-y-tus-agentes-arriba-de-tu-pantalla">La isla</a> &nbsp;·&nbsp;
+  <a href="#tus-cosas-son-tuyas-y-lo-importante-es-gratis">Premium</a> &nbsp;·&nbsp;
+  <a href="#bajala-gratis">Descargar</a> &nbsp;·&nbsp;
+  <a href="#lo-que-más-nos-preguntan">Preguntas</a> &nbsp;·&nbsp;
   <a href="https://github.com/codewtato/teire-downloads">English</a>
 </p>
 
-# Teire: tu día y el de tu gente, en un solo lugar
+# Teire: tu Espacio para crear con tu gente y tus agentes
 
-**Teire** es una app gratis para organizarte y hacer las cosas con tu gente. Su corazón es **el Espacio**: una lona sin bordes donde tu grupo pone todo lo que necesita, lo une con flechas y lo trabaja junto, en vivo. Alrededor están tu día, tus notas, el chat con tus amigos y una **isla** arriba de tu pantalla que guarda lo que encontrás al paso.
+Notas, tableros, archivos y chats en un solo lugar. Ahí trabajan a la vez personas y agentes de IA: **Claude Code, Codex, Gemini, Cursor, Grok y más**.
 
-Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace un creador independiente en Argentina.
+Es una app gratis para **Windows, Linux, Android e iPhone**, en español y en inglés. La hace un creador independiente en Argentina.
 
-> El nombre viene del japonés 手入れ (*teire*): cuidar algo con cariño. Acá, tus cosas y las de tu gente.
+> El nombre viene del japonés 手入れ (*teire*): cuidar algo con cariño.
 
-## El Espacio
-
-**Una lona sin bordes donde todo cobra sentido.** El chat entierra las cosas y un documento las pone en fila. Acá cada cosa va donde tiene sentido, una flecha con texto dice qué la une con lo demás, y todos ven cada cambio al instante.
-
-<p align="center">
-  <img src="docs/img/readme/espacio.webp" alt="Un Espacio de Teire para planear un viaje: el tablero de quién hace qué, los gastos en un gráfico, la valija, notas y un calendario, con dos amigos y dos agentes de IA trabajando a la vez" width="100%">
-</p>
-
-### Para qué sirve
+## Una lona sin bordes donde todo cobra sentido
 
 <p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/usos-quieta.webp">
-  <img src="docs/img/readme/usos.webp" alt="Cuatro usos del Espacio. Pepi se transforma en una compu para armar una web con agentes, en un libro para un trabajo práctico, en una valija para un viaje y en una casa para una mudanza" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/cosas-quieta.webp">
+  <img src="docs/img/readme/cosas.webp" alt="Lo que entra en la lona: mouses en vivo, tablero con fotos, flechas, archivos y gráficos, chat flotante, invitar con un link, historial y en el celular" width="100%">
 </picture></p>
 
 <details>
@@ -103,18 +94,21 @@ Anda en **Windows, Linux, Android e iPhone**, en español y en inglés. La hace 
 
 </details>
 
-Tenés **3 Espacios propios** gratis y **5 con Premium**, y entrás a todos los que te compartan.
-
-## Tus agentes de IA
+## Un equipo de agentes que se organiza con vos
 
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/agentes-quieta.webp">
-  <img src="docs/img/readme/agentes.webp" alt="Pepi hace malabares con los logos de Claude Code, Codex, Antigravity, Gemini, Grok y Cursor mientras cambian las tarjetas del equipo: los roles, el reparto, las preguntas y los permisos" width="100%">
+  <img src="docs/img/readme/agentes.webp" alt="Codex y Claude Code mueven sus tarjetas en el mismo tablero, dejan la prueba y preguntan con botones" width="100%">
 </picture></p>
 
-Conectá **Claude Code, Codex, Grok, Antigravity, Cursor, Gemini o cualquier agente que hable MCP** y trabajá con él adentro de tu Espacio. Lo ves **en vivo, como a una persona más**: su cara y su nombre arriba, su cursor yendo a lo que toca y, a un costado, sus pasos. Cada paso tiene **Deshacer**, y **Pará** lo frena cuando quieras.
+Se escriben entre ellos, y vos leés todo.
 
-**Conectarlo es pegar un comando.** *Ajustes → Agentes de IA* te lo da listo para copiar:
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/equipo-quieta.webp">
+  <img src="docs/img/readme/equipo.webp" alt="El chat de los agentes: Claude Code termina la portada, Codex la revisa y encuentra un botón cortado, y lo corrigen" width="100%">
+</picture></p>
+
+**Conectarlos es pegar un comando.** *Ajustes → Agentes de IA* te lo da listo para copiar:
 
 ```
 claude mcp add --scope user teire -- "<ruta de Teire>" mcp
@@ -122,7 +116,7 @@ grok mcp add teire -- "<ruta de Teire>" mcp
 & "<ruta de Teire>" conectar antigravity
 ```
 
-Se conectan desde la compu (Windows y Linux), con cuenta.
+Se conectan desde la compu (Windows y Linux), con cuenta. También sirve cualquier otro agente que hable MCP.
 
 <details>
 <summary><b>Qué leen y qué arman</b></summary>
@@ -181,14 +175,47 @@ Se arma en la compu, que tiene que quedar prendida, con Teire y las charlas de t
 
 </details>
 
-## La isla
+## Cuatro formas reales de usar un Espacio hoy mismo
+
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/usos-quieta.webp">
+  <img src="docs/img/readme/usos.webp" alt="Una web o app, un trabajo práctico, un viaje entre varios y una mudanza" width="100%">
+</picture></p>
+
+Con agentes o con amigos, aunque no tengan cuenta: les pasás un link y entran.
+
+## Pepi te avisa
+
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/pepi-quieta.webp">
+  <img src="docs/img/readme/pepi.webp" alt="Pepi sale de una caja y cambia de color y de cara: te avisa que un agente te necesita, se concentra con vos y se duerme cuando no estás" width="100%">
+</picture></p>
+
+<details>
+<summary><b>Sus humores y su guardarropa</b></summary>
+<br>
+
+**Pepi** vive en tu isla y en tu Inicio, en 3D. Se entiende igual en cualquier idioma: cambia de color y de cara según lo que pasa en tu día.
+
+- Se asombra cuando te escribe alguien, baila cuando suena música y te avisa cuando un agente te necesita.
+- Festeja el cumple de tus amigos (el tuyo lo ponés en Ajustes) y se cansa si pasás horas sin parar.
+- Suda si hace calor y saca el paraguas si llueve: elegís tu ciudad y Teire no usa tu ubicación.
+- Dejale el mouse encima un ratito y vas a ver qué le pasa.
+
+**Y ahora tiene guardarropa.** Clic derecho en la isla → **Vestir a Pepi**: 11 prendas sueltas (gorro, lentes, cadena, corona…) y 12 outfits enteros en 3D, del oversize al traje, o que se vista solo según la época. Es parte de Premium, pero en diciembre **el gorrito de Navidad es para todos**.
+
+Tiene más de quince caras y no te las contamos todas. Y si querés silencio, sus sonidos, o Pepi directamente, se apagan en Ajustes.
+
+</details>
+
+## Todo tu día y tus agentes, arriba de tu pantalla
 
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/isla-quieta.webp">
-  <img src="docs/img/readme/isla.webp" alt="Pepi salta adentro de la isla de Teire, arriba al centro de la pantalla. La isla se abre con lo que necesitan tus agentes, tu día, la música y el modo foco, y después se cierra" width="100%">
+  <img src="docs/img/readme/isla.webp" alt="El mouse pasa por la isla de Teire y se abre con tareas y hábitos, listas con amigos, notas con PIN y «Oye Teire»" width="100%">
 </picture></p>
 
-Vive quieta arriba, al centro de tu pantalla (**Windows y Linux, con cuenta**). ¿Estás viendo un reel, un artículo o una foto? Lo arrastrás hasta ahí y **queda guardado**. Pasás el mouse y se abre con tus tareas, tus amigos, tu música y lo que esperan tus agentes, sin abrir la app.
+La **isla** está en Windows y Linux, con cuenta. Pasás el mouse y ves todo, sin abrir Teire.
 
 <details>
 <summary><b>Guardar y responder sin cortar lo que hacés</b></summary>
@@ -225,25 +252,9 @@ Vive quieta arriba, al centro de tu pantalla (**Windows y Linux, con cuenta**). 
 
 </details>
 
-## Conocé a Pepi
-
-<p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/pepi-quieta.webp">
-  <img src="docs/img/readme/pepi.webp" alt="Pepi pasa por cinco humores: tranquilo, contento, atento, en foco y dormido. Con cada uno cambian su color, su cara y el fondo" width="100%">
-</picture></p>
-
-**Pepi** vive en tu isla y en tu Inicio, en 3D. Se entiende igual en cualquier idioma: cambia de color y de cara según lo que pasa en tu día.
-
-- Se asombra cuando te escribe alguien, baila cuando suena música y te avisa cuando un agente te necesita.
-- Festeja el cumple de tus amigos (el tuyo lo ponés en Ajustes) y se cansa si pasás horas sin parar.
-- Suda si hace calor y saca el paraguas si llueve: elegís tu ciudad y Teire no usa tu ubicación.
-- Dejale el mouse encima un ratito y vas a ver qué le pasa.
-
-**Y ahora tiene guardarropa.** Clic derecho en la isla → **Vestir a Pepi**: 11 prendas sueltas (gorro, lentes, cadena, corona…) y 12 outfits enteros en 3D, del oversize al traje, o que se vista solo según la época. Es parte de Premium, pero en diciembre **el gorrito de Navidad es para todos**.
-
-Tiene más de quince caras y no te las contamos todas. Y si querés silencio, sus sonidos, o Pepi directamente, se apagan en Ajustes.
-
-## Tu día y tu gente
+<details>
+<summary><b>La app por dentro</b></summary>
+<br>
 
 <p align="center">
   <img src="docs/img/readme/inicio.webp" alt="El Inicio de Teire: Pepi en 3D te cuenta cuántas cosas tenés para hoy, y abajo están tu semana, lo de hoy y los hábitos, todo en una sola lista" width="100%">
@@ -270,6 +281,8 @@ Tiene más de quince caras y no te las contamos todas. Y si querés silencio, su
 </tr>
 </table>
 
+</details>
+
 <details>
 <summary><b>Tu día, en orden</b></summary>
 <br>
@@ -294,7 +307,7 @@ Compartí una lista o una nota por su `@usuario` y mirá cómo la completan, let
 <summary><b>Guardá al vuelo</b></summary>
 <br>
 
-Reels, videos, links, textos y capturas, agrupados por día. Pegá con `Ctrl+V` o arrastralo, y pasalo a una nota cuando quieras. En el celular, **Compartir → Teire** desde cualquier app.
+Reels, videos, links, textos y capturas, agrupados por día. Pegá con `Ctrl+V` o arrastralo, y pasalo a una nota cuando quieras. En el celular, copiá el link y tocá **Pegar** en Guardados. En iPhone también podés armar un atajo para guardar desde **Compartir**.
 
 </details>
 
@@ -306,6 +319,13 @@ En la compu, `Ctrl K` abre la **paleta de comandos**: buscás pantallas, notas, 
 
 </details>
 
+## Tus cosas son tuyas, y lo importante es gratis
+
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/premium-quieta.webp">
+  <img src="docs/img/readme/premium.webp" alt="Gratis: 3 Espacios, la isla, agentes de IA, hábitos y listas. Con Premium: 5 Espacios, tus agentes trabajan mientras dormís, ropa en 3D para Pepi y temas" width="100%">
+</picture></p>
+
 <details>
 <summary><b>Tuyo y privado</b></summary>
 <br>
@@ -314,12 +334,9 @@ Notas con PIN cifradas en tu dispositivo: ni el servidor las puede leer. Funcion
 
 </details>
 
-## Teire Premium
-
-<p align="center"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/temas-quieta.webp">
-  <img src="docs/img/readme/temas.webp" alt="El Inicio de Teire pasa por los diecisiete temas de Premium: Aurora, Teire, Cosmos, Acuarela, Brasa, Menta, Neón, Durazno, Océano, Metal, Medianoche, Lavanda, Eclipse, Metal con luz, Amor, Bosque y Atardecer" width="100%">
-</picture></p>
+<details>
+<summary><b>Todo lo que suma Premium</b></summary>
+<br>
 
 Opcional, para quien quiere darle su toque. Todo lo importante es gratis.
 
@@ -333,26 +350,21 @@ Opcional, para quien quiere darle su toque. Todo lo importante es gratis.
 
 Se paga con **Mercado Pago** o **PayPal**, y **se lo podés regalar a un amigo** por 1, 3, 6 o 12 meses.
 
-## Descargar
+</details>
 
-<p align="center"><a href="https://useteire.app/#descargar"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/descargar-quieta.webp">
-  <img src="docs/img/readme/descargar.webp" alt="Bajala gratis. Se actualiza sola: elegí tu sistema y armá tu primer Espacio en un minuto" width="100%">
-</picture></a></p>
+## Bajala gratis
 
 **[useteire.app](https://useteire.app/#descargar)** reconoce tu sistema y te da el instalador justo. Si preferís elegir el archivo a mano, están todos en la [última versión](https://github.com/codewtato/teire-descargas/releases/latest):
 
 | Sistema | Archivo |
 |---|---|
 | **Windows 10 / 11** | `Teire_…_x64-setup.exe` |
-| **Android** | [`Teire.apk`](https://github.com/codewtato/teire-descargas/releases/download/android/Teire.apk) |
+| **Android** | No lleva archivo: por ahora se instala desde Chrome (abajo, los pasos) |
 | **iPhone** | No lleva archivo: se instala desde Safari ([guía](https://useteire.app/iphone/)) |
 | **Cualquier Linux** | `Teire_….AppImage` |
 | **Fedora / openSUSE** | `Teire-….rpm` |
 
-¿No querés instalar nada? [Usala en el navegador](https://useteire.app/app/) y entrá con tu cuenta, también con Google, Discord o GitHub. Ahí no están la isla ni la voz de Pepi IA, y las notificaciones llegan con la pestaña abierta.
-
-### Cómo instalar
+¿No querés instalar nada? [Usala en el navegador](https://useteire.app/app/). Ahí no están la isla ni la voz de Pepi IA.
 
 <details>
 <summary><b>🪟 Windows</b></summary>
@@ -362,12 +374,16 @@ Se paga con **Mercado Pago** o **PayPal**, y **se lo podés regalar a un amigo**
 3. Seguí el instalador. Teire queda en la bandeja y **se actualiza sola**.
 </details>
 
+<a name="android"></a>
+
 <details>
 <summary><b>🤖 Android</b></summary>
 
-1. Descargá `Teire.apk` desde el celular y abrilo.
-2. Android te va a pedir permiso para instalar apps de esta fuente: aceptalo.
-3. Las próximas versiones se bajan e instalan desde la misma app.
+Por ahora se instala desde el navegador, sin bajar ningún archivo.
+
+1. Abrí [useteire.app/app](https://useteire.app/app/) en **Chrome**.
+2. Tocá el menú **⋮** y después **Agregar a la pantalla principal**.
+3. Abrí Teire desde su ícono y entrá con tu cuenta.
 </details>
 
 <details>
@@ -396,49 +412,54 @@ En iPhone no están la isla ni la voz de Pepi IA. Todos los pasos, con el atajo 
 - La **isla** también anda en Linux (con cuenta). Probada en Fedora con GNOME.
 </details>
 
-## Preguntas frecuentes
+## Lo que más nos preguntan
 
 <details>
-<summary><b>¿Teire es solo una app de notas?</b></summary>
+<summary><b>¿Qué es un Espacio?</b></summary>
 
-No: es un organizador. Tiene notas, pero también tareas, recordatorios, calendario, modo foco y todo lo que compartís con tu gente: listas en vivo, chat, grupos y, sobre todo, el Espacio.
+Una lona sin bordes para organizar proyectos, estudios o viajes con notas, tableros kanban, documentos, bocetos HTML, gráficos y flechas, junto con tu gente y tus agentes de IA en vivo. Gratis podés crear hasta 3 Espacios propios (5 con Premium) y entrar sin límite a los que te compartan.
 </details>
 
 <details>
-<summary><b>¿En qué se diferencia el Espacio de un chat o un documento compartido?</b></summary>
+<summary><b>¿Cómo invito a alguien que no usa Teire?</b></summary>
 
-En el chat las cosas se pierden entre mensajes, y un documento las pone una debajo de otra. El Espacio es una lona: cada cosa va donde tiene sentido, las flechas muestran cómo se relacionan y todos ven los cambios en vivo. Además junta en un solo lugar lo que de otro modo estaría en cinco apps: notas, listas, kanban, tablas, archivos, calendario y chat.
+Adentro del Espacio tocás Compartir y creás un link de 24 horas, para mirar o para editar. Quien lo abra entra directo desde el navegador, sin crearse cuenta ni instalar nada, y podés cerrar el link cuando quieras.
 </details>
 
 <details>
-<summary><b>¿Cuántos Espacios puedo tener?</b></summary>
+<summary><b>¿Cómo trabajan los agentes de IA en un Espacio?</b></summary>
 
-Tres propios gratis y cinco con Premium. Los que te comparten otros no cuentan, y adentro de cada uno ponés todo lo que quieras (con un tope de 1.000 archivos por persona).
+Desde Ajustes → Agentes de IA activás el puente local MCP y copiás el comando listo para Claude Code, Codex, Antigravity, Gemini, Grok o Cursor. Entran al Espacio, leen su Guía, se reparten las tarjetas y te preguntan con botones cuando necesitan una decisión tuya.
 </details>
 
 <details>
-<summary><b>¿Necesito una cuenta?</b></summary>
+<summary><b>¿Teire gasta tokens?</b></summary>
 
-No. Sin cuenta tus notas quedan solo en tu equipo. Con cuenta se sincronizan entre tus dispositivos y las podés compartir. Podés entrar con correo, Google, Discord o GitHub.
+Teire no: las notas, los tableros, la isla y el chat con tu gente funcionan sin gastar tokens. Los que usan tokens son tus agentes, del plan que ya tenés, cuando leen o escriben. Por eso Teire les hace leer lo menos posible: un Espacio grande les llega en resumen (en uno nuestro, 93 % menos texto), los cambios en un tablero vuelven en una línea y cada mensaje despierta solo al agente que corresponde.
 </details>
 
 <details>
-<summary><b>¿Es gratis?</b></summary>
+<summary><b>¿Teire es gratis? ¿Qué suma Premium?</b></summary>
 
-Sí, y todo lo importante es gratis. Teire Premium es opcional: suma Turno noche, el Guardarropa de Pepi, temas, tu marca Premium, colores para tus notas y para la isla (también de vidrio), y más pedidos a Pepi IA.
+Sí, todo lo esencial es gratis: 3 Espacios propios, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. Premium es opcional y suma el Turno noche (tus agentes hacen las tarjetas que dejás en fila mientras dormís), el Guardarropa de Pepi, 5 Espacios propios, temas para toda la app y 60 pedidos por día a Pepi IA en vez de 20.
 </details>
 
 <details>
-<summary><b>¿Teire está en inglés?</b></summary>
+<summary><b>¿En qué dispositivos anda?</b></summary>
 
-Sí: la app viene en español y en inglés, y toma el idioma de tu equipo (lo cambiás en Ajustes → Apariencia). Pepi IA (por voz y por texto) por ahora funciona solo en español.
+En Windows y Linux, con la isla arriba de la pantalla. En Android, por ahora se instala como web: abrís useteire.app/app en Chrome y tocás «Agregar a la pantalla principal». En iPhone, abrís useteire.app/app en Safari y la agregás a la pantalla de inicio. También anda en cualquier navegador, sin instalar nada. Está en español y en inglés; Pepi IA, por ahora, solo en español.
 </details>
 
 <details>
-<summary><b>¿Cómo invito a alguien a un Espacio?</b></summary>
+<summary><b>¿Necesito una cuenta o internet?</b></summary>
 
-En tu Espacio tocá **Compartir** y creá un link. Quien lo abra entra sin cuenta y sin instalar nada. El link dura 24 horas y lo podés cerrar antes.
+No. Sin cuenta, tus notas y tareas quedan solo en tu equipo y funcionan sin internet. Con cuenta (correo, Google, Discord o GitHub) sincronizás entre tus dispositivos, usás la isla y compartís Espacios y listas. Si se corta internet, lo que hacés se sube solo cuando vuelve.
+</details>
 
+<details>
+<summary><b>¿Qué hacen con mis datos?</b></summary>
+
+No mostramos publicidad, no usamos analíticas ni vendemos datos, y las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado.
 </details>
 
 <details>
@@ -451,12 +472,6 @@ Porque el instalador todavía no tiene una firma de código paga, y Windows desc
 <summary><b>¿La isla funciona en Linux o sin cuenta?</b></summary>
 
 En Linux sí (la probamos en Fedora con GNOME). Sin cuenta no: necesitás una, que creás gratis desde la app. En Linux todavía no están «Copiar = guardar» ni el aviso de capturas, y la música es la de reproductores de escritorio como Spotify.
-</details>
-
-<details>
-<summary><b>¿Qué pasa con mis datos?</b></summary>
-
-Tus notas son tuyas. No hay publicidad ni vendemos datos. Las notas con PIN se cifran en tu dispositivo antes de subirse, y lo que arrastrás desde tu compu a una nota (salvo las imágenes) no se sube: queda solo el nombre. Está todo en la [política de privacidad](https://useteire.app/privacidad/).
 </details>
 
 <details>
