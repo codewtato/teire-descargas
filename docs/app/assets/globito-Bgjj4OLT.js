@@ -1,0 +1,1 @@
+export{v as mostrarGlobito,y as pantallaGlobito}from"./globito-BUF-6KS4.js";
