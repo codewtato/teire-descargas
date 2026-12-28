@@ -1,6 +1,6 @@
 <p align="center"><a href="https://useteire.app/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/portada-quieta.webp">
-  <img src="docs/img/readme/portada.webp" alt="Tu Espacio para crear con tu gente y tus agentes. Una caja dibujada con líneas se abre y de adentro sale un Espacio de Teire, con sus notas, su tablero y sus gráficos" width="100%">
+  <img src="docs/img/readme/portada.webp" alt="Creá con tu gente y tus agentes, todos a la vez. Una caja dibujada con líneas se abre y de adentro sale un Espacio de Teire, con sus notas, su tablero y sus gráficos" width="100%">
 </picture></a></p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://useteire.app/"><b>useteire.app</b></a> &nbsp;·&nbsp;
-  <a href="#una-lona-sin-bordes-donde-todo-cobra-sentido">La lona</a> &nbsp;·&nbsp;
+  <a href="#en-un-espacio-entra-todo">El Espacio</a> &nbsp;·&nbsp;
   <a href="#un-equipo-de-agentes-que-se-organiza-con-vos">Agentes</a> &nbsp;·&nbsp;
   <a href="#pepi-te-avisa">Pepi</a> &nbsp;·&nbsp;
   <a href="#todo-tu-día-y-tus-agentes-arriba-de-tu-pantalla">La isla</a> &nbsp;·&nbsp;
@@ -28,19 +28,21 @@
   <a href="https://github.com/codewtato/teire-downloads">English</a>
 </p>
 
-# Teire: tu Espacio para crear con tu gente y tus agentes
+# Teire: creá con tu gente y tus agentes, todos a la vez
 
-Notas, tableros, archivos y chats en un solo lugar. Ahí trabajan a la vez personas y agentes de IA: **Claude Code, Codex, Gemini, Cursor, Grok y más**.
+Notas, tableros, archivos y chats en un solo lugar, para personas y agentes de IA: **Claude Code, Codex, Gemini, Cursor, Grok y más**. Lo que hace uno, lo ven todos en el momento.
 
 Es una app gratis para **Windows, Linux, Android e iPhone**, en español y en inglés. La hace un creador independiente en Argentina.
 
 > El nombre viene del japonés 手入れ (*teire*): cuidar algo con cariño.
 
-## Una lona sin bordes donde todo cobra sentido
+## En un Espacio entra todo
+
+Un Espacio no termina nunca. Armás uno para cada cosa: un trabajo, un viaje, una materia. Ponés lo que quieras donde quieras, y entran tu gente y tus agentes.
 
 <p align="center"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/cosas-quieta.webp">
-  <img src="docs/img/readme/cosas.webp" alt="Lo que entra en la lona: mouses en vivo, tablero con fotos, flechas, archivos y gráficos, chat flotante, invitar con un link, historial y en el celular" width="100%">
+  <img src="docs/img/readme/cosas.webp" alt="Lo que entra en un Espacio: mouses en vivo, tablero con fotos, flechas, archivos y gráficos, chat flotante, invitar con un link, historial y en el celular" width="100%">
 </picture></p>
 
 <details>
@@ -70,10 +72,10 @@ Es una app gratis para **Windows, Linux, Android e iPhone**, en español y en in
 <summary><b>Cómo se usa</b></summary>
 <br>
 
-- **Moverte es natural:** con la manito arrastrás la lona desde cualquier lado (también desde imágenes, textos, listas y tablas), te acercás y te alejás con la rueda, y el **mapa** te lleva a cualquier rincón. Si preferís, mirás todo **en lista**.
+- **Moverte es natural:** con la manito arrastrás el Espacio desde cualquier lado (también desde imágenes, textos, listas y tablas), te acercás y te alejás con la rueda, y el **mapa** te lleva a cualquier rincón. Si preferís, mirás todo **en lista**.
 - **Flechas que explican:** unís dos cosas y les escribís qué las une: «depende de», «inspiró», «ejemplo de». Curvas, rectas o en codo, continuas o punteadas, con una punta, dos o ninguna, y del color que quieras.
 - **Pegar es agregar:** pegás un link de YouTube o Spotify y aparece el video o la música; un link, con su título; un texto, como nota. También podés arrastrar archivos desde tu compu.
-- **Ordenar es rápido:** elegís varias cosas a la vez, las alineás, las duplicás con `Ctrl D` y las sacás con `Supr`. Con `Ctrl F` encontrás cualquier cosa, y con clic derecho → **Ordenar todo** la lona se acomoda sola.
+- **Ordenar es rápido:** elegís varias cosas a la vez, las alineás, las duplicás con `Ctrl D` y las sacás con `Supr`. Con `Ctrl F` encontrás cualquier cosa, y con clic derecho → **Ordenar todo** el Espacio se acomoda solo.
 - **Ver por tipo:** con el botón al lado de la lupa ves juntas solo las páginas HTML, solo las imágenes, los PDF, las notas o lo que elijas, en cuadrícula o en lista. Nada se mueve de su lugar, y **Ver en la lona** te lleva a donde está cada cosa.
 
 </details>
@@ -83,14 +85,14 @@ Es una app gratis para **Windows, Linux, Android e iPhone**, en español y en in
 <br>
 
 - **Ves a los demás trabajar:** sus mouses, lo que escriben y cada cambio al instante. Si dos escriben a la vez, los cambios se juntan. Y si alguien comparte lo que hacen sus agentes, también lo ves.
-- **Nada se pierde:** se ve quién hizo cada cosa, y con el **historial** recuperás lo que se sacó o volvés atrás. La **Repetición** te muestra cómo se fue armando todo, y la lona va sola adonde pasa algo.
+- **Nada se pierde:** se ve quién hizo cada cosa, y con el **historial** recuperás lo que se sacó o volvés atrás. La **Repetición** te muestra cómo se fue armando todo, y la vista va sola adonde pasa algo.
 - **Sin internet también:** lo que hacés en un Espacio queda en tu equipo y se sube solo cuando vuelve la conexión, aunque cierres Teire.
-- **Un Espacio adentro de otro:** vinculás un Espacio en la lona o en la tarjeta de un tablero, lo ves en chiquito y entrás con un toque.
+- **Un Espacio adentro de otro:** vinculás un Espacio adentro de otro o en la tarjeta de un tablero, lo ves en chiquito y entrás con un toque.
 - **Dos Espacios a la vez:** en la compu, clic derecho en la pestaña de un Espacio y lo abrís junto al otro, cada uno con su chat.
 - **Chat del Espacio:** con fotos y GIF (varios juntos), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido), 6 tonos para elegir y botones que te llevan a lo que se nombra.
 - **Cada Espacio en su lugar:** los ordenás en carpetas con emoji y color, y si uno te distrae lo **silenciás** por 1 hora, 8 horas o hasta que lo actives: deja de avisarte en la compu y en el celular.
 - **Invitá a quien quieras:** con un **link de 24 horas** entra sin cuenta y sin instalar nada. También podés sumar personas o grupos de Teire.
-- **También en el celular:** en Android y en iPhone el Espacio se abre a pantalla completa, movés la lona con el dedo y el chat se ve entero.
+- **También en el celular:** en Android y en iPhone el Espacio se abre a pantalla completa, lo movés con el dedo y el chat se ve entero.
 
 </details>
 
@@ -149,7 +151,7 @@ Leen el Espacio como un mapa de ideas: las notas, los documentos `.md`, los PDF 
 - **Se revisan entre ellos:** cada uno entrega su tarjeta con la prueba de lo que hizo y la revisa otro. Si programan, la tarjeta lleva su rama de git y su pull request, y avisa si dos van a tocar los mismos archivos.
 - **Se hablan, y te hablan:** usan el chat del Espacio, te preguntan con botones para que contestes con un toque y te llevan a lo que nombran. Lo que esperan de vos aparece en la isla, en **Te necesitan**.
 - **Te piden archivos sin entrar a tu compu:** si al agente de otra persona le falta algo tuyo, te lo pide en el chat. Vos elegís qué subir o le decís que no, y te lo devuelve cambiado sin tocar tu original.
-- **Vos los manejás:** desde su cara pausás, retomás o sacás a un agente (sus tarjetas pasan a otro), lo **seguís por la lona** mientras trabaja, y mirás **en vivo** lo que está probando, con las capturas de cada paso. Si se equivoca, lo frenás con una nota; cuando termina, recorrés la repetición paso a paso.
+- **Vos los manejás:** desde su cara pausás, retomás o sacás a un agente (sus tarjetas pasan a otro), lo **seguís por el Espacio** mientras trabaja, y mirás **en vivo** lo que está probando, con las capturas de cada paso. Si se equivoca, lo frenás con una nota; cuando termina, recorrés la repetición paso a paso.
 - **Si hace falta sumar gente, te preguntan:** un agente puede proponer invitar a uno de tus amigos, pero nadie entra sin que vos toques **Invitar**.
 
 </details>
@@ -432,7 +434,7 @@ En iPhone no están la isla ni la voz de Pepi IA. Todos los pasos, con el atajo 
 <details>
 <summary><b>¿Qué es un Espacio?</b></summary>
 
-Una lona sin bordes para organizar proyectos, estudios o viajes con notas, tableros kanban, documentos, bocetos HTML, gráficos y flechas, junto con tu gente y tus agentes de IA en vivo. Gratis podés crear hasta 3 Espacios propios (5 con Premium) y entrar sin límite a los que te compartan.
+Un lugar sin bordes adentro de Teire. Armás uno para cada proyecto, estudio o viaje, con notas, tableros kanban, documentos, bocetos HTML, gráficos y flechas, junto con tu gente y tus agentes de IA en vivo. Gratis podés crear hasta 3 Espacios propios (5 con Premium) y entrar sin límite a los que te compartan.
 </details>
 
 <details>
