@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teire: your live Space with your people and AI agents, plus your day on an island</title>
-<meta name="description" content="A borderless canvas with notes, kanban boards, HTML sketches, docs, charts, arrows and AI agents working live, plus an island at the top of your screen. Free for Windows, Linux, Android and iPhone.">
+<title>Teire: create live with your people and AI agents, plus your day on an island</title>
+<meta name="description" content="Borderless Spaces with notes, kanban boards, HTML sketches, docs, charts, arrows and AI agents working live, plus an island at the top of your screen. Free for Windows, Linux, Android and iPhone.">
 <link rel="canonical" href="https://useteire.app/en/">
 <link rel="alternate" hreflang="es" href="https://useteire.app/">
 <link rel="alternate" hreflang="en" href="https://useteire.app/en/">
@@ -15,16 +15,16 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_AR">
 <meta property="og:site_name" content="Teire">
-<meta property="og:title" content="Teire: your live Space with your people and AI agents, plus your day on an island">
-<meta property="og:description" content="Your Space to build with your people and your AI agents, plus an island at the top of your screen that looks after the rest of your day. Free.">
+<meta property="og:title" content="Teire: create live with your people and AI agents, plus your day on an island">
+<meta property="og:description" content="Create with your people and your AI agents, all at once, plus an island at the top of your screen that looks after the rest of your day. Free.">
 <meta property="og:url" content="https://useteire.app/en/">
 <meta property="og:image" content="https://useteire.app/img/compartir-caja-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pip, the Teire mascot, surrounded by the cursors of a person and AI agents. Build with your people and your agents.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Teire: your live Space with your people and AI agents, plus your day on an island">
-<meta name="twitter:description" content="Your Space to build with your people and your AI agents, plus an island at the top of your screen that looks after the rest of your day. Free.">
+<meta name="twitter:title" content="Teire: create live with your people and AI agents, plus your day on an island">
+<meta name="twitter:description" content="Create with your people and your AI agents, all at once, plus an island at the top of your screen that looks after the rest of your day. Free.">
 <meta name="twitter:image" content="https://useteire.app/img/compartir-caja-en.jpg">
 <link rel="icon" href="/icono.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/img/icono-96.png" type="image/png" sizes="96x96">
@@ -80,7 +80,7 @@
           "name": "What is a Space?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A borderless canvas to organize projects, study work or trips with notes, kanban boards, docs, HTML sketches, charts and arrows, live with your people and your AI agents. For free you can create up to 3 Spaces of your own (5 with Premium) and join as many shared Spaces as you like."
+            "text": "A borderless place inside Teire. You make one for each project, course or trip, with notes, kanban boards, docs, HTML sketches, charts and arrows, live with your people and your AI agents. For free you can create up to 3 Spaces of your own (5 with Premium) and join as many shared Spaces as you like."
           }
         },
         {
@@ -191,7 +191,8 @@ h1{font-size:clamp(36px,min(5.6vw,8.6svh),84px);max-width:13.5em}.ini .sub{margi
 .foto img,.foto video{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:14px;border:1px solid var(--b)}
 /* la demo: el video va arriba de su primera imagen y aparece cuando ya anda */
 .dm{width:100%;height:100%;position:relative}.foto video{position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}.foto video.demo-anda{opacity:1}.avisa{position:absolute;left:0;width:1px;top:52%;bottom:0;pointer-events:none}
-.dice{position:absolute;inset:calc(60px + 3.2svh) var(--mar) auto;text-align:center;font-size:clamp(34px,min(5.2vw,8svh),78px)}
+.dice{position:absolute;inset:calc(60px + 3.2svh) var(--mar) auto;text-align:center;font-size:clamp(34px,min(4.5vw,8svh),72px)}
+/* las estrellas que aparecen con «Esto es un Espacio» */.estr{position:absolute;inset:0;width:100%;height:100%;fill:var(--t);pointer-events:none}
 
 /* ---------- 2 · vacía ---------- */
 .vac{padding:20svh var(--mar) 8svh;display:grid;gap:14svh}
@@ -293,6 +294,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 26px;padding:26px var(--mar) 34px;bo
 #inicio .notas{animation-name:apaga;animation-range:contain 20% contain 30%}@keyframes apaga{to{opacity:0}}
 #inicio .pz{animation-name:abre;animation-range:contain 24% contain 58%}@keyframes abre{60%{opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
 .foto .s{animation-name:sale;animation-range:contain 30% contain 74%}@keyframes sale{0%{transform:translateY(10%) rotateX(58deg) rotateZ(-38deg) scale(.13);opacity:0}14%{opacity:1}100%{transform:none;opacity:1}}
+#inicio .estr{animation-name:prende;animation-range:contain 44% contain 80%}@keyframes prende{from{opacity:0}}
 #inicio .dice{animation-name:entra;animation-range:contain 66% contain 82%}@keyframes entra{from{transform:translateY(5svh);opacity:0}}
 .fila h3{animation:corre linear both;animation-timeline:--fila;animation-range:cover 0% cover 55%}@keyframes corre{from{transform:translateX(var(--de,-4vw))}}.fila:nth-of-type(even) h3{--de:4vw}
 .lona{animation-name:asoma!important;animation-range:entry 35% contain 3%}@keyframes asoma{from{transform:translateY(12svh) scale(.94);opacity:0}}
@@ -401,6 +403,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 
 <main>
 <section id="inicio"><i class="avisa" id="avisa"></i><div class="pega" data-vivo>
+  <svg class="estr s" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="0" cy="829" r="0.7" opacity="0.6"/><circle cx="852" cy="296" r="1.5" opacity="0.5"/><circle cx="1095" cy="572" r="0.9" opacity="0.4"/><circle cx="1133" cy="628" r="0.7" opacity="0.5"/><circle cx="1476" cy="727" r="0.7" opacity="0.8"/><circle cx="1102" cy="579" r="1.4" opacity="0.7"/><circle cx="596" cy="302" r="1.0" opacity="0.3"/><circle cx="476" cy="386" r="1.0" opacity="0.5"/><circle cx="1167" cy="790" r="0.6" opacity="0.5"/><circle cx="814" cy="379" r="0.9" opacity="0.2"/><circle cx="585" cy="310" r="1.5" opacity="0.5"/><circle cx="265" cy="365" r="0.8" opacity="0.5"/><circle cx="532" cy="478" r="0.8" opacity="0.7"/><circle cx="733" cy="777" r="1.2" opacity="0.5"/><circle cx="808" cy="620" r="1.2" opacity="0.6"/><circle cx="402" cy="528" r="0.8" opacity="0.4"/><circle cx="1272" cy="790" r="0.7" opacity="0.2"/><circle cx="651" cy="138" r="0.7" opacity="0.3"/><circle cx="1012" cy="130" r="1.0" opacity="0.3"/><circle cx="1475" cy="796" r="1.8" opacity="0.7"/><circle cx="1218" cy="248" r="0.6" opacity="0.2"/><circle cx="3" cy="555" r="0.9" opacity="0.5"/><circle cx="1100" cy="214" r="0.9" opacity="0.4"/><circle cx="1431" cy="107" r="0.6" opacity="0.7"/><circle cx="1019" cy="830" r="0.6" opacity="0.3"/><circle cx="1550" cy="509" r="0.9" opacity="0.3"/><circle cx="334" cy="508" r="0.7" opacity="0.6"/><circle cx="1143" cy="448" r="0.6" opacity="0.8"/><circle cx="209" cy="619" r="0.6" opacity="0.7"/><circle cx="1378" cy="893" r="1.7" opacity="0.5"/><circle cx="397" cy="655" r="1.1" opacity="0.3"/><circle cx="648" cy="798" r="0.9" opacity="0.6"/><circle cx="1176" cy="302" r="1.1" opacity="0.3"/><circle cx="499" cy="887" r="1.5" opacity="0.7"/><circle cx="1469" cy="180" r="0.7" opacity="0.5"/><circle cx="892" cy="694" r="1.3" opacity="0.3"/><circle cx="715" cy="149" r="1.1" opacity="0.5"/><circle cx="811" cy="681" r="1.0" opacity="0.2"/><circle cx="478" cy="488" r="0.8" opacity="0.4"/><circle cx="377" cy="594" r="0.6" opacity="0.7"/><circle cx="1317" cy="824" r="1.5" opacity="0.8"/><circle cx="40" cy="686" r="1.3" opacity="0.7"/><circle cx="59" cy="122" r="0.6" opacity="0.3"/><circle cx="15" cy="545" r="0.9" opacity="0.3"/><circle cx="324" cy="607" r="0.8" opacity="0.8"/><circle cx="676" cy="606" r="1.1" opacity="0.4"/><circle cx="98" cy="207" r="1.8" opacity="0.3"/><circle cx="1481" cy="458" r="0.6" opacity="0.6"/><circle cx="273" cy="70" r="0.9" opacity="0.5"/><circle cx="769" cy="894" r="0.6" opacity="0.4"/><circle cx="7" cy="6" r="0.7" opacity="0.3"/><circle cx="1479" cy="700" r="1.1" opacity="0.7"/><circle cx="1540" cy="721" r="1.2" opacity="0.4"/><circle cx="651" cy="447" r="1.0" opacity="0.6"/><circle cx="1064" cy="570" r="1.6" opacity="0.7"/><circle cx="1581" cy="394" r="1.3" opacity="0.8"/><circle cx="572" cy="71" r="1.1" opacity="0.6"/><circle cx="1181" cy="860" r="0.8" opacity="0.3"/><circle cx="1278" cy="94" r="1.7" opacity="0.6"/><circle cx="1138" cy="482" r="1.2" opacity="0.5"/><circle cx="1398" cy="244" r="1.0" opacity="0.4"/><circle cx="300" cy="530" r="0.9" opacity="0.7"/><circle cx="541" cy="615" r="0.8" opacity="0.4"/><circle cx="1473" cy="1" r="0.7" opacity="0.2"/><circle cx="1109" cy="808" r="0.7" opacity="0.8"/><circle cx="1120" cy="158" r="0.7" opacity="0.2"/><circle cx="1299" cy="532" r="0.7" opacity="0.4"/><circle cx="1144" cy="860" r="1.1" opacity="0.7"/><circle cx="1124" cy="660" r="0.7" opacity="0.2"/><circle cx="981" cy="202" r="0.8" opacity="0.3"/><circle cx="992" cy="567" r="0.9" opacity="0.7"/><circle cx="84" cy="622" r="1.1" opacity="0.6"/><circle cx="1287" cy="94" r="1.3" opacity="0.7"/><circle cx="680" cy="780" r="1.5" opacity="0.7"/><circle cx="1373" cy="171" r="0.8" opacity="0.3"/><circle cx="1518" cy="859" r="0.6" opacity="0.4"/><circle cx="1505" cy="783" r="1.0" opacity="0.3"/><circle cx="48" cy="423" r="0.7" opacity="0.4"/><circle cx="770" cy="204" r="0.6" opacity="0.3"/><circle cx="1007" cy="421" r="1.5" opacity="0.5"/></svg>
   <div class="cubo s" aria-hidden="true">
     <svg class="pz s" style="--x:0;--y:-46%" viewBox="0 0 260 250"><g stroke="#A6A6AD" stroke-opacity=".85" stroke-width="1.3" stroke-dasharray="5 4.5" stroke-linejoin="round"><path fill="#151517" d="M130 84Q134 82 138 84L209 124Q213 127 209 130L138 170Q130 174 122 170L51 130Q47 127 51 124L122 84Q126 82 130 84Z"/></g><path d="M130 100L186 128L130 158L74 128Z" fill="#0B0B0C"/></svg>
     <div class="notas s pz2"><div class="nt" style="--k:var(--li)"><i></i><b></b></div><div class="nt b" style="--k:var(--na)"><i></i><b></b></div><div class="nt c" style="--k:#8FB8FF"><i></i><b></b></div></div>
@@ -409,14 +412,14 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
     <svg class="pz s" style="--x:42%;--y:24%" viewBox="0 0 260 250"><path fill="#232327" stroke="#A6A6AD" stroke-opacity=".85" stroke-width="1.3" stroke-dasharray="5 4.5" d="M212 136Q212 129 206 132L138 170Q134 173 134 178V231Q134 238 140 235L208 197Q212 195 212 190Z"/></svg>
   </div>
   <figure class="foto"><div class="s dm"><img src="/assets/portada/demo-en.webp" srcset="/assets/portada/demo-en-chica.webp 1100w,/assets/portada/demo-en.webp 2304w" sizes="(max-width:820px) 100vw, 1240px" width="2304" height="1354" alt="A Teire Space: two agents get a request in the chat and move their cards on the board"><video id="demo" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-v="/assets/portada/demo-en.mp4" data-c="/assets/portada/demo-en-chica.mp4"></video></div></figure>
-  <div class="ini s"><h1>Your Space to build with your people and your agents.</h1>
-    <p class="sub">Notes, boards, files and chats in one place. People and AI agents work there at the same time.</p>
+  <div class="ini s"><h1>Create with your people and your agents, all at once.</h1>
+    <p class="sub">Notes, boards, files and chats in one place, for people and AI agents. What one does, everyone sees right away.</p>
     <div class="acc"><a class="btn ll" href="https://github.com/codewtato/teire-descargas/releases/latest">Download for Windows</a><a class="btn" href="/app/">Open in the browser</a></div><p class="ias"><span>Works with</span><b><svg viewBox="0 0 24 24"><use href="#claude"/></svg>Claude Code</b><b><svg viewBox="0 0 24 24"><use href="#codex"/></svg>Codex</b><b><svg viewBox="0 0 24 24"><use href="#gemini"/></svg>Gemini</b><b><svg viewBox="0 0 24 24"><use href="#cursor"/></svg>Cursor</b><b><svg viewBox="0 0 24 24"><use href="#grok"/></svg>Grok</b><span>and more</span></p></div>
-  <h2 class="dice s">Everything on one endless canvas.</h2>
+  <h2 class="dice s">This is a Space. It never ends.</h2>
 </div></section>
 
 <section class="vac" id="vacia">
-  <header><h2>It starts empty. You fill it.</h2></header>
+  <header><h2>It starts empty. You fill it.</h2><p class="sub">Make one for each thing: a job, a trip, a class. Put whatever you want wherever you want, and bring in your people and your agents.</p></header>
   <article class="fila"><div><h3>Notes</h3><p>Ideas, lists and what you have to do today. They work without internet and without an account.</p></div>
     <div class="dib" data-vivo aria-hidden="true"><div class="hueco"></div><div class="pap" style="--k:var(--am);left:12%;top:13%;height:29%"></div><div class="pap" style="--k:var(--li);left:52%;top:13%;height:45%;animation-delay:.35s"></div><div class="pap" style="--k:var(--v);left:12%;top:46%;height:41%;animation-delay:.7s"></div><div class="pap" style="--k:var(--ce);left:52%;top:62%;height:25%;animation-delay:1.05s"></div></div></article>
   <article class="fila"><div><h3>Saved</h3><p>Links, photos and videos you want to see later, all in one box.</p></div>
@@ -425,7 +428,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
     <div class="dib" data-vivo aria-hidden="true"><div class="via"></div><div class="per" style="--k:var(--li);left:5%"></div><div class="per" style="--k:var(--v);right:5%"></div><div class="va"></div></div></article>
 </section>
 
-<section class="ddd" id="cosas"><h2>A borderless canvas where everything clicks.</h2><div class="cosas">
+<section class="ddd" id="cosas"><h2>Everything fits in a Space.</h2><div class="cosas">
   <article><svg viewBox="0 0 200 110" aria-hidden="true" data-vivo><rect x="38" y="8" width="124" height="94" rx="10" fill="#FBE08A"/><path d="M52 26h74M52 39h92" fill="none" stroke="#141311" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="M52 56h84" fill="none" stroke="#141311" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75" class="es1" pathLength="1"/><path d="M52 86h60" fill="none" stroke="#141311" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75" class="es2" pathLength="1"/><g transform="translate(4 30)"><g class="ra1"><path d="M0 0L5 16L8.5 10L15 7.5Z" fill="#C9B6FF" stroke="#0B0B0C" stroke-width="1.5" stroke-linejoin="round"/><rect x="11" y="13" width="102" height="24" rx="12" fill="#C9B6FF"/><text x="62.0" y="30" text-anchor="middle" style="font:600 15px Geist,system-ui,sans-serif" fill="#141311">Claude Code</text></g></g><g transform="translate(94 70)"><g class="ra2"><path d="M0 0L5 16L8.5 10L15 7.5Z" fill="#5FD4A0" stroke="#0B0B0C" stroke-width="1.5" stroke-linejoin="round"/><rect x="11" y="13" width="88" height="24" rx="12" fill="#5FD4A0"/><text x="55.0" y="30" text-anchor="middle" style="font:600 15px Geist,system-ui,sans-serif" fill="#141311">GPT Astra</text></g></g></svg><h3>Live cursors</h3><p>Your agents and you, all at once.</p></article>
   <article><svg viewBox="0 0 200 110" aria-hidden="true"><g fill="#1B1B1E"><rect x="26" y="14" width="46" height="82" rx="8"/><rect x="77" y="14" width="46" height="82" rx="8"/><rect x="128" y="14" width="46" height="82" rx="8"/></g><path d="M26 28v-6a8 8 0 0 1 8-8h30a8 8 0 0 1 8 8v6z" fill="#FFC86B"/><path d="M77 28v-6a8 8 0 0 1 8-8h30a8 8 0 0 1 8 8v6z" fill="#8FD0FF"/><path d="M128 28v-6a8 8 0 0 1 8-8h30a8 8 0 0 1 8 8v6z" fill="#5FD4A0"/><g fill="#3A3A40"><rect x="31" y="34" width="36" height="20" rx="5"/><rect x="31" y="59" width="36" height="20" rx="5"/><rect x="133" y="34" width="36" height="20" rx="5"/></g><rect x="82" y="34" width="36" height="34" rx="5" fill="#C9B6FF"/><path d="M82 63l11-12 8 8 6-5 11 9a5 5 0 0 1-5 5H87a5 5 0 0 1-5-5z" fill="#0B0B0C" opacity=".55"/></svg><h3>Boards with photos</h3><p>Who does what, and how it's going.</p></article>
   <article><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="24" y="20" width="52" height="34" rx="8" fill="#8FD0FF"/><rect x="124" y="58" width="52" height="34" rx="8" fill="#5FD4A0"/><path d="M80 37h30q20 0 27 13" fill="none" stroke="#F4EFE6" stroke-width="2.5" stroke-dasharray="5 4.5"/><path d="M131 48l8 7 2-11z" fill="#F4EFE6"/><path d="M38 37h24M138 75h24" stroke="#0B0B0C" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg><h3>Arrows</h3><p>Show what depends on what.</p></article>
@@ -433,7 +436,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
   <article><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="24" y="16" width="152" height="80" rx="10" fill="none" stroke="#5A5A62" stroke-width="1.5" stroke-dasharray="5 4.5"/><rect x="92" y="30" width="72" height="52" rx="10" fill="#232327" stroke="#5A5A62"/><rect x="100" y="39" width="36" height="13" rx="6.5" fill="#3A3A40"/><rect x="118" y="58" width="38" height="13" rx="6.5" fill="#5FD4A0"/></svg><h3>Floating chat</h3><p>On top of whatever you're doing.</p></article>
   <article><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="52" cy="55" r="22" fill="#C9B6FF"/><circle cx="148" cy="55" r="22" fill="#FFC86B"/><path d="M78 55h44" stroke="#F4EFE6" stroke-width="2.5" stroke-dasharray="5 4.5"/><g fill="#141311"><circle cx="52" cy="49" r="6.5"/><path d="M40 67a12 9 0 0 1 24 0z"/><circle cx="148" cy="49" r="6.5"/><path d="M136 67a12 9 0 0 1 24 0z"/></g></svg><h3>Invite with a link</h3><p>No account, nothing to install.</p></article>
   <article><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M73 36a33 33 0 1 1-6 24" fill="none" stroke="#5FD4A0" stroke-width="6" stroke-linecap="round"/><path d="M62 24l4 21 19-9z" fill="#5FD4A0"/><path d="M100 38v18l12 8" fill="none" stroke="#F4EFE6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>History</h3><p>14 days to go back.</p></article>
-  <article><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="73" y="8" width="54" height="94" rx="12" fill="#1B1B1E" stroke="#5A5A62" stroke-width="1.5"/><rect x="80" y="20" width="24" height="20" rx="4" fill="#FBE08A"/><rect x="107" y="20" width="13" height="30" rx="4" fill="#C9B6FF"/><rect x="80" y="45" width="24" height="28" rx="4" fill="#8FD0FF"/><rect x="107" y="55" width="13" height="18" rx="4" fill="#5FD4A0"/><path d="M91 92h18" stroke="#A6A6AD" stroke-width="3" stroke-linecap="round"/></svg><h3>On your phone</h3><p>The canvas, full screen.</p></article>
+  <article><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="73" y="8" width="54" height="94" rx="12" fill="#1B1B1E" stroke="#5A5A62" stroke-width="1.5"/><rect x="80" y="20" width="24" height="20" rx="4" fill="#FBE08A"/><rect x="107" y="20" width="13" height="30" rx="4" fill="#C9B6FF"/><rect x="80" y="45" width="24" height="28" rx="4" fill="#8FD0FF"/><rect x="107" y="55" width="13" height="18" rx="4" fill="#5FD4A0"/><path d="M91 92h18" stroke="#A6A6AD" stroke-width="3" stroke-linecap="round"/></svg><h3>On your phone</h3><p>Your Space, full screen.</p></article>
 </div></section>
 
 <section id="agentes"><div class="pega">
@@ -461,7 +464,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 </div></section>
 
 <div class="nubes" aria-hidden="true"></div>
-<section class="crema" id="video"><div class="cab"><h2>Watch it in 38 seconds.</h2><p class="sub">From an idea to a finished website, on the same canvas.</p></div>
+<section class="crema" id="video"><div class="cab"><h2>Watch it in 38 seconds.</h2><p class="sub">From an idea to a finished website, in the same Space.</p></div>
   <div class="cine"><img src="/assets/portada/tapa-en.webp" width="1280" height="720" loading="lazy" alt=""><button class="ver" type="button" data-v="/assets/web/video/espacio-en.mp4"><span>Play with sound</span></button></div></section>
 
 <div class="nubes baja" aria-hidden="true"></div>
@@ -500,7 +503,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
   <p class="nota">If Windows shows a warning when installing, click “More info” and “Run anyway”: the installer doesn't have a paid signature yet.</p></section>
 
 <section id="preguntas"><h2>What people ask us most.</h2><div>
-  <details open><summary>What is a Space?</summary><p>A borderless canvas to organize projects, study work or trips with notes, kanban boards, docs, HTML sketches, charts and arrows, live with your people and your AI agents. For free you can create up to 3 Spaces of your own (5 with <span class="pm">Premium</span>) and join as many shared Spaces as you like.</p></details>
+  <details open><summary>What is a Space?</summary><p>A borderless place inside Teire. You make one for each project, course or trip, with notes, kanban boards, docs, HTML sketches, charts and arrows, live with your people and your AI agents. For free you can create up to 3 Spaces of your own (5 with <span class="pm">Premium</span>) and join as many shared Spaces as you like.</p></details>
   <details><summary>How do I invite someone who doesn't use Teire?</summary><p>Inside your Space tap Share and create a 24-hour link, to view or to edit. Anyone who opens it joins straight from their browser without creating an account or installing anything, and you can close the link whenever you want.</p></details>
   <details><summary>How do AI agents work in a Space?</summary><p>From Settings → AI agents you turn on the local MCP bridge and copy the ready-made command for Claude Code, Codex, Antigravity, Gemini, Grok or Cursor. They join the Space, read its Guide, split the cards and ask you with buttons when they need a decision from you.</p></details>
   <details><summary>Does Teire use tokens?</summary><p>Teire doesn't: notes, boards, the island and the chat with your people work without spending tokens. The ones that use tokens are your agents, from the plan you already have, when they read or write. That's why Teire makes them read as little as possible: a big Space reaches them as a summary (93% less text in one of ours), board changes come back as one line, and each message wakes only the right agent.</p></details>
