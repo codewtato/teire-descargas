@@ -1,0 +1,1 @@
+export{r as abrirEnlace}from"./escritorio-CW-7EpVk.js";
