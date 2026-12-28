@@ -1,1 +1,0 @@
-export{r as abrirPagina}from"./archivosLocales-ClJ6i-4-.js";
