@@ -382,7 +382,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 .k-dl p{position:absolute;top:50%;translate:0 -50%;font-size:clamp(42px,6.4vw,104px);z-index:3}.k-dl .k-iz{right:calc(50% + var(--kc)*.62)}.k-dl .k-de{left:calc(50% + var(--kc)*.62)}
 .k-ce{position:absolute;left:-40px;right:-40px;bottom:0;height:460px;background:url(/assets/portada/cerros.webp) 50% 0/1920px 560px repeat-x}
 .k-dl .k-ce{height:43svh}.k-cr{position:absolute;z-index:3}.k-cr em{position:absolute;left:22px;top:26px;font-style:normal;font-weight:600;font-size:17px;padding:5px 12px;border-radius:14px;background:var(--k);color:#0B0B0C}
-#fin{position:relative;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;overflow:hidden;padding:80px 24px}
+#fin{position:relative;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;overflow:visible;padding:80px 24px}
 @media (max-width:760px){#fijo{--kc:80px}.k-ln .k-pc{display:none}.k-ln .k-mv{display:block}.k-ln text{font-size:21px}.k-dl p{font-size:min(42px,10vw)}.k-ce{height:340px}.k-dl .k-ce{height:43svh}.k-co{border-radius:26px;padding:16px}.k-cr em{font-size:15px}}
 /* sin movimiento, o en un navegador viejo: las escenas quedan una abajo de la otra */
 @supports not ((animation-timeline:view()) and (animation-range:contain 0% contain 100%)){#fijo,#fijo .pega{height:auto;position:relative}.k-es{position:relative;height:100svh}}
@@ -398,8 +398,10 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 }}
 @media (max-width:760px){#fijo{--hm:0px}}
 /* Nubes de puntitos que crecen hasta ser el crema de la sección que sigue. #equipo no se apaga al salir: si no, los puntos se ven a través de las tarjetas */
-#equipo{padding-bottom:4svh;position:relative;z-index:1;animation:none}.nubes{height:640px;margin-top:-250px;position:relative;pointer-events:none;background:url(/assets/portada/nubes.webp) 50% 100%/1920px 640px repeat-x}#video{margin-top:-1px}
-@media (max-width:760px){.nubes{height:440px;margin-top:-130px;background-size:1320px 440px}}
+#equipo{padding-bottom:4svh;position:relative;z-index:1;animation:none}.nubes{height:500px;margin-top:-250px;position:relative;pointer-events:none;background:url(/assets/portada/nubes.webp) 50% 0/1920px 640px repeat-x}#video{margin-top:-1px}
+/* Y al revés al salir del video: el crema se deshace en puntitos hasta el negro de «Cuatro formas» */
+.nubes.baja{margin:-1px 0 -130px;scale:1 -1}#usos{position:relative;z-index:1;border-top:0;animation:none}
+@media (max-width:760px){.nubes{height:344px;margin-top:-130px;background-size:1320px 440px}.nubes.baja{margin:-1px 0 -80px}}
 /* cada escena se abre en onda desde el cubo, con el borde difuminado */
 @property --o{syntax:'<percentage>';inherits:false;initial-value:140%}
 #fijo .k-es.k-a{-webkit-mask:radial-gradient(circle farthest-corner,#000 calc(var(--o) - 40%),transparent var(--o));mask:radial-gradient(circle farthest-corner,#000 calc(var(--o) - 40%),transparent var(--o))}
@@ -412,9 +414,12 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 #fijo .k-es:first-child h2{animation-name:k-tit1}@keyframes k-tit1{0%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-26px)}}
 #fijo .pega .k-es:first-child .k-bor{animation:k-lle linear both;animation-timeline:--fj;animation-range:entry 45% contain 1%}@keyframes k-lle{from{opacity:0;transform:scale(.94)}}
 }}
-/* Los anillos del final */
-#fin .anillos{position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--c)*3.1);height:calc(var(--c)*3.1);translate:-50% -50%;background:url(/assets/portada/anillos.webp) 0 0/100%;-webkit-mask:linear-gradient(transparent 17%,#000 34%,#000 50%,transparent 67%);mask:linear-gradient(transparent 17%,#000 34%,#000 50%,transparent 67%)}#fin{isolation:isolate}
-@media (prefers-reduced-motion:no-preference){#fin .anillos{animation:k-late 9s ease-in-out infinite alternate}}@keyframes k-late{from{transform:scale(.95)}to{transform:scale(1.04)}}
+/* Los anillos del final. Suben por detrás de las preguntas, que los tapan con un vidrio borroso que se afina hacia abajo: así no se cortan */
+#preguntas{position:relative;z-index:1;animation:none}#preguntas::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:min(100%,56svh);background:#0B0B0C8C;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 calc(100% - 15svh),transparent);mask:linear-gradient(#000 calc(100% - 15svh),transparent)}
+#fin .anillos{position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--c)*3.1);height:calc(var(--c)*3.1);translate:-50% -50%;background:url(/assets/portada/anillos.webp) 0 0/100%}#fin{isolation:isolate}
+/* En celulares va sin vidrio y con los anillos quietos: con el equipo frenado daba tirones */
+@media (max-width:820px){#preguntas::before{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none;background:linear-gradient(#0B0B0CB8 calc(100% - 15svh),#0B0B0C00)}}
+@media (min-width:821px) and (prefers-reduced-motion:no-preference){#fin .anillos{animation:k-late 9s ease-in-out infinite alternate}}@keyframes k-late{from{transform:scale(.95)}to{transform:scale(1.04)}}
 </style>
 </head>
 <body>
@@ -503,6 +508,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
 <section class="crema" id="video"><div class="cab"><h2>Watch it in 38 seconds.</h2><p class="sub">From an idea to a finished website, on the same canvas.</p></div>
   <div class="cine"><img src="/assets/portada/tapa-en.webp" width="1280" height="720" loading="lazy" alt=""><button class="ver" type="button" data-v="/assets/web/video/espacio-en.mp4"><span>Play with sound</span></button></div></section>
 
+<div class="nubes baja" aria-hidden="true"></div>
 <section class="ddd" id="usos"><h2>Four real ways to use a Space today.</h2><p class="sub">With agents or friends, even without an account.</p><div class="cosas">
   <article><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="26" y="12" width="148" height="86" rx="10" fill="#232327" stroke="#5A5A62"/><circle cx="38" cy="24" r="3" fill="#FF9B8A"/><circle cx="48" cy="24" r="3" fill="#FFC86B"/><circle cx="58" cy="24" r="3" fill="#5FD4A0"/><rect x="36" y="36" width="60" height="52" rx="6" fill="#C9B6FF"/><path d="M54 54l-8 8 8 8M78 54l8 8-8 8M69 51l-6 22" fill="none" stroke="#141311" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 42h52M108 55h38" fill="none" stroke="#A6A6AD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="105" y="68" width="44" height="20" rx="6" fill="#5FD4A0"/></svg><h3>A website or app</h3><p>Your agents code, you approve.</p></article>
   <article><svg viewBox="0 0 200 110" aria-hidden="true"><g transform="rotate(-7 62 55)"><rect x="34" y="14" width="56" height="76" rx="8" fill="#FF9B8A"/><text x="62" y="38" text-anchor="middle" style="font:600 17px Geist,system-ui,sans-serif" fill="#141311">PDF</text><path d="M46 54h32M46 66h32M46 78h18" fill="none" stroke="#141311" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></g><g transform="rotate(5 134 58)"><rect x="104" y="20" width="62" height="74" rx="8" fill="#FBE08A"/><path d="M116 36h38M116 49h38M116 62h38M116 75h22" fill="none" stroke="#141311" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><rect x="113" y="55.5" width="44" height="13" rx="4" fill="#5FD4A0" opacity=".55"/></g></svg><h3>A class project</h3><p>PDFs, notes and the summary together.</p></article>
@@ -613,7 +619,7 @@ addEventListener('scroll',function(){if(va)return;clearTimeout(t);t=setTimeout(q
    Lo que está clavado no se toca. Si los cuadros no llegan a 40 por segundo, se apaga. */
 if(matchMedia('(hover:hover) and (pointer:fine) and (min-width:821px) and (prefers-reduced-motion:no-preference)').matches)(function(){
 var N='http://www.w3.org/2000/svg',g=d.createElementNS(N,'svg');g.setAttribute('width',0);g.setAttribute('height',0);g.style.position='absolute';g.innerHTML='<filter id="mb" x="0" y="-3%" width="100%" height="106%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 0"/></filter>';d.body.appendChild(g);
-var f=g.querySelector('feGaussianBlur'),L=[].slice.call(d.querySelectorAll('.vac>header,.vac .fila,#cosas,#equipo,#video .cab,#usos,#bajar,#preguntas')),ve=new Set,y=scrollY,k=0,vivo=0,a=0,lento=0,n=0;
+var f=g.querySelector('feGaussianBlur'),L=[].slice.call(d.querySelectorAll('.vac>header,.vac .fila,#cosas,#equipo,#video .cab,#usos,#bajar')),ve=new Set,y=scrollY,k=0,vivo=0,a=0,lento=0,n=0;
 var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting)ve.add(e.target);else{ve.delete(e.target);e.target.style.filter=''}})});L.forEach(function(e){o.observe(e)});
 function fin(){L.forEach(function(e){e.style.filter=''});vivo=0;k=0;a=0}
 function paso(t){var v=Math.abs(scrollY-y),dt=a?t-a:16;y=scrollY;a=t;n++;if(dt>25&&dt<400)lento++;if(n>90){if(lento>n*.3){fin();removeEventListener('scroll',va);return}n=lento=0}
