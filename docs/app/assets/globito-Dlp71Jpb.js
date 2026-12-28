@@ -1,1 +1,0 @@
-export{v as mostrarGlobito,y as pantallaGlobito}from"./globito-D5MzW1HI.js";

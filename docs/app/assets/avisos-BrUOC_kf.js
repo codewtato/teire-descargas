@@ -1,0 +1,1 @@
+export{t as aviso}from"./avisos-DRmqrlm0.js";
