@@ -104,7 +104,7 @@ Es una app gratis para **Windows, Linux, Android e iPhone**, en español y en in
 - **Un chat con el cliente**, aparte del chat de tu equipo.
 - **Traés cosas de tus otros Espacios** arrastrándolas: se copian y el original queda donde estaba.
 
-Gratis podés tener **3 clientes**, y con Premium **10**. No ocupan lugar entre tus otros Espacios. Por ahora está en la [versión web](https://useteire.app/app/); a la app llega con la próxima versión.
+Gratis podés tener **3 clientes**, y con Premium **10**. No ocupan lugar entre tus otros Espacios. Está en la app para Windows y Linux desde la 0.48.0, y en la [versión web](https://useteire.app/app/).
 
 </details>
 
