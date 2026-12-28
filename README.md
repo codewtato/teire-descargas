@@ -94,6 +94,20 @@ Es una app gratis para **Windows, Linux, Android e iPhone**, en español y en in
 
 </details>
 
+<details>
+<summary><b>Mostrarle tu trabajo a un cliente (nuevo)</b></summary>
+<br>
+
+- **Cada cliente tiene su Espacio.** Le mandás un link y entra desde el navegador, sin cuenta y sin instalar nada.
+- **Ve todo lo que ponés ahí**, menos lo que dejás en la sección **«Solo vos»** y lo que hicieron tus agentes, que se muestra solo si vos querés. Con **«Ver como cliente»** mirás lo mismo que él.
+- **Le pedís que apruebe algo:** toca «Aprobar» o pide un cambio, y ese cambio te queda como tarjeta en tu tablero.
+- **Un chat con el cliente**, aparte del chat de tu equipo.
+- **Traés cosas de tus otros Espacios** arrastrándolas: se copian y el original queda donde estaba.
+
+Gratis podés tener **3 clientes**, y con Premium **10**. No ocupan lugar entre tus otros Espacios. Por ahora está en la [versión web](https://useteire.app/app/); a la app llega con la próxima versión.
+
+</details>
+
 ## Un equipo de agentes que se organiza con vos
 
 <p align="center"><picture>
@@ -346,6 +360,7 @@ Opcional, para quien quiere darle su toque. Todo lo importante es gratis.
 - **Tu marca Premium:** el cubo de Teire, el aro de tu foto y tu nombre en un degradé de verde a violeta.
 - **Colores para tus notas**, para la isla y para el orbe de Pepi IA, y la **isla de vidrio** o **pegada arriba**, como un notch.
 - **5 Espacios propios** en vez de 3.
+- **10 clientes** en vez de 3, cada uno con su Espacio.
 - **El triple de pedidos** a Pepi IA.
 
 Se paga con **Mercado Pago** o **PayPal**, y **se lo podés regalar a un amigo** por 1, 3, 6 o 12 meses.
