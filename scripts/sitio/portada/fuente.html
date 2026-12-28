@@ -418,17 +418,21 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)d.addEventListener('cl
   requestAnimationFrame(function paso(t){if(!sigue)return;t0=t0||t;var k=Math.min(1,(t-t0)/ms),q=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;
     scrollTo(0,y+(s.getBoundingClientRect().top+scrollY-y)*q);if(k<1)requestAnimationFrame(paso);else{corta();location.hash=a.hash}})});
 /* Imán suave: cuando la persona suelta el scroll cerca de donde empieza (o termina) una sección, la página se acomoda ahí. Solo hacia donde venía,
-   nunca la devuelve, y cualquier toque lo corta. No corre con las teclas, con los links ni si pidieron menos movimiento. */
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function(){var y0=0,ult=scrollY,us=false,toca=false,va=0,t=0; // ult: la última posición quieta
+   nunca la devuelve, y cualquier toque lo corta. No corre con las teclas, con los links ni si pidieron menos movimiento.
+   Con el dedo tira más fuerte (pedido de Tato, 28/12): en las escenas largas también frena donde termina cada paso (ESC: qué parte del recorrido), porque de una deslizada se quedaba a mitad de camino y el imán no se notaba. */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function(){var y0=0,ult=scrollY,us=false,toca=false,dedo=false,va=0,t=0,ESC={inicio:[.86],agentes:[.21,.43,.8],pepi:[.4],isla:[.7]}; // ult: la última posición quieta
 function corta(){if(va){cancelAnimationFrame(va);va=0;ult=scrollY}}
-function empieza(e){corta();if(e.ctrlKey)return;if(!us){us=true;y0=ult}}
+function empieza(e){corta();if(e.ctrlKey)return;dedo=e.type==='touchmove';if(!us){us=true;y0=ult}}
 function alto(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
-function puntos(){var h=innerHeight,p=[];[].forEach.call(d.querySelectorAll('main>section'),function(s){var a=alto(s),H=s.offsetHeight;p.push(a);if(H>h*1.08)p.push(a+H-h)});
- [].forEach.call(d.querySelectorAll('.vac .fila'),function(f){var H=f.offsetHeight;if(H<h)p.push(alto(f)-(h-H)/2)});return p}
+/* cada punto: [dónde, desde qué distancia tira, en pantallas] */
+function puntos(){var h=innerHeight,lej=dedo?.66:.34,p=[];[].forEach.call(d.querySelectorAll('main>section'),function(s){var a=alto(s),H=s.offsetHeight,f=s.id==='preguntas'?.34:lej;p.push([a,lej]);if(H>h*1.08)p.push([a+H-h,f]);
+  if(dedo&&ESC[s.id]&&H>h*2.5)ESC[s.id].forEach(function(q){p.push([a+q*(H-s.querySelector('.pega,.clava').offsetHeight),.85])})});
+ [].forEach.call(d.querySelectorAll('.vac .fila'),function(f){var H=f.offsetHeight;if(H<h)p.push([alto(f)-(h-H)/2,lej])});return p}
 function suelta(){if(!us||toca||va)return;us=false;var y=scrollY,h=innerHeight,s=y>y0?1:-1,m=null;if(Math.abs(y-y0)<4||y+h>=d.documentElement.scrollHeight-2)return;
- puntos().forEach(function(p){var falta=(p-y)*s;if(Math.abs(falta)<3){m=y;return}if(falta>0?falta<h*.34:(y0-p)*s<-2&&-falta<h*.16)if(m===null||Math.abs(p-y)<Math.abs(m-y))m=p});
- if(m===null||Math.abs(m-y)<3)return;var t0=0,ms=Math.min(1300,750+Math.abs(m-y)*1.5);va=requestAnimationFrame(function paso(k){t0=t0||k;var q=Math.min(1,(k-t0)/ms);scrollTo(0,y+(m-y)*(.5-Math.cos(q*Math.PI)/2));va=q<1?requestAnimationFrame(paso):0;if(!va)ult=scrollY})}
-function quieta(){suelta();if(!va&&!toca)ult=scrollY}
+ puntos().forEach(function(x){var p=x[0],falta=(p-y)*s;if(Math.abs(falta)<3){m=y;return}if(falta>0?falta<h*x[1]:(y0-p)*s<-2&&-falta<h*(dedo?.2:.16))if(m===null||Math.abs(p-y)<Math.abs(m-y))m=p});
+ if(m===null||Math.abs(m-y)<3)return;var t0=0,ms=dedo?Math.min(1000,480+Math.abs(m-y)):Math.min(1300,750+Math.abs(m-y)*1.5);va=requestAnimationFrame(function paso(k){t0=t0||k;var q=Math.min(1,(k-t0)/ms);scrollTo(0,y+(m-y)*(.5-Math.cos(q*Math.PI)/2));va=q<1?requestAnimationFrame(paso):0;if(!va)ult=scrollY})}
+/* si el teléfono se traba un instante, el aviso de «quieta» llega con la página todavía en viaje: se mira dos cuadros después y, si se movió, se espera otra vez */
+function quieta(){var y=scrollY;requestAnimationFrame(function(){requestAnimationFrame(function(){if(va||toca)return;if(Math.abs(scrollY-y)>1){clearTimeout(t);t=setTimeout(quieta,110);return}suelta();if(!va)ult=scrollY})})}
 addEventListener('wheel',empieza,{passive:true});addEventListener('touchstart',function(){toca=true;corta();us=false},{passive:true});addEventListener('touchmove',empieza,{passive:true});
 ['touchend','touchcancel'].forEach(function(k){addEventListener(k,function(e){toca=e.touches.length>0;clearTimeout(t);t=setTimeout(quieta,110)},{passive:true})});
 ['pointerdown','keydown','click'].forEach(function(k){addEventListener(k,function(e){corta();if(e.pointerType!=='touch')us=false})});
