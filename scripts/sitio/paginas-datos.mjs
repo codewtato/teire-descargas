@@ -266,6 +266,10 @@ export const PAGINAS = [
             ["ley", ["Ley y contacto", "Governing law and contact"], [
                 `<p>Este acuerdo se rige por las leyes de la República Argentina. Si cambiamos algo importante, te avisamos en la app antes de que empiece a valer. Para cualquier consulta, escribinos a ${CORREO}.</p>`,
                 `<p>This agreement is governed by the laws of the Argentine Republic. If we change something important, we'll tell you in the app before it takes effect. For any question, write to us at ${CORREO}.</p>`]],
+            // La licencia de la música y de las voces del video de la portada obliga a nombrarlas: van acá y no abajo del video (tato, 29/12).
+            ["creditos", ["Créditos del video", "Video credits"], [
+                `<p>Video de la portada. Música: «Let’s Bounce», de 1000 Handz, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, editada. Voz con IA: Fish Audio, con voces de <a href="https://www.openslr.org/61/">OpenSLR 61</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>`,
+                `<p>Home page video. Music: “Let’s Bounce” by 1000 Handz, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited. AI voice: Fish Audio, with voices from <a href="https://www.openslr.org/61/">OpenSLR 61</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>`]],
         ],
     },
 
