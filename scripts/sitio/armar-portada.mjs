@@ -45,7 +45,7 @@ for (const l of ["es", "en"]) {
         .replace(/hreflang="OTRO" lang="OTRO">OTROTXT/, en ? 'hreflang="es" lang="es" aria-label="Leer en español">ES' : 'hreflang="en" lang="en" aria-label="Read in English">EN')
         .replace(/https:\/\/useteire\.app\/app\/"/g, '/app/"')
         .replace(/media\/geist\.woff2/g, LETRA)
-        .replace(/media\/(espacio-e[sn]\.mp4)/g, "/assets/web/video/$1")
+        .replace(/media\/(espacio-e[sn](?:-chica)?\.mp4)/g, "/assets/web/video/$1")
         .replace(/(["(\s,])media\//g, "$1/assets/portada/")
         .replace("</body>", () => RECUERDA + "</body>");
 
