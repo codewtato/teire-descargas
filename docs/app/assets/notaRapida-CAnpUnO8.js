@@ -1,0 +1,1 @@
+export{a as pantallaNotaRapida}from"./notaRapida-Ds2BIkoc.js";
