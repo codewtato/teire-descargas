@@ -89,7 +89,8 @@ Un Espacio no termina nunca. Armás uno para cada cosa: un trabajo, un viaje, un
 - **Sin internet también:** lo que hacés en un Espacio queda en tu equipo y se sube solo cuando vuelve la conexión, aunque cierres Teire.
 - **Un Espacio adentro de otro:** vinculás un Espacio adentro de otro o en la tarjeta de un tablero, lo ves en chiquito y entrás con un toque.
 - **Dos Espacios a la vez:** en la compu, clic derecho en la pestaña de un Espacio y lo abrís junto al otro, cada uno con su chat.
-- **Chat del Espacio:** con fotos y GIF (varios juntos), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido), 6 tonos para elegir y botones que te llevan a lo que se nombra.
+- **Ver en grande:** doble clic en una foto, una página o un documento y lo ves en grande, solo en tu pantalla. Si escribís en el chat, el mensaje va con eso.
+- **Chat del Espacio:** abajo y siempre a mano, o al costado con un botón. Tocás la cara de una persona o de un agente y ves solo su charla y lo que está haciendo. Con fotos y GIF (varios juntos), respuestas a un mensaje puntual, dictado por voz (Beta), menciones con `@` (con su propio sonido), 6 tonos para elegir y botones que te llevan a lo que se nombra.
 - **Cada Espacio en su lugar:** los ordenás en carpetas con emoji y color, y si uno te distrae lo **silenciás** por 1 hora, 8 horas o hasta que lo actives: deja de avisarte en la compu y en el celular.
 - **Invitá a quien quieras:** con un **link de 24 horas** entra sin cuenta y sin instalar nada. También podés sumar personas o grupos de Teire.
 - **También en el celular:** en Android y en iPhone el Espacio se abre a pantalla completa, lo movés con el dedo y el chat se ve entero.
@@ -358,7 +359,7 @@ Opcional, para quien quiere darle su toque. Todo lo importante es gratis.
 
 - **Turno noche:** tus agentes hacen las tarjetas que dejaste en fila mientras dormís, y a la mañana aprobás o devolvés cada una. La primera noche es gratis.
 - **El Guardarropa de Pepi:** 11 prendas y 12 outfits en 3D, con varios colores.
-- **17 temas** para toda la app, en claro y en oscuro: **Teire**, **Metal**, **Metal con luz**, **Brasa**, **Acuarela** y doce degradés que se funden y se corren despacio (Medianoche, Aurora, Cosmos, Neón, Océano, Bosque, Menta, Lavanda, Amor, Atardecer, Durazno y Eclipse). Y si ninguno te convence, **armás el tuyo**: partís de una paleta lista o tocás «¡Sorprendeme!», ajustás los colores viéndolo en vivo y lo compartís con un código. Sin Premium los podés **probar un minuto**.
+- **9 temas** para toda la app, en claro y en oscuro: **Teire** y ocho degradés que se mueven despacio y tiñen toda la app (Ciclón, Tifón, Zonda, Marea, Espectro, Prisma, Cromo y Pluma). Y si ninguno te convence, **armás el tuyo**: partís de una paleta lista o tocás «¡Sorprendeme!», ajustás los colores viéndolo en vivo y lo compartís con un código. Sin Premium los podés **probar un minuto**.
 - **Tu marca Premium:** el cubo de Teire, el aro de tu foto y tu nombre en un degradé de verde a violeta.
 - **Colores para tus notas**, para la isla y para el orbe de Pepi IA, y la **isla de vidrio** o **pegada arriba**, como un notch.
 - **5 Espacios propios** en vez de 3.
