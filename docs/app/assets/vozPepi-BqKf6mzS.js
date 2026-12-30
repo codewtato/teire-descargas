@@ -1,0 +1,1 @@
+import{h as e,m as t,t as n,y as r}from"./sonidosPepi-DzfdfTW3.js";var i=e=>n(e),a=n=>{let a=e().find(e=>e.id===n);if(!a||!t(a))return;let o=r(a);i(o>0&&o%7==0?`racha`:`habito`)};export{i as n,a as t};
