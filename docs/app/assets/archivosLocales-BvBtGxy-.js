@@ -1,1 +1,0 @@
-export{r as abrirPagina}from"./archivosLocales-C2Q69FyM.js";
