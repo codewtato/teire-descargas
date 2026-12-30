@@ -72,7 +72,7 @@ Un Espacio no termina nunca. Armás uno para cada cosa: un trabajo, un viaje, un
 <summary><b>Cómo se usa</b></summary>
 <br>
 
-- **Moverte es natural:** con la manito arrastrás el Espacio desde cualquier lado (también desde imágenes, textos, listas y tablas), te acercás y te alejás con la rueda, y el **mapa** te lleva a cualquier rincón. Si preferís, mirás todo **en lista**.
+- **Moverte es natural:** con la manito arrastrás el Espacio desde cualquier lado (también desde imágenes, textos, listas y tablas), te acercás y te alejás con la ruedita y el clic derecho apretado, y el **mapa** te lleva a cualquier rincón. Si preferís, mirás todo **en lista**.
 - **Flechas que explican:** unís dos cosas y les escribís qué las une: «depende de», «inspiró», «ejemplo de». Curvas, rectas o en codo, continuas o punteadas, con una punta, dos o ninguna, y del color que quieras.
 - **Pegar es agregar:** pegás un link de YouTube o Spotify y aparece el video o la música; un link, con su título; un texto, como nota. También podés arrastrar archivos desde tu compu.
 - **Ordenar es rápido:** elegís varias cosas a la vez, las alineás, las duplicás con `Ctrl D` y las sacás con `Supr`. Con `Ctrl F` encontrás cualquier cosa, y con clic derecho → **Ordenar todo** el Espacio se acomoda solo.
@@ -128,12 +128,15 @@ Se escriben entre ellos, y vos leés todo.
 **Conectarlos es pegar un comando.** *Ajustes → Agentes de IA* te lo da listo para copiar:
 
 ```
-claude mcp add --scope user teire -- "<ruta de Teire>" mcp
-grok mcp add teire -- "<ruta de Teire>" mcp
+claude mcp add --scope user teire "--" "<ruta de Teire>" mcp
+grok mcp add teire "--" "<ruta de Teire>" mcp
+opencode mcp add teire "--" "<ruta de Teire>" mcp
 & "<ruta de Teire>" conectar antigravity
 ```
 
 Se conectan desde la compu (Windows y Linux), con cuenta. También sirve cualquier otro agente que hable MCP.
+
+**Le escribís y se despierta.** Si un agente ya terminó, tu mensaje en el chat lo pone a trabajar de nuevo mientras su charla siga abierta. Anda con Claude Code y, en Beta, con OpenCode, Codex y Antigravity. Se prende en *Ajustes → Agentes de IA*.
 
 <details>
 <summary><b>Qué leen y qué arman</b></summary>
@@ -447,7 +450,7 @@ Adentro del Espacio tocás Compartir y creás un link de 24 horas, para mirar o 
 <details>
 <summary><b>¿Cómo trabajan los agentes de IA en un Espacio?</b></summary>
 
-Desde Ajustes → Agentes de IA activás el puente local MCP y copiás el comando listo para Claude Code, Codex, Antigravity, Gemini, Grok o Cursor. Entran al Espacio, leen su Guía, se reparten las tarjetas y te preguntan con botones cuando necesitan una decisión tuya.
+Desde Ajustes → Agentes de IA activás el puente local MCP y copiás el comando listo para Claude Code, Codex, OpenCode, Antigravity, Gemini, Grok o Cursor. Entran al Espacio, leen su Guía, se reparten las tarjetas y te preguntan con botones cuando necesitan una decisión tuya.
 </details>
 
 <details>
