@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--CABEZA-->
+<script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('cel')</script>
 <meta name="theme-color" content="#0B0B0C">
 <link rel="preload" href="media/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -44,7 +45,7 @@ html::-webkit-scrollbar{display:none}/* nada se selecciona, salvo las respuestas
 .nt{animation:cae 6s cubic-bezier(.5,0,.75,.6) infinite both paused}.nt.b{animation-delay:2s}.nt.c{animation-delay:4s}
 /* nacen por debajo de la barra de arriba, que las tapaba */@keyframes cae{0%{transform:translateY(-22%) rotate(-5deg) scale(.82);opacity:0}8%{opacity:1}34%{transform:translateY(150%) rotate(3deg);opacity:1}46%,100%{transform:translateY(390%) scale(.8);opacity:0}}
 .ini{position:absolute;inset:auto 0 0;padding:0 var(--mar) 6svh;text-align:center;display:grid;justify-items:center}
-h1{font-size:clamp(36px,min(5.6vw,8.6svh),84px);max-width:13.5em}.ini .sub{margin:2.2svh 0 3svh}.acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+h1{font-size:clamp(36px,min(5.6vw,8.6svh),84px);max-width:13.5em}.ini .sub{margin:2.2svh 0 3svh}.acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.encel,.cel .ini .acc:not(.encel){display:none}.cel .ini .encel{display:flex}button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 .ias{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:3svh;font-size:15px;color:var(--t2)}.ias b{display:flex;align-items:center;gap:7px;font-weight:500;color:var(--t)}.ias svg{width:20px;height:20px}
 .foto{position:absolute;left:50%;top:50%;width:min(88vw,1240px,112svh);aspect-ratio:2304/1355;margin:0;translate:-50% -36%;perspective:1400px}
 .foto img,.foto video{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:14px;border:1px solid var(--b)}
@@ -273,7 +274,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
   <figure class="foto"><div class="s dm"><img src="media/demo-es.webp" srcset="media/demo-es-chica.webp 1100w,media/demo-es.webp 2304w" sizes="(max-width:820px) 100vw, 1240px" width="2304" height="1354" alt="Un Espacio de Teire: en el chat le piden algo a dos agentes, y ellos mueven sus tarjetas en el tablero" data-alt-en="A Teire Space: two agents get a request in the chat and move their cards on the board"><video id="demo" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-v="media/demo-es.mp4" data-c="media/demo-es-chica.mp4"></video></div></figure>
   <div class="ini s"><h1 data-en="Create with your people and your agents, all at once.">Creá con tu gente y tus agentes, todos a la vez.</h1>
     <p class="sub" data-en="Notes, boards, files and chats in one place, for people and AI agents. What one does, everyone sees right away.">Notas, tableros, archivos y chats en un solo lugar, para personas y agentes de IA. Lo que hace uno, lo ven todos en el momento.</p>
-    <div class="acc"><a class="btn ll" href="https://github.com/codewtato/teire-descargas/releases/latest" data-en="Download for Windows">Descargar para Windows</a><a class="btn" href="https://useteire.app/app/" data-en="Open in the browser">Abrir en el navegador</a></div><p class="ias"><span data-en="Works with">Funciona con</span><b><svg viewBox="0 0 24 24"><use href="#claude"/></svg>Claude Code</b><b><svg viewBox="0 0 24 24"><use href="#codex"/></svg>Codex</b><b><svg viewBox="0 0 24 24"><use href="#gemini"/></svg>Gemini</b><b><svg viewBox="0 0 24 24"><use href="#cursor"/></svg>Cursor</b><b><svg viewBox="0 0 24 24"><use href="#grok"/></svg>Grok</b><span data-en="and more">y más</span></p></div>
+    <div class="acc"><a class="btn ll" href="https://github.com/codewtato/teire-descargas/releases/latest" data-en="Download for Windows">Descargar para Windows</a><a class="btn" href="https://useteire.app/app/" data-en="Open in the browser">Abrir en el navegador</a></div><div class="acc encel"><a class="btn ll" href="https://useteire.app/app/" data-en="Try it on your phone">Probala en el celu</a><button class="btn" id="alacompu" type="button" data-en="Send the link to my computer">Mandarme el link a la compu</button></div><p class="ias"><span data-en="Works with">Funciona con</span><b><svg viewBox="0 0 24 24"><use href="#claude"/></svg>Claude Code</b><b><svg viewBox="0 0 24 24"><use href="#codex"/></svg>Codex</b><b><svg viewBox="0 0 24 24"><use href="#gemini"/></svg>Gemini</b><b><svg viewBox="0 0 24 24"><use href="#cursor"/></svg>Cursor</b><b><svg viewBox="0 0 24 24"><use href="#grok"/></svg>Grok</b><span data-en="and more">y más</span></p></div>
   <h2 class="dice s" data-en="This is a Space. It never ends.">Esto es un Espacio. No termina nunca.</h2>
 </div></section>
 
@@ -472,6 +473,11 @@ var cerca=new IntersectionObserver(function(l){if(!l[l.length-1].isIntersecting)
 var ve=false;function anda(){if(ve&&!document.hidden){if(!v.src)v.src=innerWidth<821?v.dataset.c:v.dataset.v;var p=v.play();if(p)p.catch(function(){})}else v.pause()}
 v.addEventListener('playing',function(){v.classList.add('demo-anda')});document.addEventListener('visibilitychange',anda);
 new IntersectionObserver(function(l){ve=l[l.length-1].isIntersecting;if(!ve&&v.src)v.currentTime=0;anda()}).observe(document.getElementById('avisa'))})();
+/* En el celu: el link se manda a la compu con el menú de compartir; si no hay, se copia. */
+(function(){var b=document.getElementById('alacompu'),en=document.documentElement.lang==='en',u='https://useteire.app/'+(en?'en/':''),t=b.textContent;
+function dice(x){b.textContent=x;setTimeout(function(){b.textContent=t},3500)}
+function copia(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){dice(en?'Link copied. Open it on your computer':'Link copiado. Abrilo en tu compu')},function(){dice('useteire.app')});else dice('useteire.app')}
+b.addEventListener('click',function(){if(!navigator.share)return copia();navigator.share({title:'Teire',text:en?'Teire, to open on the computer:':'Teire, para abrir en la compu:',url:u}).catch(function(e){if(e&&e.name!=='AbortError')copia()})})})();
 </script>
 </body>
 </html>
