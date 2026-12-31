@@ -1,11 +1,11 @@
 {
-  "version": "0.51.1",
-  "createdAt": "2026-12-31T19:42:03.092Z",
+  "version": "0.51.2",
+  "createdAt": "2026-12-31T20:05:00.927Z",
   "minShellVersion": "0.51.0",
-  "commit": "5d5bc8abc8f5cdb1eb9b47cf44c8b79ddd0b18bc",
+  "commit": "f602008c817054a5f58aaa9532e931e4f27d25f8",
   "archive": {
-    "url": "https://useteire.app/pantallas/oficial/bundle-0.51.1.tar.gz",
-    "sha256": "3cab7da9f151f8254f0cc4baa47bf7e7c684ee6a65beefbcf14f32b81402af60",
-    "size": 2797119
+    "url": "https://useteire.app/pantallas/oficial/bundle-0.51.2.tar.gz",
+    "sha256": "0f0e1f882fb4f901ceae758122bb6497865d549332dc3ed53839e7f1b9d8e666",
+    "size": 2797244
   }
 }
