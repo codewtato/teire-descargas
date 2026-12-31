@@ -1,1 +1,0 @@
-export{r as abrirPagina}from"./archivosLocales-CORFB6_7.js";

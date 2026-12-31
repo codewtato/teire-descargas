@@ -1,0 +1,1 @@
+export{r as abrirEnlace}from"./escritorio-Dwjd3lea.js";
