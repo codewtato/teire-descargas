@@ -1,0 +1,1 @@
+export{r as abrirPagina}from"./archivosLocales-awLaF0h7.js";
