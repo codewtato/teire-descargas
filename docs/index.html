@@ -136,7 +136,7 @@
           "name": "¿Qué hacen con mis datos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No mostramos publicidad, no usamos analíticas ni vendemos datos, y las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado."
+            "text": "No mostramos publicidad ni vendemos datos: del sitio contamos solo cuántas visitas y descargas hay por día, sin cookies y sin saber quién sos. Las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado."
           }
         }
       ]
@@ -144,7 +144,7 @@
   ]
 }
 </script>
-<script>try{if(!localStorage.getItem('idioma-sitio')&&!/bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent)&&!/^es/i.test(navigator.language||'es'))location.replace('/en/'+location.search+location.hash)}catch(e){}</script>
+<script>try{if(!localStorage.getItem('idioma-sitio')&&!/bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent)&&!/^es/i.test(navigator.language||'es')){var r=document.referrer,s=location.search;location.replace('/en/'+s+(s?'&':'?')+'viene='+encodeURIComponent(r?new URL(r).hostname:'')+location.hash)}}catch(e){}</script>
 
 <script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('cel')</script>
 <meta name="theme-color" content="#0B0B0C">
@@ -512,7 +512,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
   <details><summary><span>¿Teire es gratis? ¿Qué suma <span class="pm">Premium</span>?</span></summary><p>Sí, todo lo esencial es gratis: 3 Espacios propios, 3 clientes a los que mostrarles tu trabajo, agentes de IA, la isla, tareas, calendario, hábitos y listas compartidas. <span class="pm">Premium</span> es opcional y suma el Turno noche (tus agentes hacen las tarjetas que dejás en fila mientras dormís), el Guardarropa de Pepi, 5 Espacios propios, hasta 10 clientes, temas para toda la app y 60 pedidos por día a Pepi IA en vez de 20.</p></details>
   <details><summary>¿En qué dispositivos anda?</summary><p>En Windows y Linux, con la isla arriba de la pantalla. En Android, por ahora se instala como web: abrís useteire.app/app en Chrome y tocás «Agregar a la pantalla principal». En iPhone, abrís useteire.app/app en Safari y la agregás a la pantalla de inicio. También anda en cualquier navegador, sin instalar nada. Está en español y en inglés; Pepi IA, por ahora, solo en español.</p></details>
   <details><summary>¿Necesito una cuenta o internet?</summary><p>No. Sin cuenta, tus notas y tareas quedan solo en tu equipo y funcionan sin internet. Con cuenta (correo, Google, Discord o GitHub) sincronizás entre tus dispositivos, usás la isla y compartís Espacios y listas. Si se corta internet, lo que hacés se sube solo cuando vuelve.</p></details>
-  <details><summary>¿Qué hacen con mis datos?</summary><p>No mostramos publicidad, no usamos analíticas ni vendemos datos, y las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado.</p></details>
+  <details><summary>¿Qué hacen con mis datos?</summary><p>No mostramos publicidad ni vendemos datos: del sitio contamos solo cuántas visitas y descargas hay por día, sin cookies y sin saber quién sos. Las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado.</p></details>
 </div></section>
 
 <section id="fin"><div class="cubo" aria-hidden="true" style="color:var(--t)"><div class="anillos"></div>
@@ -622,5 +622,6 @@ function copia(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(fu
 b.addEventListener('click',function(){if(!navigator.share)return copia();navigator.share({title:'Teire',text:en?'Teire, to open on the computer:':'Teire, para abrir en la compu:',url:u}).catch(function(e){if(e&&e.name!=='AbortError')copia()})})})();
 </script>
 <script>document.getElementById('idi').addEventListener('click',function(){try{localStorage.setItem('idioma-sitio',this.lang)}catch(e){}})</script>
+<script src="/assets/contar.js" defer></script>
 </body>
 </html>

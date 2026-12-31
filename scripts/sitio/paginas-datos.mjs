@@ -16,19 +16,19 @@ const FUNCION_GUARDAR = "https://zggniboficpdfqvbpexu.supabase.co/functions/v1/n
 export const PAGINAS = [
     // ------------------------------------------------------------------ Privacidad
     {
-        id: "privacidad", legal: true, fecha: ["27 de diciembre de 2026", "December 27, 2026"],
+        id: "privacidad", legal: true, fecha: ["30 de diciembre de 2026", "December 30, 2026"],
         slug: ["privacidad", "privacy"],
         nav: ["Privacidad", "Privacy"],
         titulo: ["Política de privacidad · Teire", "Privacy policy · Teire"],
         descripcion: [
-            "Qué datos guarda Teire, para qué los usa y con quién se comparten. Sin publicidad, sin analíticas y sin venta de datos.",
-            "What data Teire stores, what it uses it for and who it's shared with. No ads, no analytics and no selling of data.",
+            "Qué datos guarda Teire, para qué los usa y con quién se comparten. Sin publicidad, sin rastreo y sin venta de datos.",
+            "What data Teire stores, what it uses it for and who it's shared with. No ads, no tracking and no selling of data.",
         ],
         h1: ["Política de privacidad", "Privacy policy"],
         resumen: [
             ["Sin cuenta, tus notas quedan solo en tu equipo.", "Without an account, your notes stay on your device only."],
             ["Con cuenta, guardamos lo necesario para sincronizar y compartir.", "With an account, we store what's needed to sync and share."],
-            ["No hay publicidad, analíticas ni venta de datos.", "There are no ads, no analytics and no selling of data."],
+            ["No hay publicidad ni venta de datos. En el sitio contamos solo cuántas visitas y descargas hay por día.", "There are no ads and no selling of data. On the website we only count how many visits and downloads there are per day."],
             ["Las notas con PIN se cifran en tu equipo: no las podemos leer.", "PIN-protected notes are encrypted on your device: we can't read them."],
             ["Lo que le pedís a Pepi IA lo procesa Google Gemini. Lo que dictás, Groq o Google Gemini.", "What you ask Pip AI is processed by Google Gemini. What you dictate, by Groq or Google Gemini."],
         ],
@@ -99,14 +99,14 @@ export const PAGINAS = [
 <li>Para cuidar Teire: evitar abusos y spam, y poner límites diarios de uso, por ejemplo a los pedidos a Pepi IA.</li>
 <li>Para contestarte cuando nos escribís desde Ayuda.</li>
 </ul>
-<p><strong>No mostramos publicidad, no vendemos tus datos y no usamos herramientas de analítica ni de seguimiento</strong>, ni en la app ni en este sitio.</p>`,
+<p><strong>No mostramos publicidad, no vendemos tus datos y no te seguimos</strong>, ni en la app ni en este sitio. Del sitio contamos solo cuántas visitas y descargas hay por día (está explicado en «Este sitio»).</p>`,
                 `<ul>
 <li>To make the app work: store and sync your things, share them with whoever you choose and send you the notifications you asked for.</li>
 <li>To charge for Premium and deliver gifts.</li>
 <li>To look after Teire: prevent abuse and spam, and set daily usage limits, for example on Pip AI requests.</li>
 <li>To reply when you write to us from Help.</li>
 </ul>
-<p><strong>We don't show ads, we don't sell your data and we don't use analytics or tracking tools</strong>, neither in the app nor on this website.</p>`]],
+<p><strong>We don't show ads, we don't sell your data and we don't track you</strong>, neither in the app nor on this website. On the website we only count how many visits and downloads there are per day (see “This website”).</p>`]],
             ["terceros", ["Con quién se comparten", "Who it's shared with"], [
                 `<p>Para funcionar, Teire usa algunos servicios de otras empresas. Cada uno recibe solo lo que necesita:</p>
 <div class="tabla-marco"><table>
@@ -172,8 +172,8 @@ export const PAGINAS = [
                 `<p>Teire no está pensada para menores de ${EDAD_MINIMA} años. Si sos menor de 18, usala con el permiso de tus padres o de un adulto responsable.</p>`,
                 `<p>Teire isn't intended for children under ${EDAD_MINIMA}. If you're under 18, use it with the permission of your parents or a responsible adult.</p>`]],
             ["sitio", ["Este sitio", "This website"], [
-                `<p>Este sitio no usa cookies ni analíticas. Las fuentes y las animaciones están alojadas acá mismo. Para mostrarte la última versión, la página le pregunta a GitHub cuál es. El tema (claro u oscuro) y el idioma que elegís se recuerdan en tu navegador, sin mandarse a ningún lado. GitHub, que aloja el sitio, puede registrar tu dirección IP.</p>`,
-                `<p>This website doesn't use cookies or analytics. The fonts and animations are hosted right here. To show you the latest version, the page asks GitHub which one it is. The theme (light or dark) and the language you choose are remembered in your browser and aren't sent anywhere. GitHub, which hosts the site, may log your IP address.</p>`]],
+                `<p>Este sitio no usa cookies. Contamos cuántas visitas y descargas hay por día, sin saber quién sos: solo se suma uno a un total, con la red o el buscador desde el que llegaste (por ejemplo, TikTok o Google) y si entraste desde un celular o una computadora. En ese total no va tu dirección IP ni nada que permita reconocerte si volvés. Las fuentes y las animaciones están alojadas acá mismo. Para mostrarte la última versión, la página le pregunta a GitHub cuál es. El tema (claro u oscuro) y el idioma que elegís se recuerdan en tu navegador, sin mandarse a ningún lado. GitHub, que aloja el sitio, y Supabase, que recibe esos totales, pueden registrar tu dirección IP.</p>`,
+                `<p>This website doesn't use cookies. We count how many visits and downloads there are per day, without knowing who you are: we only add one to a total, with the network or search engine you came from (for example, TikTok or Google) and whether you used a phone or a computer. That total doesn't include your IP address or anything that would let us recognize you if you come back. The fonts and animations are hosted right here. To show you the latest version, the page asks GitHub which one it is. The theme (light or dark) and the language you choose are remembered in your browser and aren't sent anywhere. GitHub, which hosts the site, and Supabase, which receives those totals, may log your IP address.</p>`]],
             ["cambios", ["Si esta política cambia", "If this policy changes"], [
                 `<p>Si cambiamos algo importante, te avisamos en la app antes de que empiece a valer, y actualizamos la fecha de arriba. Si tenés dudas, escribinos a ${CORREO}.</p>`,
                 `<p>If we change something important, we'll tell you in the app before it takes effect, and we'll update the date above. If you have questions, write to us at ${CORREO}.</p>`]],

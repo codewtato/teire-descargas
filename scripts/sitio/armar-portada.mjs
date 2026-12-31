@@ -16,8 +16,11 @@ const fuente = readFileSync(join(aca, "portada", "fuente.html"), "utf8");
 const LETRA = "/assets/fuentes/geist-latin-wght-normal.woff2";
 
 // Quien entra por primera vez y no tiene el navegador en español va a la versión en inglés. Los buscadores no se redirigen.
-const IDIOMA = `<script>try{if(!localStorage.getItem('idioma-sitio')&&!/bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent)&&!/^es/i.test(navigator.language||'es'))location.replace('/en/'+location.search+location.hash)}catch(e){}</script>\n`;
+const IDIOMA = `<script>try{if(!localStorage.getItem('idioma-sitio')&&!/bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent)&&!/^es/i.test(navigator.language||'es')){var r=document.referrer,s=location.search;location.replace('/en/'+s+(s?'&':'?')+'viene='+encodeURIComponent(r?new URL(r).hostname:'')+location.hash)}}catch(e){}</script>\n`;
 const RECUERDA = `<script>document.getElementById('idi').addEventListener('click',function(){try{localStorage.setItem('idioma-sitio',this.lang)}catch(e){}})</script>\n`;
+
+// Cuántas visitas y descargas hay por día, sin cookies ni datos de nadie (docs/assets/contar.js).
+const CUENTA = `<script src="/assets/contar.js" defer></script>\n`;
 
 const limpio = (s) => s.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
@@ -47,13 +50,14 @@ for (const l of ["es", "en"]) {
         .replace(/media\/geist\.woff2/g, LETRA)
         .replace(/media\/(espacio-e[sn](?:-chica)?\.mp4)/g, "/assets/web/video/$1")
         .replace(/(["(\s,])media\//g, "$1/assets/portada/")
-        .replace("</body>", () => RECUERDA + "</body>");
+        .replace("</body>", () => RECUERDA + CUENTA + "</body>");
 
     // ---------------------------------------------------------------- lo que no puede salir mal
     const falla = (x) => { throw new Error(`${l}: ${x}`); };
     if (/media\/|IDIOMA|OTRO|CABEZA|192\.168|localhost/.test(t)) falla("quedó algo del boceto");
     if (!/<meta name="robots" content="index, follow/.test(t) || /noindex/.test(t)) falla("robots");
     if (!t.includes(RECUERDA)) falla("falta recordar el idioma");
+    if (!t.includes(CUENTA)) falla("falta el contador de visitas");
     const datos = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(t)[1]);
     const faq = datos["@graph"].find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => [q.name, q.acceptedAnswer.text].map(limpio).join(" | "));
     const vista = [...t.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2]].map(limpio).join(" | "));

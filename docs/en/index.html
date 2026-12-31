@@ -136,7 +136,7 @@
           "name": "What do you do with my data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We show no ads, use no analytics and sell no data, and PIN notes are encrypted on your device before they sync. In a Space you can undo your own changes with Ctrl + Z, and history keeps 14 days so you can recover what was deleted."
+            "text": "We show no ads and sell no data: on the website we only count how many visits and downloads there are per day, with no cookies and without knowing who you are. PIN notes are encrypted on your device before they sync. In a Space you can undo your own changes with Ctrl + Z, and history keeps 14 days so you can recover what was deleted."
           }
         }
       ]
@@ -511,7 +511,7 @@ body{font-size:16px}.barra nav{display:none}.barra{gap:14px}
   <details><summary><span>Is Teire free? What does <span class="pm">Premium</span> add?</span></summary><p>Yes, everything essential is free: 3 Spaces of your own, 3 clients to show your work to, AI agents, the island, tasks, calendar, habits and shared lists. <span class="pm">Premium</span> is optional and adds Night shift (your agents work through the cards you line up while you sleep), Pip's wardrobe, 5 Spaces of your own, up to 10 clients, themes for the whole app and 60 daily Pip AI requests instead of 20.</p></details>
   <details><summary>Which devices does it work on?</summary><p>Windows and Linux, with the island at the top of your screen. On Android, for now it installs as a web app: open useteire.app/app in Chrome and tap “Add to Home screen”. On iPhone, open useteire.app/app in Safari and add it to your Home Screen. It also works in any browser, with nothing to install. It's in English and Spanish; Pip AI is Spanish only for now.</p></details>
   <details><summary>Do I need an account or internet?</summary><p>No. Without an account your notes and tasks stay on your device only and work offline. With an account (email, Google, Discord or GitHub) you sync across devices, use the island, and share Spaces and lists. If you lose your connection, what you do syncs on its own once you're back online.</p></details>
-  <details><summary>What do you do with my data?</summary><p>We show no ads, use no analytics and sell no data, and PIN notes are encrypted on your device before they sync. In a Space you can undo your own changes with Ctrl + Z, and history keeps 14 days so you can recover what was deleted.</p></details>
+  <details><summary>What do you do with my data?</summary><p>We show no ads and sell no data: on the website we only count how many visits and downloads there are per day, with no cookies and without knowing who you are. PIN notes are encrypted on your device before they sync. In a Space you can undo your own changes with Ctrl + Z, and history keeps 14 days so you can recover what was deleted.</p></details>
 </div></section>
 
 <section id="fin"><div class="cubo" aria-hidden="true" style="color:var(--t)"><div class="anillos"></div>
@@ -621,5 +621,6 @@ function copia(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(fu
 b.addEventListener('click',function(){if(!navigator.share)return copia();navigator.share({title:'Teire',text:en?'Teire, to open on the computer:':'Teire, para abrir en la compu:',url:u}).catch(function(e){if(e&&e.name!=='AbortError')copia()})})})();
 </script>
 <script>document.getElementById('idi').addEventListener('click',function(){try{localStorage.setItem('idioma-sitio',this.lang)}catch(e){}})</script>
+<script src="/assets/contar.js" defer></script>
 </body>
 </html>

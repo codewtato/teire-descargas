@@ -115,6 +115,7 @@ ${cuerpo}
 </main>
 ${pieDe(i, p.id)}
 <script>document.getElementById('idi').addEventListener('click',function(){try{localStorage.setItem('idioma-sitio',this.lang)}catch(e){}})</script>
+<script src="/assets/contar.js" defer></script>
 </body>
 </html>
 `;

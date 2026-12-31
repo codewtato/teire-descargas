@@ -480,7 +480,7 @@ No. Sin cuenta, tus notas y tareas quedan solo en tu equipo y funcionan sin inte
 <details>
 <summary><b>¿Qué hacen con mis datos?</b></summary>
 
-No mostramos publicidad, no usamos analíticas ni vendemos datos, y las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado.
+No mostramos publicidad ni vendemos datos: del sitio contamos solo cuántas visitas y descargas hay por día, sin cookies y sin saber quién sos. Las notas con PIN se cifran en tu equipo antes de subirse. En un Espacio podés deshacer lo tuyo con Ctrl + Z, y el historial guarda 14 días para recuperar lo borrado.
 </details>
 
 <details>
