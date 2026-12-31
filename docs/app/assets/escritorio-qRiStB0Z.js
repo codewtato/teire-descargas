@@ -1,1 +1,0 @@
-export{r as abrirEnlace}from"./escritorio-SS2_-7F3.js";
