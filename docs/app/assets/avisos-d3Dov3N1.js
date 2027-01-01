@@ -1,0 +1,1 @@
+export{t as aviso}from"./avisos-C_yXlj0o.js";

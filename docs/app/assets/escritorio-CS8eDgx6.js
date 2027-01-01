@@ -1,0 +1,1 @@
+export{n as abrirEnlace}from"./escritorio-MLW1T9U9.js";

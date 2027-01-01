@@ -1,1 +1,0 @@
-export{t as montarEspacio}from"./vistaEspacio-BLsqoR_V.js";

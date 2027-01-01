@@ -1,0 +1,1 @@
+export{t as montarEspacio}from"./vistaEspacio-CfsQBjWE.js";

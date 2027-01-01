@@ -1,1 +1,0 @@
-export{r as pantallaEspacioAfuera}from"./espacioAfuera-CcC3u3jf.js";

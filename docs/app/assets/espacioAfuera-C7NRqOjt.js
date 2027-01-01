@@ -1,0 +1,1 @@
+export{r as pantallaEspacioAfuera}from"./espacioAfuera-B9jFX8BW.js";

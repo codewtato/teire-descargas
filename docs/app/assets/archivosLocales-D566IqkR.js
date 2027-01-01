@@ -1,0 +1,1 @@
+export{r as abrirPagina}from"./archivosLocales-DMK4BNjH.js";
