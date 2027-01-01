@@ -1,0 +1,1 @@
+export{n as abrirEnlace}from"./escritorio-xoipHHpG.js";
