@@ -1,0 +1,1 @@
+export{a as pantallaNotaRapida}from"./notaRapida-Dz7Ru9f7.js";

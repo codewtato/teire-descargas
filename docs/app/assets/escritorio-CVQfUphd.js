@@ -1,0 +1,1 @@
+export{n as abrirEnlace}from"./escritorio-B2-S_eCd.js";
