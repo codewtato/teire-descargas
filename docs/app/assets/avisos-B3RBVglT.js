@@ -1,1 +1,0 @@
-export{t as aviso}from"./avisos-BhD8QjhR.js";

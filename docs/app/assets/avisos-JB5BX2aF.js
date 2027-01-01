@@ -1,0 +1,1 @@
+export{t as aviso}from"./avisos-Dg9wTfMT.js";

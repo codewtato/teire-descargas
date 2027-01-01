@@ -1,0 +1,1 @@
+export{r as abrirPagina}from"./archivosLocales-rmREqQ09.js";

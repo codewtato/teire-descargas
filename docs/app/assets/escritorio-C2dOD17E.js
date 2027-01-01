@@ -1,1 +1,0 @@
-export{n as abrirEnlace}from"./escritorio-BS_M8W3c.js";
