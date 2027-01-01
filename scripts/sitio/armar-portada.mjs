@@ -22,6 +22,17 @@ const RECUERDA = `<script>document.getElementById('idi').addEventListener('click
 // Cuántas visitas y descargas hay por día, sin cookies ni datos de nadie (docs/assets/contar.js).
 const CUENTA = `<script src="/assets/contar.js" defer></script>\n`;
 
+// Los botones de descarga bajan el instalador directo: nadie pasa por GitHub (lo pidió tato el 31/12/2026).
+// Acá queda puesta la versión de hoy; cuando se abre la página, BAJA la cambia por la última. Si no puede, baja la de acá, que se actualiza sola.
+const INSTALADORES = { windows: "-setup.exe", linux: ".AppImage", rpm: ".rpm" };
+const ultima = await (await fetch("https://api.github.com/repos/codewtato/teire-descargas/releases/latest")).json();
+const instalador = (que) => {
+    const a = ultima.assets?.find((x) => x.name.endsWith(INSTALADORES[que]));
+    if (!a) throw new Error("la última versión no tiene el instalador de " + que);
+    return a.browser_download_url;
+};
+const BAJA = `<script>addEventListener('load',function(){fetch('https://api.github.com/repos/codewtato/teire-descargas/releases/latest').then(function(r){return r.ok?r.json():0}).then(function(v){var f=${JSON.stringify(INSTALADORES).replace(/"/g, "'")};v&&document.querySelectorAll('[data-baja]').forEach(function(b){(v.assets||[]).forEach(function(a){if(a.name.endsWith(f[b.dataset.baja]))b.href=a.browser_download_url})})}).catch(function(){})})</script>\n`;
+
 const limpio = (s) => s.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 for (const l of ["es", "en"]) {
@@ -44,13 +55,14 @@ for (const l of ["es", "en"]) {
     const cabeza = readFileSync(join(aca, "portada", `cabeza-${l}.html`), "utf8");
     t = t
         .replace("<!--CABEZA-->", () => cabeza + (en ? "" : IDIOMA))
+        .replace(/href="BAJA-(\w+)"/g, (_, que) => `href="${instalador(que)}"`)
         .replace('href="IDIOMA"', `href="${en ? "/" : "/en/"}"`)
         .replace(/hreflang="OTRO" lang="OTRO">OTROTXT/, en ? 'hreflang="es" lang="es" aria-label="Leer en español">ES' : 'hreflang="en" lang="en" aria-label="Read in English">EN')
         .replace(/https:\/\/useteire\.app\/app\/"/g, '/app/"')
         .replace(/media\/geist\.woff2/g, LETRA)
         .replace(/media\/(espacio-e[sn](?:-chica)?\.mp4)/g, "/assets/web/video/$1")
         .replace(/(["(\s,])media\//g, "$1/assets/portada/")
-        .replace("</body>", () => RECUERDA + CUENTA + "</body>");
+        .replace("</body>", () => RECUERDA + BAJA + CUENTA + "</body>");
 
     // ---------------------------------------------------------------- lo que no puede salir mal
     const falla = (x) => { throw new Error(`${l}: ${x}`); };
@@ -58,6 +70,7 @@ for (const l of ["es", "en"]) {
     if (!/<meta name="robots" content="index, follow/.test(t) || /noindex/.test(t)) falla("robots");
     if (!t.includes(RECUERDA)) falla("falta recordar el idioma");
     if (!t.includes(CUENTA)) falla("falta el contador de visitas");
+    if (/releases\/latest"|BAJA-/.test(t)) falla("un botón de descarga lleva a la página de GitHub");
     const datos = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(t)[1]);
     const faq = datos["@graph"].find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => [q.name, q.acceptedAnswer.text].map(limpio).join(" | "));
     const vista = [...t.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2]].map(limpio).join(" | "));
